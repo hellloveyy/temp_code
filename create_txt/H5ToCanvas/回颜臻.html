@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>回颜臻 - 皮肤定制童颜</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+
+    <!-- Google Fonts (Source Han Sans SC / Noto Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* 基础样式和背景 */
+        body {
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            color: #1f2937; /* 深灰色正文 */
+            padding-top: 100px;
+        }
+
+        /* 容器统一样式 */
+        .content-wrapper {
+            max-width: 550px;
+            margin: 0 auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* 字体层级与颜色 */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 2.5rem !important; /* 40px */
+            line-height: 1.2 !important;
+            color: #4c1d95 !important; /* 高饱和深紫色 */
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important;
+            font-size: 1.5rem !important; /* 24px */
+            color: #6d28d9 !important; /* 饱和紫色 */
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.25rem !important; /* 20px */
+            color: #1e293b !important; /* 标题深色 */
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 i {
+            color: #7c3aed; /* 图标颜色 */
+            margin-right: 0.5rem;
+            font-size: 1.1em;
+        }
+
+        p {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-size: 1rem; /* 16px */
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* 毛玻璃质感区块 */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.75);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* 营销总结文字阴影 */
+        .summary-text {
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        /* 重点文字高亮背景 */
+        .highlight {
+            padding: 0.1em 0.4em;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .highlight-purple { background-color: rgba(233, 213, 255, 0.9); color: #581c87; }
+        .highlight-blue { background-color: rgba(219, 234, 254, 0.9); color: #1e40af; }
+        .highlight-green { background-color: rgba(209, 250, 229, 0.9); color: #065f46; }
+        
+        /* 案例图片占位区块 */
+        .case-image-container {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <main class="content-wrapper">
+
+        <!-- 1. 标题和营销总结 -->
+        <section class="text-center mb-8">
+            <h1 class="mb-2">回颜臻</h1>
+            <h2 class="summary-text">专为皮肤定制的小粒径童颜</h2>
+            <p class="mt-6 text-lg text-gray-800 summary-text">
+                嘿，亲爱的你是否渴望一种更懂你肌肤的抗衰方式？✨ <br>
+                回颜臻来了！它就像一位<span class="highlight highlight-purple">皮肤专属的雕塑师</span>，通过精准的胶原新生力量，为你<span class="highlight highlight-blue">定制化解决</span>细纹、松弛和凹陷问题，让年轻不止于表面，更源自肌底深处。
+            </p>
+        </section>
+
+        <!-- 案例图片占位 -->
+        <div class="case-image-container">
+            <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/faa30e35-63a3-4090-8a42-de2860a9f1c9.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+        </div>
+
+        <!-- 2. 功效说明 -->
+        <section class="glass-card">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i>功效说明</h3>
+            <p>
+                回颜臻的核心使命是帮你实现<span class="highlight highlight-green">“结构性抗衰”</span>，这可不是简单的表面功夫哦！😎
+                <br><br>
+                它能帮你实现三大转变：
+                <br><strong>1. 肤质优化：</strong>告别粗大毛孔、抚平痘坑，让皮肤变得细腻光滑，自带柔光滤镜。
+                <br><strong>2. 凹陷修复：</strong>精准填充面部凹陷区域，重塑饱满、流畅的轮廓线条。
+                <br><strong>3. 结构抗衰：</strong>从深层刺激胶原蛋白“自力更生”，提升肌肤厚度和弹性，实现全脸的紧致和上扬。
+                <br><br>
+                效果是渐进式的，随着胶原蛋白的不断新生，你会一天天爱上镜子里的自己！效果维持时间持久，建议按疗程治疗，让青春状态持续在线。📈
+            </p>
+        </section>
+        
+        <!-- 3. 产品体验 -->
+        <section class="glass-card">
+            <h3><i class="fa-solid fa-face-grin-hearts"></i>产品体验</h3>
+            <p>
+                想到要注射，是不是有点小紧张？别担心，回颜臻的体验感超棒！
+                <br><br>
+                得益于它<span class="highlight highlight-blue">高效的复溶技术</span>，医生在操作前能快速配制好，产品微球分散得非常均匀，这意味着注射过程会<span class="highlight highlight-purple">更顺畅、更舒适</span>。
+                <br><br>
+                更重要的是，均匀的微球能有效<span class="highlight highlight-green">降低术后产生结节的风险</span>，让你美得安心又省心。😌
+            </p>
+        </section>
+
+        <!-- 4. 产品特性 -->
+        <section class="glass-card">
+            <h3><i class="fa-solid fa-layer-group"></i>产品特性</h3>
+            <p>
+                回颜臻最酷的地方在于它的<span class="highlight highlight-purple">“分层定制”</span>理念，提供了三种不同规格，就像给你的皮肤问题提供了“S/M/L”三种精准打击方案！🎯
+                <br><br>
+                💧 <strong>45mg/瓶：</strong>针对<span class="highlight highlight-blue">精细化真皮层治疗</span>，比如修复痘坑、收缩毛孔，进行微观层面的肤质焕新。
+                <br><br>
+                💧 <strong>75mg/瓶：</strong>适合<span class="highlight highlight-blue">局部肤质优化</span>或轻度的轮廓修饰，哪里不完美就优化哪里。
+                <br><br>
+                💧 <strong>150mg/瓶：</strong>专为<span class="highlight highlight-blue">面部及颈部整体紧致</span>设计，通过深层胶原再生，重塑年轻轮廓，实现宏观上的提拉紧致！
+                <br><br>
+                无论是刚出现初老迹象的年轻人，还是希望重点改善松弛的中年人，都能找到最适合自己的个性化方案。
+            </p>
+        </section>
+
+        <!-- 5. 适用人群 -->
+        <section class="glass-card">
+            <h3><i class="fa-solid fa-user-check"></i>适用人群</h3>
+            <p>
+                如果你正面临以下皮肤困扰，那么回颜臻就是为你量身打造的！💖
+                <br><br>
+                ✔️ 脸上开始出现<span class="highlight highlight-green">细纹、干纹</span>，感觉胶原蛋白在流失。
+                <br>✔️ 皮肤变得<span class="highlight highlight-green">松弛、缺乏弹性</span>，轮廓线不再清晰。
+                <br>✔️ 希望改善<span class="highlight highlight-green">肤质</span>，让皮肤更细腻、更有光泽。
+                <br>✔️ 有<span class="highlight highlight-green">痘坑、凹陷性疤痕</span>等问题需要修复。
+                <br>✔️ 追求<span class="highlight highlight-green">自然、渐进式</span>的年轻化效果。
+            </p>
+        </section>
+        
+        <!-- 6. 技术原理 -->
+        <section class="glass-card">
+            <h3><i class="fa-solid fa-microscope"></i>技术原理</h3>
+            <p>
+                听起来很神奇？这背后可是硬核科技在支撑！🔬
+                <br><br>
+                回颜臻的核心武器是<span class="highlight highlight-blue">PLLA（聚左旋乳酸）光滑实心微球</span>。想象一下，这些微球有多精细？它们的平均粒径只有约25微米，而且大小非常均一！
+                <br><br>
+                这让它成为国内首款实现<span class="highlight highlight-purple">“小粒径 + 高均一性”</span>的PLLA产品。这种“小而美”的设计，能让它更完美地适配我们的真皮层注射。
+                <br><br>
+                当这些微球被注射到皮下后，它们就像成千上万个<span class="highlight highlight-green">胶原蛋白“小种子”</span> 🌱，温和地刺激成纤维细胞，让它努力工作，源源不断地产生我们年轻时最宝贵的I型和III型胶原蛋白，从而重建真皮基质，让皮肤自己变得厚实、Q弹！
+            </p>
+        </section>
+
+        <!-- 7. 术后恢复 -->
+        <section class="glass-card">
+            <h3><i class="fa-solid fa-shield-heart"></i>术后恢复</h3>
+            <p>
+                变美也要轻松愉快！回颜臻的术后恢复过程通常很友好。
+                <br><br>
+                由于其微球设计先进，注射后的<span class="highlight highlight-blue">肿胀或泛红都比较轻微</span>，且通常在短时间内就能自行消退。
+                <br><br>
+                你只需要遵循医嘱进行适当的术后护理，比如轻柔按摩（具体请遵医嘱），就可以安心等待胶原蛋白慢慢生长，见证皮肤一天比一天更好的奇妙旅程啦！🎉
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

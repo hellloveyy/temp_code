@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>润致缇透+英诺水动力+润百颜玻玻 焕肤套餐</title>
+    
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts for SourceHanSansSC (Noto Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基本样式和字体设置 */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg'); /* 使用一个具体的背景图URL */
+            background-color: #f0f2f5; /* 备用背景色 */
+            background-size: cover;
+            background-position: center center;
+            background-attachment: scroll;
+            color: #333; /* 默认正文颜色 */
+        }
+
+        /* 容器统一样式 */
+        .content-wrapper {
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 100px 1rem 2rem 1rem; /* 顶部100px padding, 左右 1rem */
+        }
+
+        /* 内容区块毛玻璃质感 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75); /* 半透明白色背景 */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 2.4rem !important;
+            color: #4A0D66 !important; /* 高饱和深紫色 */
+            text-align: center;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important;
+            font-size: 1.2rem !important;
+            color: #6D289C !important; /* 高饱和紫色 */
+            text-align: center;
+            margin-top: 0.75rem;
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.5rem !important;
+            color: #4A0D66 !important;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* 正文样式 */
+        p {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4A5568; /* 柔和的深灰色 */
+        }
+        
+        /* 重点文字高亮背景 */
+        .highlight-yellow {
+            background-color: rgba(255, 235, 133, 0.7);
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        .highlight-blue {
+            background-color: rgba(180, 230, 255, 0.7);
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        .highlight-pink {
+            background-color: rgba(255, 209, 220, 0.8);
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+
+        /* 产品介绍区块 */
+        .product-intro-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-direction: row !important; /* 强制水平排列 */
+        }
+        .product-intro-item {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .product-intro-item h4 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.1rem !important;
+            color: #581C87 !important;
+            margin-bottom: 0.5rem;
+        }
+        .product-intro-item p {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: #4A5568;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="content-wrapper">
+        <!-- 1. 大标题和副标题 -->
+        <header>
+            <h1>润致缇透+英诺+润百颜</h1>
+            <h2>全面改善干纹暗沉，还原光泽婴儿肌</h2>
+        </header>
+
+        <!-- 2. 子产品介绍 -->
+        <div class="product-intro-container">
+            <div class="product-intro-item">
+                <h4>润致缇透</h4>
+                <p>精准改善皮肤干燥与暗沉，显著提升肌肤的水润度与光泽感。</p>
+            </div>
+            <div class="product-intro-item">
+                <h4>英诺水动力</h4>
+                <p>经典营养配方深层补水，为肌肤细胞注入满满活力与年轻能量。</p>
+            </div>
+            <div class="product-intro-item">
+                <h4>润百颜玻玻</h4>
+                <p>作为补水基石，强力抓水锁水，为肌肤构筑坚实的水润屏障。</p>
+            </div>
+        </div>
+
+        <!-- 3. 功效互补 / 产品简要营销总结 -->
+        <section class="content-block">
+            <h3><i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i>「1+1+1 > 3」强强联合，效果炸裂💥</h3>
+            <p style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                这是一个精心设计的<span class="highlight-yellow">“三明治”式焕肤方案</span>！想象一下，我们先用<span class="highlight-pink">「润百颜玻玻」</span>打下坚实的补水基础，让皮肤像海绵一样吸饱水分。接着，<span class="highlight-blue">「英诺水动力」</span>带着丰富的营养成分强势注入，唤醒沉睡的细胞，让肌肤由内而外充满活力。最后，由明星产品<span class="highlight-yellow">「润致缇透」</span>压轴出场，它利用复合大小分子HA技术，不仅能补水，更能<span class="highlight-pink">精雕肤质，提亮光泽</span>，让你的皮肤看起来通透又细腻。三者协同作用，实现了从<span class="highlight-blue">补水、营养到提亮</span>的全方位覆盖，效果远超单一产品！
+            </p>
+        </section>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/0926e584-84a3-4492-b50b-ab0662d1627b.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 4. 产品体验 -->
+        <section class="content-block">
+            <h3><i class="fa-solid fa-star text-amber-500"></i>奢宠焕肤，感受肌肤的每一次呼吸</h3>
+            <p>
+                整个过程就像给面部做了一次顶级的深层SPA。治疗后，你能立刻感受到肌肤“喝饱水”的充盈感💧。
+                <br><br>
+                随着时间推移，你会惊喜地发现，原本的干燥、粗糙和暗沉正在悄然隐退，取而代之的是<span class="highlight-yellow">水润、透亮、有光泽</span>的健康状态。上妆不再卡粉，素颜也敢自信出街，每一次照镜子，都能看到那个更美的自己！😊
+            </p>
+        </section>
+
+        <!-- 5. 技术原理 -->
+        <section class="content-block">
+            <h3><i class="fa-solid fa-microscope text-teal-500"></i>揭秘！三重动力如何唤醒婴儿肌</h3>
+            <p>
+                这个组合的科学之处在于<span class="highlight-blue">分层滋养，精准打击</span>。
+                <br><br>
+                <strong>润百颜玻玻 (基础层)</strong>: 采用高纯度的基础非交联透明质酸(HA)，也就是我们常说的“水光”，为皮肤真皮层提供最直接、最纯粹的<span class="highlight-yellow">深层补水</span>。
+                <br><br>
+                <strong>英诺水动力 (营养层)</strong>: 在HA的基础上，复配了多种氨基酸、维生素和抗氧化物，像一份<span class="highlight-pink">“肌肤营养大餐”</span>，全面改善细胞微环境，提升代谢活力。
+                <br><br>
+                <strong>润致缇透 (精修层)</strong>: 作为拥有III类医疗器械认证的王牌产品，它采用<span class="highlight-blue">复合大小分子HA</span>的先进技术，大分子在表层锁水提亮，小分子深入补水修护，同时添加的氨基酸还能促进胶原蛋白新生，实现<span class="highlight-yellow">肤质与光泽度的双重提升</span>。
+            </p>
+        </section>
+        
+        <!-- 6. 适用人群 -->
+        <section class="content-block">
+            <h3><i class="fa-solid fa-bullseye text-red-500"></i>就是你！和这些烦恼说拜拜</h3>
+            <p>
+                如果你正被以下问题困扰，那么这个套餐就是为你量身定制的：
+                <br>
+                <ul class="list-disc list-inside mt-2 space-y-2">
+                    <li>🌵 皮肤<span class="highlight-pink">干燥缺水</span>，换季时尤其严重</li>
+                    <li>😩 肤色<span class="highlight-yellow">暗沉无光</span>，看起来很疲惫</li>
+                    <li>🔍 毛孔粗大，皮肤<span class="highlight-blue">质感粗糙</span></li>
+                    <li>📜 面部出现<span class="highlight-pink">干纹、细纹</span></li>
+                    <li>✨ 希望全面提升肤质，追求<span class="highlight-yellow">水光感和通透感</span>的爱美人士</li>
+                </ul>
+            </p>
+        </section>
+
+        <!-- 7. 术后恢复 -->
+        <section class="content-block">
+            <h3><i class="fa-solid fa-shield-heart text-rose-500"></i>变美冲刺，这些叮嘱要记牢</h3>
+            <p>
+                为了让效果最大化，请收下这份贴心小提示：
+                <br><br>
+                <strong>① 黄金24小时</strong>: 施打当天避免按摩注射部位，不要洗热水脸、剧烈运动或饮酒。
+                <br><br>
+                <strong>② 密集修护期</strong>: 术后第二天起，请<span class="highlight-yellow">疯狂补水保湿和严格防晒</span>！多敷医用面膜，出门必须使用高倍数防晒霜。🧴☀️
+                <br><br>
+                <strong>③ 温和过渡期</strong>: 3-4天后再化妆，尽量选择轻薄的底妆。若有轻微红肿，可适当冰敷，切忌热敷。
+                <br><br>
+                <strong>④ 耐心等待期</strong>: 两周内避免泡温泉、蒸桑拿或长时间日晒，给肌肤一个完美的恢复环境。耐心等待，迎接肌肤的华丽蜕变吧！💖
+            </p>
+        </section>
+
+    </div>
+
+</body>
+</html>

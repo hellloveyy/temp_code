@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo:*)",
+      "Bash(source:*)",
+      "Bash(alias claude)",
+      "Bash(find:*)",
+      "mcp__browsermcp__browser_navigate",
+      "Bash(open:*)",
+      "WebFetch(domain:www.xiaohongshu.com)",
+      "WebFetch(domain:google.com)",
+      "Bash(npm install)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(ls:*)",
+      "Bash(npx create-browser-app:*)",
+      "Bash(mkdir:*)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_take_screenshot",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(rm:*)",
+      "Bash(npx:*)",
+      "Bash(claude-code-templates:*)"
+    ],
+    "deny": []
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "postgresql"
+  ]
+}

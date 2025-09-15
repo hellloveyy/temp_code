@@ -1,0 +1,140 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+This repository contains a medical aesthetics (医美) intelligent customer service system with two main components:
+
+1. **Double Model Workflow** (`/double_model/`) - AI-powered customer service for medical aesthetics consultation
+2. **Treatment Scheduling System** (`server.py`) - Medical treatment planning and scheduling
+3. **Azure Skin Detection** (`azura.py`) - AI-based skin analysis using Azure OpenAI
+
+## Key Architecture
+
+### Double Model Workflow System
+- **Purpose**: AI customer service for medical aesthetics consultation
+- **Architecture**: Dual LLM system with intent classification and response generation
+- **Core Components**:
+  - Intent classification (5 categories: no reply needed, effect consultation, activity rules, encyclopedia knowledge, photo consultation)
+  - Product identification from user queries
+  - Dual-model response generation (professional knowledge + humanized response)
+  - OpenRouter API integration for multi-provider LLM support
+
+### Treatment Scheduling System
+- **Purpose**: Generate treatment schedules for medical procedures based on rules
+- **Key Features**:
+  - SKU-to-treatment mapping (`skuid` dictionary)
+  - Treatment interval rules (`interval_rules`)
+  - Calendar-based scheduling with weekly/monthly intervals
+  - Integration with Doubao AI model for intelligent scheduling
+
+### Azure Skin Detection
+- **Purpose**: Analyze skin conditions from photos using Azure OpenAI o3 model
+- **Features**: Base64 image encoding, configurable prompts, timing and token tracking
+
+## Common Commands
+
+### Double Model Workflow
+```bash
+# Install dependencies
+pip install -r double_model/requirements.txt
+
+# Run basic test
+python double_model/double_model_workflow.py
+
+# Run configuration example
+python double_model/openrouter_config_example.py
+
+# Test intent classification
+python double_model/test_classify_intent.py
+```
+
+### Treatment Scheduling Server
+```bash
+# Start the scheduling server
+python server.py
+
+# Server runs on http://0.0.0.0:6170
+# API endpoint: POST /json_plan
+```
+
+### Skin Detection
+```bash
+# Install Azure OpenAI dependencies
+pip install -r requirements_skin.txt
+
+# Run skin detection
+python azura.py
+```
+
+## Environment Setup
+
+### Required Environment Variables
+```bash
+# For Double Model Workflow
+export OPENROUTER_API_KEY="your_openrouter_api_key"
+export QUICK_MODEL="openai/gpt-4o-mini"
+export PROFESSIONAL_MODEL="openai/gpt-4o"
+export HUMANIZED_MODEL="anthropic/claude-3.5-sonnet"
+
+# Optional configuration
+export OPENROUTER_TIMEOUT=60
+export OPENROUTER_MAX_RETRIES=3
+```
+
+## Key Files Structure
+
+```
+double_model/
+├── double_model_workflow.py    # Main workflow implementation
+├── README.md                   # Comprehensive documentation
+├── requirements.txt            # Python dependencies
+├── simple_demo.py             # Basic usage examples
+├── test_classify_intent.py    # Intent classification testing
+├── qa_test.csv               # Test dataset
+└── openrouter_config_example.py # Configuration examples
+
+server.py                      # Treatment scheduling server
+azura.py                       # Azure skin detection
+requirements_skin.txt          # Azure OpenAI dependencies
+```
+
+## Development Notes
+
+### Intent Classification Categories
+1. **无需回复** - No reply needed (greetings, acknowledgments)
+2. **咨询效果或者案例** - Effect/case consultation
+3. **活动规则** - Activity rules inquiry
+4. **百科知识** - Encyclopedia knowledge (detailed product info)
+5. **照片咨询** - Photo consultation
+
+### Treatment Categories
+The system supports 17 medical treatment categories:
+- Fotona 4D Pro, 热玛吉 (Thermage), 超声 (Ultrasound), 胶原枪 (Collagen Gun)
+- 超塑 (Super Sculpt), 光子 (IPL), 超皮秒 (Picosecond), 相控微针 (RF Microneedle)
+- 化学剥脱 (Chemical Peel), 中胚层治疗 (Mesotherapy), 海菲秀 (Hydrafacial)
+- 舒敏之星 (Sensitive Star), LDM, LED红蓝光, 注射填充 (Injectable Fillers), 肉毒素 (Botox)
+
+### API Integration Points
+- **OpenRouter API** - Multi-provider LLM support (OpenAI, Anthropic, Google, Meta)
+- **Azure OpenAI** - Skin analysis using o3 model
+- **Doubao Model** - Chinese LLM for treatment scheduling
+
+## Testing
+
+### Quick Tests
+```python
+# Test double model workflow
+from double_model.double_model_workflow import DoubleModelWorkflow, UserInput
+workflow = DoubleModelWorkflow()
+result = workflow.process_user_input(UserInput("钻石超塑和fortona 4D哪个好？"))
+```
+
+### API Testing
+```bash
+# Test scheduling API
+curl -X POST http://localhost:6170/json_plan \
+  -H "Content-Type: application/json" \
+  -d '{"json":{"select_base_sku":[{"sku_id":"10762806","therapy_info":{"range_unit":"month","range_num":1,"total_num":3}}]}}'
+```

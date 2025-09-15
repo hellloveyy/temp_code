@@ -1,0 +1,34 @@
+Background_list = [
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%87%91%E5%B1%9E%E6%8B%89%E4%B8%9D%E6%84%9F%E9%93%B6%E8%89%B2%E8%83%8C%E6%99%AF.jpg",
+        "背景图整体颜色":"淡蓝白色水滴"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E7%81%B0%E8%89%B2%E6%A3%89%E9%BA%BB%E7%BA%BA%E7%BB%87%E7%BA%B9%E7%90%86.webp",
+        "背景图整体颜色":"灰色棉麻纺织纹理"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E8%A4%90%E8%89%B2%E7%BA%BA%E7%BB%87%E6%A3%89%E7%BA%B9%E7%90%86%E6%95%88%E6%9E%9C.jpg",
+        "背景图整体颜色":"褐色纺织棉纹理效果"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E8%A4%90%E8%89%B2%E7%BB%86%E8%87%B4%E6%A3%89%E9%BA%BB%E7%BA%B9%E7%90%86.png",
+        "背景图整体颜色":"褐色细致棉麻纹理"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%87%91%E5%B1%9E%E6%8B%89%E4%B8%9D%E6%84%9F%E9%93%B6%E8%89%B2%E8%83%8C%E6%99%AF.jpg",
+        "背景图整体颜色":"金属拉丝感银色背景"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%87%91%E8%89%B2%E6%B3%A2%E7%BA%B9%E7%BB%B8%E7%BC%8E.jpg",
+        "背景图整体颜色":"金色波纹绸缎"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E5%B0%8F%E6%B3%A2%E7%BA%B9.webp",
+        "背景图整体颜色":"银白色小波纹"
+    },
+    {
+        "背景图":"https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg",
+        "背景图整体颜色":"银白色纯磨砂玻璃"
+    }
+]

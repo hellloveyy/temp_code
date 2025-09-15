@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>除皱（美国/德国品牌上半面部除皱）</title>
+    
+    <!-- TailwindCSS 3.0+ via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts for Source Han Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---------------------------------- */
+        /* --- Base and Font Declarations --- */
+        /* ---------------------------------- */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400; /* Corresponds to SourceHanSansSC-Normal-2 */
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: scroll; /* As per requirement */
+            background-repeat: no-repeat;
+            color: #2d3748; /* Dark gray for readability, matching the Silver-white background */
+        }
+
+        /* ---------------------------------- */
+        /* --- Typography Hierarchy --- */
+        /* ---------------------------------- */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important; /* Corresponds to SourceHanSansSC-Bold-2 */
+            font-size: 2.5rem !important; /* 40px */
+            line-height: 1.2 !important;
+            color: #581c87 !important; /* High saturation Purple */
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important; /* Corresponds to SourceHanSansSC-Medium-2 */
+            font-size: 1.25rem !important; /* 20px */
+            color: #6b7280 !important; /* Softer gray for subtitle */
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important; /* Corresponds to SourceHanSansSC-Bold-2 */
+            font-size: 1.5rem !important; /* 24px */
+            color: #1f2937 !important;
+            margin-bottom: 1rem !important;
+        }
+
+        h4, h5, h6 { /* Ensuring all heading tags are covered */
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+        }
+
+        /* ---------------------------------- */
+        /* --- Custom Component Styles --- */
+        /* ---------------------------------- */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem; /* 24px */
+            margin-top: 2rem; /* 32px */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Highlight style for important text */
+        mark {
+            background-color: #f3e8ff; /* Light purple background */
+            color: #581c87; /* Dark purple text */
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+        }
+        
+        /* Summary text shadow */
+        .summary-text {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Table custom styles */
+        .custom-table th, .custom-table td {
+            padding: 1rem 0.75rem;
+            vertical-align: middle;
+        }
+        .custom-table th {
+            font-weight: 500; /* Medium weight */
+            background-color: rgba(243, 232, 255, 0.5); /* Very light purple */
+        }
+        .custom-table tr:not(:last-child) {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .custom-table .product-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Page Container -->
+    <div class="mx-auto max-w-[550px] px-4" style="padding-top: 100px;">
+
+        <!-- 1. Header Section -->
+        <header class="text-center mb-8">
+            <h1 class="mb-2">美/德大牌除皱</h1>
+            <h2>熨平岁月褶，7天回弹紧致</h2>
+        </header>
+
+        <!-- 2. Marketing Summary Section -->
+        <section class="text-center my-10 px-4">
+            <p class="summary-text text-lg leading-relaxed text-gray-700">
+                还在为抬头纹、鱼尾纹、川字纹烦恼？😫 别担心！<br>
+                来自美国和德国的顶尖肉毒素，帮你精准抚平动态纹，效果自然，让你悄悄变美，重返青春紧致肌！✨
+            </p>
+        </section>
+
+        <!-- 3. Product Comparison Section -->
+        <main class="content-block">
+            <h3 class="text-center">🤔 王牌肉毒，我该选哪个？</h3>
+            <p class="text-center text-gray-600 mb-6">别纠结！我们为你整理了两大王牌的特点，帮你找到最适合你的那一款。👇</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm custom-table">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4 rounded-tl-lg">产品名称</th>
+                            <th class="w-1/4">适用人群</th>
+                            <th class="w-1/4">功效说明</th>
+                            <th class="w-1/4 rounded-tr-lg">产品体验</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="product-name">保妥适<br>(Botox)</td>
+                            <td>有<mark>深度、顽固性皱纹</mark>，或希望效果更持久的人群。</td>
+                            <td>强效抚平深度动态纹，弥散性小，指哪打哪。效果可维持<mark>4-6个月</mark>。</td>
+                            <td>全球上市超30年，经典之选，<mark>稳定性和有效性</mark>经过长期验证。👍</td>
+                        </tr>
+                        <tr>
+                            <td class="product-name">思奥美<br>(Xeomin)</td>
+                            <td><mark>首次尝试</mark>或需长期/高频次注射，担心<mark>抗体产生</mark>的人群。</td>
+                            <td>精准改善面部精细皱纹，表情更自然。不含复合蛋白，<mark>反复注射不易产生抗体</mark>。效果可维持<mark>4-6个月</mark>。</td>
+                            <td>德国新贵，0蛋白“纯净”肉毒，<mark>体验纯粹，降低过敏风险</mark>，无需冷藏更便捷。🍃</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- 4. Technical Principle Section -->
+        <section class="content-block mb-24">
+            <h3>💆‍♀️ 它是如何“熨平”皱纹的？</h3>
+            <p class="text-base leading-loose text-gray-700">
+                其实很简单！肉毒素就像一个“肌肉放松师”🧘‍♀️。
+                <br><br>
+                它会暂时<mark>阻断神经向肌肉发送的“收缩”信号</mark>。当导致动态皱纹的肌肉（比如你皱眉、大笑时的肌肉）放松下来，不再过度收缩，附着在肌肉上的皮肤自然就舒展开了，皱纹也就<mark>慢慢变淡、消失</mark>啦！
+                <br><br>
+                整个过程非常精准，只作用于目标区域，所以完全不用担心会让你的脸变得僵硬哦。😉
+            </p>
+        </section>
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/9cbd56c3-343c-41a0-8536-26020bd25375.png" alt="" style="width:100%;display:block;margin-top: 1rem;" />
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/6e0f766c-f85d-42f5-b518-029ee58b4b57.png" alt="" style="width:100%;display:block;margin-bottom: 1rem;" />
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思伊美清若 + 润百颜玻玻 | 养出“厚脸皮”</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    
+    <!-- Google Fonts (Source Han Sans SC / Noto Sans SC) CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- 字体定义 --- */
+        /* 根据用户要求，定义不同字重的字体族，方便调用 */
+        .font-SourceHanSansSC-Normal-2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 400; }
+        .font-SourceHanSansSC-Medium-2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 500; }
+        .font-SourceHanSansSC-Bold-2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 700; }
+
+        /* --- 基础与背景设置 --- */
+        body {
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: scroll; /* 页面滚动时背景一起滚动 */
+            background-color: #f0f2f5; /* 备用背景色 */
+            color: #333; /* 基础字体颜色，确保与银白背景对比清晰 */
+        }
+
+        /* --- 页面主容器 --- */
+        .main-container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem; /* 顶部100px留白，左右1rem */
+        }
+        
+        /* --- 标题样式 (根据要求添加 !important) --- */
+        h1, h2, h3, h4, h5, h6 {
+            color: #1A3A5A !important; /* 高饱和深海军蓝，与银白背景形成强烈对比 */
+        }
+
+        h1 {
+            font-size: 2.4rem !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+        }
+
+        h2 {
+            font-size: 1.25rem !important;
+            text-align: center !important;
+            margin-top: 0.5rem !important;
+        }
+        
+        h3 {
+            font-size: 1.5rem !important;
+            margin-bottom: 1rem !important;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(26, 58, 90, 0.2);
+        }
+        
+        /* --- 内容区块毛玻璃效果 --- */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75); /* 半透明白色，模拟毛玻璃质感 */
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+        
+        /* --- 高亮标签样式 --- */
+        .highlight-pink {
+            background-color: rgba(255, 192, 203, 0.6); /* 淡粉色 */
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .highlight-blue {
+            background-color: rgba(173, 216, 230, 0.7); /* 淡蓝色 */
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .highlight-yellow {
+            background-color: rgba(255, 255, 153, 0.8); /* 淡黄色 */
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        /* --- 产品简要营销总结的文字阴影 --- */
+        .summary-shadow {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Body 默认字体 --- */
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body class="font-SourceHanSansSC-Normal-2">
+
+    <div class="main-container">
+
+        <!-- 1. 大标题和副标题 -->
+        <h1 class="font-SourceHanSansSC-Bold-2">思伊美清若+润百颜玻玻</h1>
+        <h2 class="font-SourceHanSansSC-Medium-2">内屏障修复，外强效锁水，养出“厚脸皮”</h2>
+
+        <!-- 2. 子产品介绍 -->
+        <div class="content-block mt-12">
+            <div class="flex flex-row !important; space-x-4">
+                <!-- 产品一 -->
+                <div class="flex-1 text-center p-4 bg-white/50 rounded-lg">
+                    <p class="font-SourceHanSansSC-Bold-2 text-lg text-gray-800">润百颜玻玻</p>
+                    <p class="mt-2 text-sm text-gray-600">细胞级深层补水神器💧，为肌肤解渴，改善干燥暗沉。</p>
+                </div>
+                <!-- 产品二 -->
+                <div class="flex-1 text-center p-4 bg-white/50 rounded-lg">
+                    <p class="font-SourceHanSansSC-Bold-2 text-lg text-gray-800">思伊美清若</p>
+                    <p class="mt-2 text-sm text-gray-600">真皮层修复专家✨，焕活胶原，加固屏障，抚平初老痕迹。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 功效互补 -->
+        <div class="content-block">
+            <h3 class="font-SourceHanSansSC-Bold-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>强强联手：1+1 > 2 的美肌魔法</h3>
+            <p class="leading-relaxed">
+                还在为“补不进水，锁不住水”而烦恼吗？单一产品往往只能解决表面问题。这个王牌组合，就是你的终极答案！
+                <br><br>
+                首先，我们用 <span class="highlight-blue">润百颜玻玻</span> 这款“细胞级水光”打头阵。它不是普通的玻尿酸，而是 <span class="highlight-blue">非交联透明质酸</span>，分子小，活性高，能像快递员一样精准地将水分“派送”到每一个干渴的皮肤细胞里，完成一次酣畅淋漓的深层补水。💦
+                <br><br>
+                接着，<span class="highlight-pink">思伊美清若</span> 这位“屏障修复师”登场。它的核心是 <span class="highlight-pink">微交联透明质酸</span>，可以在你的真皮层构建一张隐形的3D锁水网，牢牢网住刚刚补充的水分。同时，它还能温和地唤醒胶原蛋白，修复受损的皮肤屏障。
+                <br><br>
+                简单来说，就是 <strong class="text-[#1A3A5A]">先灌溉，后施肥加固</span>。一个负责“外补”，一个负责“内养”，真正实现从肌底到表皮的水润、强韧、有光泽！✨
+            </p>
+        </div>
+        
+        <!-- 产品简要营销总结 -->
+        <div class="content-block summary-shadow">
+             <h3 class="font-SourceHanSansSC-Bold-2"><i class="fa-solid fa-bullseye mr-2"></i>组合核心优势</h3>
+             <p class="leading-relaxed text-center text-lg font-SourceHanSansSC-Medium-2 text-gray-700">
+                先以<span class="highlight-blue">润百颜玻玻</span>为肌肤注入澎湃水能量，再用<span class="highlight-pink">思伊美清若</span>构筑坚实屏障，锁水焕活。一套组合，实现从“细胞补水”到“屏障新生”的跃迁，养出水润、强韧、自带高光的健康美肌！
+             </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/9d2af4c7-c75f-4755-9804-8027b05f9375.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 4. 产品体验 -->
+        <div class="content-block">
+            <h3 class="font-SourceHanSansSC-Bold-2"><i class="fa-solid fa-face-grin-stars mr-2"></i>告别疼痛，享受变美</h3>
+            <p class="leading-relaxed">
+                提到水光，是不是立刻想到“疼”？😫 这次不一样了！
+                <br><br>
+                <span class="highlight-yellow">润百颜玻玻</span> 是国内首款合规III类、自带“麻药”的水光产品！它标配 <span class="highlight-yellow">0.3%利多卡因</span>，已经通过国家临床验证，能大大舒缓注射时的不适感。
+                <br><br>
+                整个过程就像一次舒适的面部SPA💆‍♀️，你只需要放松地躺着，就能迎接水润透亮的自己，再也不用因为怕疼而犹豫啦！
+            </p>
+        </div>
+
+        <!-- 5. 技术原理 -->
+        <div class="content-block">
+            <h3 class="font-SourceHanSansSC-Bold-2"><i class="fa-solid fa-microchip mr-2"></i>背后的硬核科技</h3>
+            <p class="leading-relaxed">
+                效果好，当然离不开顶尖技术的加持：
+                <br><br>
+                🔑 <strong>润百颜玻玻：</strong> 它的秘密武器是 <span class="highlight-blue">15mg/mL高浓度HA</span>。这个浓度能精准激活皮肤细胞里掌管水分进出的“水通道蛋白AQP3”，让水分直达细胞核心，实现真正的“细胞级”补水，效果远超表面涂抹。
+                <br><br>
+                🕸️ <strong>思伊美清若：</strong> 采用独特的 <span class="highlight-pink">MCLPE交联技术</span>，在你的真皮层织起一张 <span class="highlight-pink">3D立体补水网</span>。这张网不仅能长效锁住水分，还能作为支架，温和刺激胶原蛋白“努力工作”，让皮肤自己变得饱满Q弹，改善细纹和松弛。
+            </p>
+        </div>
+
+        <!-- 6. 适用人群 -->
+        <div class="content-block">
+            <h3 class="font-SourceHanSansSC-Bold-2"><i class="fa-solid fa-user-check mr-2"></i>你是“天选之子”吗？</h3>
+            <p class="leading-relaxed">
+                如果你有以下困扰，那这套“王炸组合”就是为你量身定制的！👇
+                <ul class="list-none mt-4 space-y-3">
+                    <li>🏜️ <strong>沙漠大干皮：</strong> 脸上常年干燥起皮，上妆卡粉到斑驳。</li>
+                    <li>💔 <strong>换季敏感肌：</strong> 动不动就泛红、发痒，皮肤屏障薄弱。</li>
+                    <li>🙋‍♀️ <strong>暗沉熬夜脸：</strong> 肤色不均、毛孔粗大，渴望通透光泽感。</li>
+                    <li>👶 <strong>初老焦虑者：</strong> 脸上开始出现干纹、细纹，想把衰老扼杀在摇篮里。</li>
+                    <li>🙈 <strong>怕疼变美族：</strong> 对医美又爱又怕，渴望舒适无痛的体验。</li>
+                </ul>
+            </p>
+        </div>
+        
+        <!-- 7. 术后恢复 -->
+        <div class="content-block">
+            <h3 class="font-SourceHanSansSC-Bold-2"><i class="fa-solid fa-book-medical mr-2"></i>术后恢复小贴士</h3>
+            <p class="leading-relaxed">
+                变美最后一步，请认真阅读并遵守哦，效果加倍！
+                <ul class="list-none mt-4 space-y-3">
+                    <li>💧 <strong>24小时内：</strong> 注射部位请勿沾水、揉搓，给皮肤一点安静的愈合时间。</li>
+                    <li>☀️ <strong>加强防晒：</strong> 防晒！防晒！防晒！出门务必做好硬防晒和软防晒，避免暴晒和高温环境（如桑拿）。</li>
+                    <li>🥗 <strong>清淡饮食：</strong> 暂时告别火锅、烧烤、小龙虾，减少烟酒摄入，会让恢复效果更好。</li>
+                    <li>😊 <strong>平常心看待：</strong> 术后若有轻微红肿、刺痛，是正常反应，通常很快消退。如果情况加剧，请及时联系你的医师。</li>
+                </ul>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

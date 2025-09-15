@@ -1,0 +1,14 @@
+{
+  "name": "medical-beauty-search",
+  "version": "1.0.0",
+  "description": "使用 Puppeteer 搜索医美信息",
+  "main": "google_search_medical_beauty.js",
+  "scripts": {
+    "search": "node google_search_medical_beauty.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "keywords": ["puppeteer", "google", "search", "medical-beauty"],
+  "author": ""
+}

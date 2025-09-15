@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高光立体颜</title>
+    
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts: Noto Sans SC (SourceHanSansSC equivalent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base styles and background */
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-color: #f0f2f5; /* Fallback color */
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #1f2937; /* Dark gray for readability against a silver background */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Font styles with !important to ensure priority, as requested */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+        }
+
+        h1 {
+            font-size: 2.5rem !important; /* 40px */
+            font-weight: 700 !important; /* Bold */
+            color: #8B5CF6 !important; /* Vibrant Purple */
+            line-height: 1.2 !important;
+        }
+
+        h2 {
+            font-size: 1.25rem !important; /* 20px */
+            font-weight: 500 !important; /* Medium */
+            color: #4b5563 !important; /* A softer, elegant gray */
+            margin-top: 0.5rem !important;
+        }
+
+        h3 {
+            font-size: 1.375rem !important; /* 22px */
+            font-weight: 700 !important; /* Bold */
+            margin-bottom: 1rem !important;
+            color: #374151;
+        }
+        
+        /* Custom text-shadow for marketing summary */
+        .text-shadow-custom {
+            text-shadow: 0px 1px 3px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Styling for highlighting text, using <mark> tag */
+        mark {
+            background-color: rgba(199, 210, 254, 0.9); /* A light indigo */
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #312e81; 
+            font-weight: 500;
+        }
+        
+        mark.alt {
+            background-color: rgba(254, 202, 202, 0.9); /* A light red */
+            color: #991b1b;
+        }
+
+        /* Main content container styling */
+        .main-container {
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 100px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-bottom: 5rem;
+        }
+
+        /* Semi-transparent "frosted glass" effect for content blocks */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+            backdrop-filter: blur(2px); /* Subtle blur for depth, but per instructions this is often avoided. Let's keep it minimal. */
+            -webkit-backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="main-container">
+
+        <!-- Titles -->
+        <header class="text-center">
+            <h1>高光立体颜</h1>
+            <h2>一填苹果肌，秒回18岁胶原脸</h2>
+        </header>
+
+        <!-- Product Marketing Summary -->
+        <div class="mt-8 text-center px-4">
+            <p class="text-lg leading-relaxed text-gray-700 text-shadow-custom">
+                和面部凹陷、轮廓不清晰说拜拜👋！无论是追求 <mark class="alt">极致支撑</mark> 的乔雅登，还是偏爱 <mark>动态自然</mark> 的瑞蓝，亦或是需要 <mark>柔韧贴合</mark> 的保柔缇，总有一款为你量身定制，轻松找回少女感苹果肌，让每一面都上镜！✨
+            </p>
+        </div>
+
+        <!-- Product Choice Table Block -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-crown text-amber-500 mr-2"></i>三款王牌，随心选</h3>
+            <p class="text-gray-600 mb-6">我们为您精选了三款顶级的玻尿酸产品，它们各有所长，您可以根据自己的需求和期望效果，选择最适合你的那一款！</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50/50">
+                        <tr>
+                            <th scope="col" class="py-3 px-4 rounded-l-lg">产品名称</th>
+                            <th scope="col" class="py-3 px-4">适用人群</th>
+                            <th scope="col" class="py-3 px-4">功效说明</th>
+                            <th scope="col" class="py-3 px-4 rounded-r-lg">产品体验</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white/50 border-b border-gray-200/50">
+                            <th scope="row" class="py-4 px-4 font-bold text-gray-900 whitespace-nowrap">乔雅登·丰颜XC</th>
+                            <td class="py-4 px-4">面部凹陷，追求轮廓<br>立体清晰者。</td>
+                            <td class="py-4 px-4">强力支撑塑形，专攻苹果肌、下巴等部位。效果 <mark>可维持长达24个月</mark>！</td>
+                            <td class="py-4 px-4">支撑力超强💪，像给轮廓打了“地基”，塑形效果立竿见影。</td>
+                        </tr>
+                        <tr class="bg-white/50 border-b border-gray-200/50">
+                            <th scope="row" class="py-4 px-4 font-bold text-gray-900 whitespace-nowrap">保柔缇·VOLUME</th>
+                            <td class="py-4 px-4">面部骨性结构流失，<br>需深层填充者。</td>
+                            <td class="py-4 px-4">优秀的回弹和组织融合性，填充颧颊、下颌等<mark class="alt">深层凹陷效果佳</mark>。</td>
+                            <td class="py-4 px-4">柔韧兼备，填充后与自身组织融合度高，表情自然不僵硬😉。</td>
+                        </tr>
+                        <tr class="bg-white/50">
+                            <th scope="row" class="py-4 px-4 font-bold text-gray-900 whitespace-nowrap">瑞蓝·定采</th>
+                            <td class="py-4 px-4">有法令纹等动态纹路，<br>或想精雕下巴者。</td>
+                            <td class="py-4 px-4">高弹力与高延展性，完美抚平动态纹路，同时能 <mark>精雕下颌线条</mark>。</td>
+                            <td class="py-4 px-4">“动静皆宜”的表情大师💃，做大笑等表情时也能保持平滑自然。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Technical Principles Block -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-microscope text-sky-500 mr-2"></i>技术原理解析</h3>
+            <p class="text-gray-600 mb-6">好的效果离不开尖端科技。这三款产品分别采用了不同的专利技术，让我们用大白话给你讲明白！👇</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-bold text-gray-800">乔雅登 - VYCROSS® 技术</h4>
+                    <p class="text-gray-600 mt-1">
+                        可以理解为一种 <mark>“智能混合”技术</mark>。它将不同长度的玻尿酸分子以黄金配比混合在一起，长的负责强力支撑，短的负责填充缝隙，最终形成一个既稳固又有弹性的三维结构。这就是它支撑力强、效果持久的秘密。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800">保柔缇 - CPM® 技术</h4>
+                    <p class="text-gray-600 mt-1">
+                        这是一种 <mark class="alt">“无缝融合”技术</mark>。它让玻尿酸凝胶内部有的地方密度高（提供支撑），有的地方密度低（保证柔和），像一块“智能海绵”。注射后能更好地与你的面部组织融合在一起，实现柔韧兼备、自然过渡的效果。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800">瑞蓝 - OBT® 技术</h4>
+                    <p class="text-gray-600 mt-1">
+                        这是一种 <mark>“超强弹性”技术</mark>。它制造出的玻尿酸凝胶像一张弹性极佳的“网”，在你做各种表情时，它能跟着肌肉一起拉伸和回弹，而不会断裂或移位。所以它特别适合用来填充法令纹这种动态区域，让你笑得更开怀！
+                    </p>
+                </div>
+            </div>
+        </div>
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/a8954d60-bafa-46e9-9a99-c7aa8f79bc2e.png" alt="" style="width:100%;display:block;margin-top: 1rem;" />
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/88043ae7-a988-47cf-87c0-da89a86df850.png" alt="" style="width:100%;display:block;" />
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/d662bb43-7cd7-46e3-89b3-15b599a503fe.png" alt="" style="width:100%;display:block;margin-bottom: 1rem;" />
+    </div>
+
+</body>
+</html>

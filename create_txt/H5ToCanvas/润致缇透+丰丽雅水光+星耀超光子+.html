@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光电水光联合焕肤方案</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    
+    <!-- Font Awesome CDN (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Fonts: Noto Sans SC (Source Han Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+         * FONT MAPPING:
+         * SourceHanSansSC-Normal-2 -> Noto Sans SC Regular 400
+         * SourceHanSansSC-Medium-2 -> Noto Sans SC Medium 500
+         * SourceHanSansSC-Bold-2   -> Noto Sans SC Bold 700
+        */
+        body {
+            font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%87%91%E5%B1%9E%E6%8B%89%E4%B8%9D%E6%84%9F%E9%93%B6%E8%89%B2%E8%83%8C%E6%99%AF.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-color: #f0f2f5; /* Fallback color */
+            color: #212529; /* Base text color */
+        }
+
+        /* Titles: Applying specific font weights and !important as requested */
+        h1 {
+            font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif !important;
+            font-weight: 700 !important; /* Bold */
+            font-size: 2.4rem !important;
+            color: #1a1e21 !important;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif !important;
+            font-weight: 500 !important; /* Medium */
+            color: #1a1e21 !important;
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif !important;
+            font-weight: 700 !important; /* Bold */
+        }
+
+        p {
+            font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+            font-weight: 400; /* Normal */
+        }
+
+        /* Custom highlight style */
+        mark {
+            background-color: rgba(255, 235, 179, 0.85);
+            color: #854d0e;
+            padding: 0.1em 0.3em;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        /* Content block styling with semi-transparent background */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px); /* Graceful degradation if supported, but background is visible */
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+        
+        /* Specific text-shadow for Synergy section title */
+        #synergy-title {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="flex justify-center">
+
+    <div class="w-full max-w-[550px] mx-auto px-4 pt-[100px] pb-16">
+        
+        <!-- Main Title -->
+        <header class="text-center mb-4">
+            <h1 class="leading-tight">润致缇透+丰丽雅+星耀超光子</h1>
+        </header>
+
+        <!-- Subtitle -->
+        <section class="text-center mb-10">
+            <h2 class="text-xl">光电 x 水光，1+1>2，开启肌肤「高光」时刻 ✨</h2>
+        </section>
+
+        <!-- Product Introduction Section -->
+        <section class="mb-10">
+            <div class="flex justify-between items-stretch gap-3" style="flex-direction: row !important;">
+                <!-- Product 1: 润致缇透 -->
+                <div class="flex-1 content-block text-center flex flex-col justify-start p-4">
+                    <h4 class="font-bold text-base mb-2">润致缇透</h4>
+                    <p class="text-sm leading-relaxed">国货实力派，精准补水💦。复配HA与氨基酸，直达真皮层，让皮肤咕咚咕咚喝饱水，告别干燥暗沉。</p>
+                </div>
+                <!-- Product 2: 丰丽雅水光 -->
+                <div class="flex-1 content-block text-center flex flex-col justify-start p-4">
+                    <h4 class="font-bold text-base mb-2">丰丽雅水光</h4>
+                    <p class="text-sm leading-relaxed">百搭水光CP，打好水润肌底。经典大中小分子HA配比，是开启你医美之旅的绝佳“第一步”！</p>
+                </div>
+                <!-- Product 3: 星耀超光子 -->
+                <div class="flex-1 content-block text-center flex flex-col justify-start p-4">
+                    <h4 class="font-bold text-base mb-2">星耀超光子</h4>
+                    <p class="text-sm leading-relaxed">全能光子选手，精准焕肤💡。丹麦黑科技，横扫色斑红血丝，更能激活胶原，让皮肤细腻又透亮。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Synergy Section -->
+        <section class="content-block mb-10">
+            <h3 id="synergy-title" class="text-xl text-center mb-4">强强联合，效果不止1+1+1</h3>
+            <p class="text-base leading-loose">
+                想象一下，这是一场针对你皮肤的「深度清洁+顶级滋养」联合作战！🚀
+                <br><br>
+                首先，<mark>星耀超光子作为先锋部队</mark>，利用先进的SWT双滤过技术，精准地“清扫”掉皮肤表层和中层的色素沉淀、红血丝等瑕疵，同时加热真皮层，唤醒沉睡的胶原蛋白，为你打造一块干净、平整的“画布”。
+                <br><br>
+                接着，<mark>润致缇透和丰丽雅这对“补水天团”</mark> 登场！它们将富含大小分子的非交联透明质酸和营养物质，像千军万马一样直接注入刚刚被“清扫”干净的真皮层。这不仅是简单的补水，更是在光电热效应后，为皮肤送上最及时、最丰盛的“营养大餐”🥣，修复、锁水、提亮一气呵成！
+                <br><br>
+                最终实现<mark>先破后立，内外兼修</mark>的绝佳效果，让你真正拥有由内而外透亮的健康好皮肤！
+            </p>
+        </section>
+        
+        <!-- 
+            ==============================================
+            CASE_IMAGES Placeholder
+            - Insert your <img> tags for case studies here.
+            - For best results, ensure images have a width of 100% 
+              to match the container width (550px).
+            - Example: <img src="path/to/your/image.jpg" alt="案例对比图" class="w-full rounded-lg my-6">
+            ==============================================
+        -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/da605e65-7808-485e-b3b1-3b2a52c57252.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+
+        <!-- Experience Section -->
+        <section class="content-block mb-10">
+            <h3 class="text-xl text-center mb-4">一场舒适的肌肤焕变之旅</h3>
+            <p class="text-base leading-loose">
+                告别对医美的紧张想象，整个过程更像是一次高科技的肌肤SPA。💆‍♀️
+                <br><br>
+                星耀超光子的体验感非常友好，全程只有温温热热的感觉，独特的风冷技术让舒适度大大提升，你只需要放松地戴上护目镜，享受变美的过程就好啦。
+                <br><br>
+                随后的水光注射环节，会有一些细微的针刺感，像是小蚂蚁在脸上轻轻爬过。为了收获水嫩Q弹的“水光肌”，这点感觉完全可以接受！做完后，敷上一片医用面膜，静待肌肤的惊喜蜕变。✨
+            </p>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="content-block mb-10">
+            <h3 class="text-xl text-center mb-4">揭秘背后的“黑科技”</h3>
+            <p class="text-base leading-loose">
+                你一定好奇，这么棒的效果是怎么实现的？🤔
+                <br><br>
+                <strong>✨ 星耀超光子：</strong> 它的核心是<mark>SWT®双滤过技术</mark>。普通光子像一个大网捕鱼，好坏都捞。而SWT就像一个经验丰富的老渔夫，用两层滤网，精准过滤掉对皮肤无用甚至有害的“杂光”，只留下最有效、最安全的光波直击病灶（黑色素、异常血管），所以它<mark>效果更好，也更温和</mark>。
+                <br><br>
+                <strong>💧 双重水光：</strong> 这里要划重点！水光里的透明质酸（HA）和我们常说的填充“玻尿酸”不一样。它们是<mark>非交联的、以小中分子为主的HA</mark>，任务不是填充塑形，而是作为“超级吸水海绵”被注入真皮层，直接为皮肤细胞提供水分。而<mark>润致缇透还额外添加了氨基酸</mark>，它们是合成胶原蛋白的“砖块”🧱，能帮助皮肤在光电治疗后更快地修复和新生。
+            </p>
+        </section>
+
+        <!-- Suitable Users Section -->
+        <section class="content-block">
+            <h3 class="text-xl text-center mb-4">这样的你，值得拥有</h3>
+            <div class="text-base leading-loose space-y-3">
+                <p>如果你正被以下问题困扰，那么这个王牌组合就是为你量身打造的！🎯</p>
+                <p><i class='fas fa-check-circle mr-2' style='color: #4CAF50;'></i>皮肤<mark>干燥缺水</mark>，感觉护肤品总是不吸收。</p>
+                <p><i class='fas fa-check-circle mr-2' style='color: #4CAF50;'></i>肤色<mark>暗沉、蜡黄</mark>，看起来没精神，缺乏光泽感。</p>
+                <p><i class='fas fa-check-circle mr-2' style='color: #4CAF50;'></i>脸上有<mark>晒斑、雀斑、痘印</mark>等色素问题。</p>
+                <p><i class='fas fa-check-circle mr-2' style='color: #4CAF50;'></i>面部有<mark>红血丝</mark>，一言不合就“脸红”。</p>
+                <p><i class='fas fa-check-circle mr-2' style='color: #4CAF50;'></i>毛孔粗大，皮肤<mark>粗糙不平滑</mark>。</p>
+                <p><i class='fas fa-check-circle mr-2' style='color: #4CAF50;'></i>希望<mark>一次性、综合性地改善肤质</mark>的医美入门或进阶者。</p>
+            </div>
+        </section>
+        
+    </div>
+
+</body>
+</html>

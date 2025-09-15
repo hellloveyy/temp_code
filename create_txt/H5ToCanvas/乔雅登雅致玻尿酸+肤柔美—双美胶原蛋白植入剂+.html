@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乔雅登雅致 + 双美胶原蛋白 联合方案</title>
+    
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Noto Sans SC (Source Han Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基础和背景设置 */
+        body {
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%87%91%E5%B1%9E%E6%8B%89%E4%B8%9D%E6%84%9F%E9%93%B6%E8%89%B2%E8%83%8C%E6%99%AF.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            background-position: center center;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            color: #2d3748; /* 深灰色字体，保证在银色背景上的可读性 */
+        }
+
+        /* 页面主容器 */
+        .page-container {
+            max-width: 550px !important;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem;
+        }
+
+        /* 字体和标题样式，增加 !important 提升优先级 */
+        h1, .font-h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 2.4rem !important;
+            color: #1a202c !important; /* 更深的近黑色 */
+            line-height: 1.2 !important;
+        }
+
+        h2, .font-h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important;
+            font-size: 1.25rem !important;
+            color: #1a202c !important;
+        }
+
+        h3, .font-h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.5rem !important;
+            color: #1a202c !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        /* “功效互补”标题增加文字阴影 */
+        .summary-title {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        p, li {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif !important;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4a5568; /* 柔和的灰色 */
+        }
+
+        /* 内容区块的毛玻璃质感背景 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.85); /* 半透明白色背景 */
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            -webkit-backdrop-filter: none; /* 确保不使用 backdrop-filter */
+            backdrop-filter: none;
+        }
+
+        /* Flex 容器，强制行排列 */
+        .force-row {
+            flex-direction: row !important;
+        }
+        
+        /* 高亮文字背景标签 */
+        .highlight {
+            padding: 0.1em 0.4em;
+            border-radius: 0.4em;
+            font-weight: 500;
+        }
+        .highlight-yellow { background-color: #fef9c3; color: #713f12; }
+        .highlight-pink   { background-color: #fce7f3; color: #831843; }
+        .highlight-cyan   { background-color: #cffafe; color: #155e75; }
+        .highlight-lime   { background-color: #ecfccb; color: #365314; }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="page-container">
+
+        <!-- 1. 海报标题 -->
+        <h1 class="font-h1 text-center mb-4">乔雅登雅致 + 双美胶原蛋白</h1>
+
+        <!-- 2. 一句话子标题 -->
+        <h2 class="font-h2 text-center mb-8">深层支撑 x 浅层焕活，双效合璧重塑年轻轮廓！✨</h2>
+        
+        <!-- 3. 子产品介绍 -->
+        <div class="flex force-row justify-center gap-4 mb-8">
+            <div class="flex-1 bg-white/70 p-4 rounded-lg shadow-sm text-center">
+                <h4 class="font-bold text-gray-800 mb-2">乔雅登雅致</h4>
+                <p class="text-sm leading-relaxed">美国艾尔建出品，专为中度皱纹设计，有效填充法令纹、川字纹，平滑肌肤，效果柔顺自然。</p>
+            </div>
+            <div class="flex-1 bg-white/70 p-4 rounded-lg shadow-sm text-center">
+                <h4 class="font-bold text-gray-800 mb-2">双美胶原蛋白</h4>
+                <p class="text-sm leading-relaxed">即时填充浅层细纹，更能刺激自身胶原再生，由内而外提升肌肤水润度与弹性。</p>
+            </div>
+        </div>
+
+        <!-- 4. 功效互补 -->
+        <div class="content-block">
+            <h3 class="font-h3 summary-title">强强联手，1+1 > 2 的年轻魔法 🤝</h3>
+            <p>
+                还在为单一产品效果有限而烦恼吗？🤔 
+                <br><br>
+                <span class="highlight highlight-yellow">乔雅登雅致</span> 就像房子的“钢筋”，利用其出色的 <span class="highlight highlight-pink">支撑力</span> 和 <span class="highlight highlight-pink">柔顺性</span>，从真皮深层将凹陷的皱纹“撑”起来，稳固面部结构。
+                <br><br>
+                而 <span class="highlight highlight-cyan">双美胶原蛋白</span> 则是精装修的“腻子”，作用于真皮浅层，<span class="highlight highlight-lime">抚平眼周、额头等细小纹路</span>，同时刺激肌肤“生产”更多自己的胶原蛋白，改善肤质，提升水润度。
+                <br><br>
+                一个主内深层支撑，一个主外浅层修复，二者结合，从里到外实现 <span class="highlight highlight-yellow">结构重塑+肤质改善</span> 的双重效果，堪称抗衰界的“黄金搭档”！
+            </p>
+        </div>
+        
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/a91a2b93-95b6-4019-8213-37b0abe6771b.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 5. 产品体验 -->
+        <div class="content-block">
+            <h3 class="font-h3">是一种怎样的体验？😌</h3>
+            <p>
+                想象一下，在一次舒适的午后，专业的医生为您进行治疗。乔雅登雅致因 <span class="highlight highlight-yellow">内含利多卡因</span>，注射过程的痛感大大降低，感觉更像是一次深层的按摩。
+                <br><br>
+                双美胶原蛋白的注射则更为精细，像是在为您的肌肤进行点对点的营养灌溉。治疗后，您会即刻看到 <span class="highlight highlight-pink">皱纹的淡化和面部的饱满</span>，但又非常自然，不会有僵硬感。随着时间推移，胶原蛋白的再生效果逐渐显现，皮肤会变得 <span class="highlight highlight-cyan">越来越细腻、透亮</span>……就像回到了几年前的自己，充满了自信和活力！💃
+            </p>
+        </div>
+
+        <!-- 6. 技术原理 -->
+        <div class="content-block">
+            <h3 class="font-h3">背后的“黑科技”是什么？🔬</h3>
+            <p>
+                乔雅登雅致的核心是 <span class="highlight highlight-yellow">HYLACROSS™专利技术</span>。它能制造出高浓度的 <span class="highlight highlight-pink">交联透明质酸</span>，形成一种柔顺平滑、无颗粒感的凝胶。这种结构让它在注入皮肤后能与组织更好地融合，<span class="highlight highlight-cyan">支撑力强且效果持久自然</span>。
+                <br><br>
+                双美胶原蛋白则采用了 <span class="highlight highlight-lime">SUNMAX病毒去除纯化技术</span>。它提取高纯度的猪源Ⅰ型胶原蛋白，这种蛋白与人体胶原蛋白的结构相似度极高，<span class="highlight highlight-yellow">不易产生过敏反应</span>。注入后，它不仅能起到即时填充作用，更重要的是，它会成为一个“支架”，<span class="highlight highlight-pink">引导并刺激我们自身的成纤维细胞产生新的胶原蛋白</span>，实现长效的肤质改善。
+            </p>
+        </div>
+
+        <!-- 7. 适用人群 -->
+        <div class="content-block">
+            <h3 class="font-h3">什么样的你适合这个组合？🙋‍♀️</h3>
+            <p>
+                如果您有以下困扰，这个黄金组合就是为您量身定制的：
+                <ul class="list-none space-y-3 mt-4">
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-green-500 mt-1 mr-3"></i><span>面部同时存在 <span class="highlight highlight-yellow">较深的法令纹、川字纹</span> 和 <span class="highlight highlight-pink">眼周、额头等部位的浅层细纹</span>。</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-green-500 mt-1 mr-3"></i><span>感觉皮肤 <span class="highlight highlight-cyan">松弛、缺乏弹性</span>，想要在填充皱纹的同时提升整体肤质和紧致度。</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-green-500 mt-1 mr-3"></i><span>追求 <span class="highlight highlight-lime">自然、不夸张</span> 的变美效果，希望悄悄变年轻。</span></li>
+                    <li class="flex items-start"><i class="fa-regular fa-circle-check text-green-500 mt-1 mr-3"></i><span>对生活品质有要求，希望选择 <span class="highlight highlight-yellow">经过市场和时间验证</span> 的可靠产品。</span></li>
+                </ul>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

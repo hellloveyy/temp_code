@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBL HERO 产品介绍</title>
+    
+    <!-- TailwindCSS 3.0+ via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    
+    <!-- Font Awesome 6 via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts for Source Han Sans SC (思源黑体) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基础样式和字体定义 */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-repeat: no-repeat;
+            background-position: center center;
+            color: #1a1a1a; /* 深色文字保证对比度 */
+        }
+
+        /* 标题字体样式，增加!important提升优先级 */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            color: #0B3C5D !important; /* 高饱和深蓝色 */
+            font-size: 2.8rem !important;
+            line-height: 1.2 !important;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important;
+            color: #1D5C86 !important; /* 高饱和中蓝色 */
+            font-size: 1.5rem !important;
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.25rem !important;
+            color: #333 !important;
+        }
+
+        /* 正文样式 */
+        p, li {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* 营销总结文字阴影效果 */
+        .summary-text-shadow {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 内容区块的毛玻璃质感背景 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 案例图片占位区块 */
+        .case-image-container {
+            border-radius: 16px;
+            margin-top: 2rem;
+            margin-bottom: 2rem; /* 与下方内容块保持距离 */
+            padding: 2rem;
+            background-color: rgba(230, 230, 230, 0.5);
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            border: 2px dashed #aaa;
+        }
+
+        /* 重点文字高亮背景标签 */
+        .highlight {
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        .highlight-blue {
+            background-color: rgba(173, 216, 230, 0.7); /* 淡蓝色 */
+        }
+        .highlight-yellow {
+            background-color: rgba(255, 253, 186, 0.8); /* 淡黄色 */
+        }
+        .highlight-green {
+            background-color: rgba(144, 238, 144, 0.6); /* 淡绿色 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div style="max-width: 550px; padding-top: 100px;" class="mx-auto px-4">
+
+        <!-- 大标题和子标题 -->
+        <h1 class="text-center">BBL HERO</h1>
+        <h2 class="text-center mt-2">光子嫩肤界的“超级英雄” 🚀</h2>
+
+        <!-- 产品简要营销总结 -->
+        <div class="mt-8 text-center px-2">
+            <p class="summary-text-shadow text-lg leading-relaxed">
+                还在为传统光子治疗的缓慢和局限性而烦恼吗？来自美国Sciton公司的<strong class="font-bold">BBL HERO</strong>，以颠覆性的<span class="highlight highlight-blue">HERO技术</span>，将光子嫩肤带入全新纪元！
+                <br><br>
+                它不仅是面部美容的利器，更是实现<strong class="font-bold">「全身嫩肤自由」</strong>的终极解决方案。想象一下，用一杯咖啡的时间☕，就能让手臂、后背的肌肤也如面庞般细腻光滑，这不再是梦想！
+            </p>
+        </div>
+        
+        <!-- 案例图片占位区块 -->
+            
+            <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/93982634-cbe5-4fce-91a5-359fbcaf446f.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 功效说明 -->
+        <div class="content-block">
+            <h3><i class="fas fa-magic-wand-sparkles mr-2 text-pink-500"></i>解锁你的“发光肌”</h3>
+            <p class="mt-4">
+                BBL HERO就像一位全能的皮肤管理大师，能精准解决多种肌肤困扰，让你的美不止于表面！
+            </p>
+            <ul class="mt-3 list-none space-y-3">
+                <li>✨ <strong class="text-gray-800">精准祛斑：</strong>不管是晒斑、雀斑还是色素沉着，BBL HERO都能精准锁定并击碎黑色素，<span class="highlight highlight-yellow">让脸蛋干净透亮，告别斑点烦恼。</span></li>
+                <li>😊 <strong class="text-gray-800">告别泛红：</strong>有效封闭扩张的毛细血管，显著改善红血丝和玫瑰痤疮问题，<span class="highlight highlight-green">让肌肤恢复健康状态，不再做“红脸关公”。</span></li>
+                <li>🌟 <strong class="text-gray-800">匀净肤色：</strong>全面改善肤色不均、暗沉，提亮整体肤色，素颜也能拥有自带滤镜般的光泽感。</li>
+                <li>📈 <strong class="text-gray-800">胶原新生：</strong>通过热效应刺激真皮层，激活胶原蛋白和弹力纤维重组再生，<span class="highlight highlight-blue">让皮肤更紧致、更Q弹，悄悄抚平细纹。</span></li>
+            </ul>
+             <p class="mt-4 text-sm text-gray-600">
+                💡 <strong>维持时间：</strong>通常建议3-4次为一个完整疗程。完成疗程后，在配合良好防晒和日常护肤的情况下，效果可以维持一年甚至更长时间哦！
+            </p>
+        </div>
+
+        <!-- 产品体验 -->
+        <div class="content-block">
+            <h3><i class="fas fa-couch mr-2 text-purple-500"></i>“午休美容”新体验</h3>
+            <p class="mt-4">
+                传统光子治疗像“盖章”，又慢又有点疼？BBL HERO将彻底颠覆你的认知！
+            </p>
+            <p class="mt-3">
+                它的治疗体验主打一个词：<strong class="text-gray-800">“快”与“舒适”</strong>。
+                <br><br>
+                得益于<span class="highlight highlight-blue">HERO快速滑动技术</span>，治疗头可以在皮肤上流畅滑动，不再是点对点的“盖章”模式。治疗大面积部位（如后背、四肢）的速度提升了<strong class="font-bold">4倍</strong>！做个全面部也仅需几分钟。
+                <br><br>
+                同时，<span class="highlight highlight-green">升级的蓝宝石冷却系统</span>全程为皮肤降温，体感就像冰凉的宝石在皮肤上滑过，温温热热，非常舒适，大大降低了灼热感。
+            </p>
+        </div>
+
+        <!-- 产品特性 -->
+        <div class="content-block">
+            <h3><i class="fas fa-star-of-life mr-2 text-red-500"></i>硬核科技，效果保障</h3>
+            <p class="mt-4">
+                BBL HERO之所以强大，源于它背后的“黑科技”组合拳：
+            </p>
+            <ul class="mt-3 list-none space-y-3">
+                <li><strong>1. HERO核心技术：</strong>
+                    <ul class="list-disc list-inside mt-2 ml-4 text-gray-700 space-y-1">
+                        <li><span class="highlight highlight-blue">4倍速度：</span>滑动式治疗，效率飙升，全身治疗不是梦。</li>
+                        <li><span class="highlight highlight-yellow">3倍峰值能量：</span>能量输出更强劲，效果更上一层楼。</li>
+                        <li><span class="highlight highlight-green">2倍冷却效能：</span>治疗过程冰爽舒适，安全性大大提高。</li>
+                    </ul>
+                </li>
+                <li class="pt-2"><strong>2. 多功能滤片：</strong><br>内置多种不同波段的智能滤片，医生可以根据你的具体皮肤问题（色斑、泛红、嫩肤等）“对症下药”，实现<span class="highlight highlight-blue">个性化、精准化</span>的治疗。</li>
+                <li class="pt-2"><strong>3. 全身适用性：</strong><br>打破了光子嫩肤只能用于面颈部的局限，<strong class="text-gray-800">手臂、胸口、后背、大腿</strong>……任何你希望改善的部位，BBL HERO都能覆盖到！</li>
+            </ul>
+        </div>
+        
+        <!-- 技术原理 -->
+        <div class="content-block">
+            <h3><i class="fas fa-atom mr-2 text-blue-500"></i>光的力量，科学焕肤</h3>
+            <p class="mt-4">
+                听起来很神奇，但原理其实很科学！BBL HERO使用的是一种叫<strong class="text-gray-800">“强脉冲光”（IPL）</strong>的技术。
+            </p>
+            <p class="mt-3">
+                它会发射一段特定波普范围的光束，这些光能被我们皮肤中的“靶组织”——也就是<span class="highlight highlight-yellow">黑色素</span>和<span class="highlight highlight-green">血红蛋白</span>选择性地吸收。
+                <br><br>
+                吸收光能后，这些色素团块会瞬间升温并被“爆破”分解，然后随着身体的新陈代谢排出体外，从而达到祛斑、祛红的效果。
+                <br><br>
+                此外，这种光热作用还能温和地刺激皮肤深层的成纤维细胞，让它们努力工作，生产出更多的<strong class="font-bold">胶原蛋白</strong>，皮肤自然就变得紧致有弹性啦！
+            </p>
+        </div>
+
+        <!-- 适用人群 -->
+        <div class="content-block">
+            <h3><i class="fas fa-user-check mr-2 text-green-500"></i>你是BBL HERO要找的人吗？</h3>
+            <p class="mt-4">
+                如果你正被以下问题困扰，那么恭喜你，BBL HERO就是你的“本命”项目！🥳
+            </p>
+            <ul class="mt-3 list-none space-y-3">
+                <li>😩 肤色暗沉、蜡黄，总被人问是不是没睡好？</li>
+                <li>🥵 脸上、身上有晒斑、雀斑、老年斑等色素沉着？</li>
+                <li>😳 皮肤敏感，一言不合就泛红，红血丝明显？</li>
+                <li>🤔 毛孔粗大，皮肤粗糙，渴望拥有细腻“陶瓷肌”？</li>
+                <li>😫 初老迹象显现，想改善细纹、提升皮肤紧致度？</li>
+                <li>✨ 希望从头到脚都拥有白皙、光滑、健康的肌肤？</li>
+            </ul>
+        </div>
+        
+    </div>
+
+</body>
+</html>

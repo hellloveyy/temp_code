@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水光自由卡（任选三支）</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Source Han Sans SC (思源黑体) CDN -->
+    <style>
+        @import url('https://cdn.jsdelivr.net/npm/source-han-sans-sc@2.0.1/css/source-han-sans-sc.min.css');
+    </style>
+
+    <style>
+        /* 基础和字体设置 */
+        body {
+            font-family: 'Source Han Sans SC', 'SourceHanSansSC-Normal-2', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%87%91%E5%B1%9E%E6%8B%89%E4%B8%9D%E6%84%9F%E9%93%B6%E8%89%B2%E8%83%8C%E6%99%AF.jpg');
+            background-color: #f0f2f5; /* 银灰色调的备用背景色 */
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            background-repeat: no-repeat;
+            color: #1a202c; /* 深灰色字体，保证在银灰色背景上的可读性 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 字体家族定义 */
+        .font-normal-2 { font-family: 'Source Han Sans SC', 'SourceHanSansSC-Normal-2', sans-serif; font-weight: 400; }
+        .font-medium-2 { font-family: 'Source Han Sans SC', 'SourceHanSansSC-Medium-2', sans-serif; font-weight: 500; }
+        .font-bold-2 { font-family: 'Source Han Sans SC', 'SourceHanSansSC-Bold-2', sans-serif; font-weight: 700; }
+
+        /* 标题样式，增加 !important 提升优先级 */
+        h1 {
+            font-size: 2.8rem !important; /* 44px */
+            line-height: 1.2 !important;
+            color: #4338CA !important; /* 高饱和度的靛蓝色 */
+        }
+        h2 {
+            font-size: 1.5rem !important; /* 24px */
+            line-height: 1.4 !important;
+            color: #5B21B6 !important; /* 高饱和度的紫色 */
+        }
+        h3 {
+            font-size: 1.25rem !important; /* 20px */
+            line-height: 1.5 !important;
+            color: #334155 !important; /* 标题使用更深的板岩色 */
+        }
+
+        /* 内容区块的毛玻璃质感背景 */
+        .glass-bg {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem; /* 24px */
+            margin-top: 1.5rem; /* 24px */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* 营销总结文字阴影 */
+        .summary-text-shadow {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 重点文字高亮背景 */
+        .highlight-pink { background-color: rgba(236, 72, 153, 0.15); padding: 0.1em 0.4em; border-radius: 0.3em; font-weight: 500;}
+        .highlight-blue { background-color: rgba(59, 130, 246, 0.15); padding: 0.1em 0.4em; border-radius: 0.3em; font-weight: 500;}
+        .highlight-green { background-color: rgba(16, 185, 129, 0.15); padding: 0.1em 0.4em; border-radius: 0.3em; font-weight: 500;}
+        
+        /* 表格样式优化 */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .custom-table th, .custom-table td {
+            padding: 0.75rem 0.5rem;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .custom-table th {
+            font-weight: 500;
+            color: #475569;
+        }
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        .custom-table td:first-child {
+            font-weight: 500;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="font-normal-2">
+
+    <div class="max-w-[550px] mx-auto pt-[100px] px-4 pb-16">
+
+        <!-- 大标题和子标题 -->
+        <h1 class="font-bold-2 text-center">水光自由卡（任选三支）</h1>
+        <h2 class="font-medium-2 text-center">三支水光自由配，素颜也发光✨</h2>
+
+        <!-- 1. 产品简要营销总结 -->
+        <p class="text-center text-lg mt-8 text-slate-700 summary-text-shadow">
+            告别选择困难症！「水光自由卡」让你随心搭配，精选三款王牌水光，无论是想<span class="highlight-pink">抗氧抗糖</span>、<span class="highlight-blue">修复屏障</span>还是<span class="highlight-green">补充胶原</span>，一次满足！🎯 打造通透感素颜肌，就从这次自由选择开始。
+        </p>
+
+        <!-- 2. N选N产品组合表格 -->
+        <div class="glass-bg">
+            <h3 class="font-bold-2 text-center mb-4 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+                王牌三巨头，随心搭配
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+            </h3>
+            <p class="text-center text-sm text-slate-500 mb-6">从下面三款人气项目中，自由选择三支，定制你的专属焕肤方案！</p>
+            
+            <div class="overflow-x-auto">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>适用人群</th>
+                            <th>功效说明</th>
+                            <th>产品体验</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>普凡缇315</strong></td>
+                            <td>初老肌、想补充胶原蛋白的姐妹</td>
+                            <td>补充皮肤里的“婴儿胶原”，让皮肤<span class="highlight-green">紧致弹润</span>，有效收缩毛孔、淡化干纹细纹。</td>
+                            <td>肤感温和，为肌肤注入新生能量，感受嘭弹活力。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>普丽兰修复X型</strong></td>
+                            <td>敏感肌、痘痘肌、术后需要快速修复的宝子</td>
+                            <td>核心PDRN成分强力<span class="highlight-blue">抗炎舒敏</span>，修复受损屏障，改善泛红，稳住皮肤好状态。</td>
+                            <td>就像肌肤的“灭火器”🧯，快速退红，修复力MAX！</td>
+                        </tr>
+                        <tr>
+                            <td><strong>冭活泡泡针</strong></td>
+                            <td>肤色暗黄、有抗糖抗氧需求的熬夜党</td>
+                            <td>L-肌肽精准<span class="highlight-pink">抗糖抗氧化</span>，提亮肤色、击退黄气；配合双分子HA深层补水。</td>
+                            <td>像给皮肤喝了一杯“抗氧特饮”🍹，由内而外透亮。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        
+        <!-- 4. 技术原理 -->
+        <div class="glass-bg">
+            <h3 class="font-bold-2 mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-microscope text-sky-600"></i>
+                硬核技术解码
+            </h3>
+
+            <div class="space-y-6">
+                <div>
+                    <h4 class="font-bold-2 text-base text-slate-800 mb-2">🧬 普凡缇315：重塑“婴儿肌”的胶原蛋白</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        它的核心是<span class="highlight-green">重组III型人源化胶原蛋白</span>。你可以把它想象成我们年轻时皮肤里最丰富、最能让脸蛋饱满Q弹的“婴儿胶原”。随着年龄增长它会流失，而普凡缇就是直接把它补充回去，从根源上<span class="highlight-green">提升皮肤弹性和紧致度</span>，让毛孔和细纹都“隐形”～
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold-2 text-base text-slate-800 mb-2">🐟 普丽兰修复X型：来自三文鱼的“细胞修复师”</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        神奇的PDRN成分，提取自三文鱼，它是一小段DNA片段。进入皮肤后，它不像普通营养成分那样被动吸收，而是像一个<span class="highlight-blue">“指令官”</span>，主动向我们的皮肤细胞发出“快去修复！”的信号 📢。因此，它能<span class="highlight-blue">高效抗炎、加速创口愈合、强韧皮肤屏障</span>，是敏感肌和术后修复的救星。
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold-2 text-base text-slate-800 mb-2">🫧 冭活泡泡针：精准对抗“糖化脸”的抗氧卫士</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        熬夜、爱吃甜食会让皮肤“糖化”，变得暗黄粗糙。冭活的王牌成分<span class="highlight-pink">L-肌肽</span>，就是专门对抗这个问题的“高手”！它能有效<span class="highlight-pink">清除糖化产物、抵抗氧化</span>，帮你扫除黄气，提亮肤色。同时复配<span class="highlight-pink">双分子非交联HA</span>，浅层补水、深层锁水，让皮肤喝饱水，自然通透有光泽。
+                    </p>
+                </div>
+            </div>
+        </div>
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/075272f4-f150-43e1-9246-f62c25f69ccc.png" alt="" style="width:100%;display:block;margin-top: 1rem;" />
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/11a6cd1b-53ed-4238-b899-d0b16517c8bc.png" alt="" style="width:100%;display:block;" />
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/e45ea82b-ac27-4bca-9f74-4d837b3d9fa5.png" alt="" style="width:100%;display:block;margin-bottom: 1rem;" />
+    </div>
+
+</body>
+</html>

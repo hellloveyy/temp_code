@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>润致缇透动能素+英诺水动力+润百颜玻玻 | 深度科普</title>
+    
+    <!-- TailwindCSS v3.4.1 CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    
+    <!-- Google Fonts (Noto Sans SC is the open-source version of Source Han Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+         * 设计师笔记:
+         * - 字体: 使用 Noto Sans SC (思源黑体) 来满足 SourceHanSansSC 的要求。
+         * - 颜色: 选择了深邃的海军蓝 (#1a3a5a) 作为主文字色，确保在淡蓝色水滴背景上的可读性。
+         * - 布局: 采用 550px 的最大宽度，为 Pad 竖屏阅读和截图分享提供了最佳画幅。
+         * - 模块: 内容块使用半透明白色背景，营造出轻盈、干净的毛玻璃质感，让文字更聚焦。
+        */
+
+        /* 定义字体族 */
+        .font-normal-2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 400; }
+        .font-medium-2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 500; }
+        .font-bold-2 { font-family: 'Noto Sans SC', sans-serif; font-weight: 700; }
+
+        body {
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E6%B7%A1%E8%93%9D%E7%99%BD%E8%89%B2%E6%B0%B4%E6%BB%B4.png');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #1a3a5a; /* 深海军蓝，与背景形成清晰对比 */
+        }
+        
+        /* 大标题: 字体、大小和颜色 */
+        h1.main-title {
+            font-size: 2.4rem;
+            color: #0b2a4a; /* 高饱和度深蓝色，突出视觉焦点 */
+        }
+        
+        /* 子标题: 添加文字阴影以增强质感 */
+        h2.sub-title {
+            color: #1a3a5a;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 小标题: 字体和间距 */
+        h3.section-title {
+            font-size: 1.25rem; /* 20px */
+            line-height: 1.75rem; /* 28px */
+            margin-bottom: 0.75rem; /* 12px */
+        }
+
+        /* 确保 h 标签不被 Tailwind CSS Preflight 完全重置，保留部分默认语义样式 */
+        h1, h2, h3, h4, h5, h6 {
+            font-size: revert; 
+            font-weight: revert;
+        }
+
+        /* 自定义高亮背景标签 */
+        .highlight-yellow {
+            background-color: rgba(254, 249, 195, 0.8); /* bg-yellow-100 with opacity */
+            padding: 0.1em 0.4em;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .highlight-blue {
+            background-color: rgba(219, 234, 254, 0.8); /* bg-blue-100 with opacity */
+            padding: 0.1em 0.4em;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .highlight-green {
+            background-color: rgba(209, 250, 229, 0.8); /* bg-green-100 with opacity */
+            padding: 0.1em 0.4em;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        /* 内容区块的毛玻璃质感 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem; /* 24px */
+            margin-top: 2rem; /* 32px */
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+    </style>
+</head>
+<body class="font-normal-2">
+
+    <main class="mx-auto" style="max-width: 550px; padding-top: 100px; padding-left: 1rem; padding-right: 1rem;">
+        
+        <!-- 大标题 -->
+        <h1 class="main-title font-bold-2 text-center">润致+英诺+润百颜</h1>
+        
+        <!-- 一句话卖点子标题 -->
+        <h2 class="sub-title font-medium-2 text-xl text-center mt-2">
+            全面改善干纹暗沉，还原光泽婴儿肌 ✨
+        </h2>
+
+        <!-- 套餐商品简介 -->
+        <div class="mt-8">
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-white/80 p-3 rounded-xl shadow-sm border border-white/50">
+                    <p class="font-bold-2 text-base">润致缇透动能素</p>
+                    <p class="text-sm mt-1 text-slate-600">紧致提升，淡化纹路</p>
+                </div>
+                <div class="bg-white/80 p-3 rounded-xl shadow-sm border border-white/50">
+                    <p class="font-bold-2 text-base">英诺水动力</p>
+                    <p class="text-sm mt-1 text-slate-600">深层补水，提亮肤色</p>
+                </div>
+                <div class="bg-white/80 p-3 rounded-xl shadow-sm border border-white/50">
+                    <p class="font-bold-2 text-base">润百颜玻玻</p>
+                    <p class="text-sm mt-1 text-slate-600">强效锁水，充盈肌底</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 功效互补 -->
+        <section class="content-block">
+            <h3 class="section-title font-bold-2">🤝 功效互补：1+1+1 > 3 的美肤魔法</h3>
+            <p class="text-base leading-relaxed">
+                还在为选择哪款产品而纠结吗？小孩子才做选择，成年人全都要！这套神仙组合，就是为了解决你的“选择困难症”而生。
+                <br><br>
+                想象一下，<span class="highlight-blue">润百颜玻玻</span>像为你的皮肤深层“水库”注满水 💧，打好坚实的保湿基础；接着<span class="highlight-green">英诺水动力</span>不仅再次补水，更带来丰富的营养成分，像给土壤施加“高效肥料”🌿，提亮肤色，击退暗沉；最后，<span class="highlight-yellow">润致缇透动能素</span>登场，它就像一张“隐形弹力网”🕸️，利用独特的自交联技术和氨基酸，收紧肌肤，抚平干纹细纹，让皮肤又润、又亮、又紧致！
+                <br><br>
+                三者强强联合，从<span class="font-bold-2">补水、营养、提拉</span>三个维度协同作用，效果绝不是简单叠加，而是指数级提升！
+            </p>
+        </section>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/0926e584-84a3-4492-b50b-ab0662d1627b.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 产品体验 -->
+        <section class="content-block">
+            <h3 class="section-title font-bold-2">💆‍♀️ 产品体验：一场温柔的焕肤之旅</h3>
+            <p class="text-base leading-relaxed">
+                整个过程就像给皮肤做了一次奢华的SPA。专业的医生会根据你的肤质，通过非常细微的注射方式，将营养精华精准送达真皮层。
+                <br><br>
+                你可能会感觉到轻微的触感，但整体非常舒适。做完之后，皮肤可能会有轻微的泛红，但这都是正常的，就像刚刚做完一次深度清洁面膜一样，很快就会消退。
+                <br><br>
+                接下来几天，你会惊喜地发现，皮肤一天比一天水润，摸起来<span class="highlight-yellow">软软嫩嫩</span>，上妆也变得超级服帖。那种由内而外透出的健康光泽感，是再贵的粉底都伪装不出来的！😍
+            </p>
+        </section>
+
+        <!-- 技术原理 -->
+        <section class="content-block">
+            <h3 class="section-title font-bold-2">🔬 技术原理：揭秘背后的硬核科技</h3>
+            <p class="text-base leading-relaxed">
+                好效果离不开强大的科技支撑：
+                <br><br>
+                ✨ <strong>润致缇透动能素:</strong> 核心是<span class="highlight-yellow">MoPA™自交联技术</span>。它让非交联的玻尿酸分子能“手拉手”形成稳定的微支撑结构，既能补水，又能提供轻度的支撑力，实现“治养一体”的抗衰效果。
+                <br><br>
+                💧 <strong>英诺水动力:</strong> 采用了科学复配的理念，将<span class="highlight-green">高浓度的小分子玻尿酸</span>与多种维生素、氨基酸、抗氧化剂等营养成分融合。它能快速渗透，为皮肤细胞提供一顿丰盛的“营养大餐”，专门对抗氧化和暗沉。
+                <br><br>
+                💦 <strong>润百颜玻玻:</strong> 来自全球最大的玻尿酸生产商华熙生物，品质无需多言。它采用<span class="highlight-blue">高纯度的非交联玻尿酸</span>，专注于最纯粹的补水和锁水，是构建健康皮肤屏障的基石。
+            </p>
+        </section>
+        
+        <!-- 适用人群 -->
+        <section class="content-block">
+            <h3 class="section-title font-bold-2">🎯 适用人群：看看你是否需要它</h3>
+            <p class="text-base leading-relaxed">
+                如果你有以下困扰，那么这套组合就是为你量身定制的：
+                <br><br>
+                - 皮肤<span class="highlight-blue">干燥缺水</span>，感觉怎么补水都“喝不饱”的人。🌵<br>
+                - 肤色<span class="highlight-green">暗沉、不均</span>，想要拥有通透光泽感的人。💡<br>
+                - 脸上开始出现<span class="highlight-yellow">干纹、细纹</span>，想提前抗衰的初老人群。⏳<br>
+                - 皮肤<span class="font-bold-2">粗糙、毛孔明显</span>，渴望拥有婴儿般细腻肌肤的人。🥚<br>
+                - 经常熬夜、压力大，导致<span class="font-bold-2">皮肤状态不稳定</span>的都市丽人。👩‍💻
+            </p>
+        </section>
+
+        <!-- 术后恢复 -->
+        <section class="content-block" style="margin-bottom: 5rem;">
+            <h3 class="section-title font-bold-2">📋 术后恢复：几件小事让你效果加倍</h3>
+            <p class="text-base leading-relaxed">
+                想要效果最大化，术后护理一定要跟上哦！记住这几点，轻松度过恢复期：
+                <br><br>
+                1.  <strong>黄金24小时：</strong> 治疗后的24小时内，<span class="highlight-blue">针眼处不要沾水</span>，保持面部清洁干燥。
+                <br><br>
+                2.  <strong>温柔呵护：</strong> 几天内避免用力揉搓或按摩面部，让营养成分安心“安家”。
+                <br><br>
+                3.  <strong>防晒是关键：</strong> 出门一定要<span class="highlight-yellow">严格防晒</span>！防晒霜、遮阳伞、帽子都安排上，避免紫外线刺激。☀️
+                <br><br>
+                4.  <strong>健康生活：</strong> 短期内避免去桑拿、泡温泉等高温环境，也尽量避免剧烈运动和饮酒，给皮肤一个安静的修复环境。
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

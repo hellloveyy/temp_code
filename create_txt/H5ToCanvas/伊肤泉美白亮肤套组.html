@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伊肤泉美白亮肤套组 | 移动端产品介绍</title>
+    
+    <!-- TailwindCSS 3.0+ via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    
+    <!-- Source Han Sans SC Font via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/source-han-sans-sc-vf@2.0.0/SourceHanSansSC-VF.min.css">
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* 基础样式和字体定义 */
+        body {
+            font-family: 'Source Han Sans SC VF', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #2D3748; /* 深灰蓝，与银白背景对比清晰 */
+        }
+
+        /* 页面主容器 */
+        .page-container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem; /* 顶部100px padding, 左右 1rem, 底部 2rem */
+        }
+
+        /* 标题样式 - 确保不受继承影响 */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: normal; /* 重置 Tailwind Preflight 可能带来的影响 */
+            font-size: revert; /* 同样重置 */
+        }
+
+        /* 大标题 H1 */
+        h1 {
+            font-family: 'Source Han Sans SC VF', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700; /* Bold */
+            font-size: 2.5rem; /* 40px */
+            line-height: 1.3;
+            text-align: center;
+            color: #1A202C; /* 更深的颜色，突出醒目 */
+            margin-bottom: 0.5rem;
+        }
+
+        /* 子标题 H2 */
+        h2 {
+            font-family: 'Source Han Sans SC VF', 'SourceHanSansSC-Medium-2', sans-serif;
+            font-weight: 500; /* Medium */
+            font-size: 1.25rem; /* 20px */
+            line-height: 1.5;
+            text-align: center;
+            color: #4A5568; /* 高饱和度的辅助色 */
+            margin-bottom: 3rem;
+        }
+        
+        /* 小标题 H3 */
+        h3 {
+            font-family: 'Source Han Sans SC VF', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700; /* Bold */
+            font-size: 1.125rem; /* 18px */
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            color: #2D3748;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 i {
+            color: #718096;
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        /* 正文段落 P */
+        p {
+            font-family: 'Source Han Sans SC VF', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400; /* Normal */
+            font-size: 1rem; /* 16px */
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* 内容区块 - 毛玻璃效果 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem; /* 24px */
+            margin-bottom: 2rem; /* 32px */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 营销总结模块 - 无背景，有文字阴影 */
+        #product-summary {
+            margin-bottom: 2.5rem;
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        #product-summary p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: center;
+            color: #1A202C;
+        }
+
+        /* 案例图容器 */
+        .case-images-container {
+            margin-bottom: 2.5rem; /* 与下方内容块保持距离 */
+            border-radius: 1rem;
+            overflow: hidden; /* 确保内部图片遵循圆角 */
+        }
+
+        /* 重点文字高亮样式 */
+        .highlight {
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        .highlight-yellow {
+            background-color: rgba(254, 243, 199, 0.9);
+            color: #92400E;
+        }
+        .highlight-blue {
+            background-color: rgba(219, 234, 254, 0.9);
+            color: #1E40AF;
+        }
+        .highlight-pink {
+            background-color: rgba(252, 231, 243, 0.9);
+            color: #9D2449;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="page-container">
+        <!-- 海报标题 -->
+        <h1>伊肤泉美白亮肤套组</h1>
+        
+        <!-- 副标题，增加呼吸感 -->
+        <h2>✨ 解锁肌肤原生光采，告别暗沉瑕疵 ✨</h2>
+
+        <!-- 产品简要营销总结 -->
+        <div id="product-summary">
+            <p>
+                还在为肤色不均、痘印遍布而烦恼吗？😫<br>
+                伊肤泉科技美白方案，就像为你肌肤内置的“聚光灯”！<br>
+                <span class="highlight-pink">从源头击退黑色素</span>，层层净化，让你告别厚重遮瑕，由内而外焕发透亮光采，轻松拥有水润、白皙、通透的“灯泡肌”！💡
+            </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+        <div class="case-images-container">
+            <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/2d8af866-7555-4018-b8a9-5fdaba30fa4a.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+        </div>
+
+        <!-- 功效说明 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i>功效说明</h3>
+            <p>
+                伊肤泉美白亮肤套组是一项综合性的肤质改善方案，它能为你带来：<br><br>
+                - <strong>深度提亮：</strong>有效改善全脸肤色暗沉、蜡黄，让肌肤恢复白皙匀净。<br>
+                - <strong>淡化瑕疵：</strong>针对性<span class="highlight-yellow">淡化顽固痘印、色斑</span>及日晒斑，还原无瑕美肌。🎯<br>
+                - <strong>提升光泽：</strong>改善肌肤粗糙质感，提升皮肤的透明度和光泽感，看起来水光满满。<br><br>
+                通常在接受1-2次治疗后就能看到明显改善。为达到并维持最佳效果，建议按疗程治疗（3-5次为一疗程），之后每隔数月进行一次维养，即可<span class="highlight-blue">长久保持肌肤的透亮状态</span>。
+            </p>
+        </div>
+        
+        <!-- 产品体验 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-face-smile-beam"></i>产品体验</h3>
+            <p>
+                整个过程非常舒适，就像一次给肌肤做的深度SPA。💆‍♀️<br><br>
+                治疗前会进行专业的面部清洁和消毒。治疗时，你可能会感觉到轻微的、类似小刷子拂过的触感，<span class="highlight-pink">几乎没有痛感</span>，完全在可接受范围内。<br><br>
+                整个过程耗时短，做完后稍作冰敷舒缓，就可以正常生活啦，是真正的“午休式变美”项目！
+            </p>
+        </div>
+
+        <!-- 产品特性 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-star"></i>产品特性</h3>
+            <p>
+                1. <strong>多维通路，协同增效：</strong>采用多种经典美白成分的<span class="highlight-yellow">黄金复配方案</span>，从黑色素生成的源头抑制、到转运过程的阻断，再到已生成黑色素的代谢，多管齐下，美白更高效、更彻底。💪<br><br>
+                2. <strong>靶向渗透，直达肌底：</strong>通过专业的导入技术，将高浓度的活性精华成分精准输送到皮肤中胚层，确保营养被“吃”透，效果远非普通涂抹护肤品可比。💧<br><br>
+                3. <strong>成分温和，安心变美：</strong>所有成分均经过严格筛选，在保证效果的同时，<span class="highlight-blue">最大程度降低了刺激风险</span>，为你的美丽保驾护航。
+            </p>
+        </div>
+
+        <!-- 适用人群 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-user-check"></i>适用人群</h3>
+            <p>
+                如果你有以下困扰，伊肤泉美白亮肤套组就是为你量身定制的哦：<br><br>
+                - 肤色暗沉、不均，总感觉气色不好的“熬夜脸”。😴<br>
+                - 脸上布满新旧<span class="highlight-pink">痘印、色素沉着</span>，上妆都难以遮盖。<br>
+                - 经过日晒后出现的肤色变黑或晒斑问题。☀️<br>
+                - 希望整体<span class="highlight-yellow">提升肌肤细腻度和光泽度</span>，追求更高阶肤质的爱美人士。
+            </p>
+        </div>
+
+        <!-- 技术原理 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-microchip"></i>技术原理</h3>
+            <p>
+                我们的皮肤为什么会变黑、长斑？元凶就是“黑色素”！伊肤泉美白亮肤套组的原理，就是一场针对黑色素的“围剿战”。<br><br>
+                首先，通过核心成分抑制“酪氨酸酶”的活性，这是黑色素生产线上的关键“开关”，<span class="highlight-blue">从源头减少黑色素的产量</span>。<br><br>
+                接着，阻断黑色素细胞向表皮细胞的“运输通道”，让生产出来的黑色素“无路可走”。<br><br>
+                最后，加速含有黑色素的角质细胞代谢脱落，让皮肤快速白回来。这种将<span class="highlight-yellow">高活性成分直接作用于肌底</span>的方式，和市面上很多仅仅作用于皮肤表面的“水光”项目有本质区别，效果更深入、更持久。
+            </p>
+        </div>
+        
+        <!-- 术后恢复 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-shield-halved"></i>术后恢复</h3>
+            <p>
+                术后护理做得好，效果才能事半功倍！请记住以下几点哦：<br><br>
+                - <strong>黄金24小时：</strong>术后几小时内，面部可能会有轻微泛红，这是正常现象，会很快消退。24小时内请避免沾水和化妆。🚫💄<br><br>
+                - <strong>补水是关键：</strong>术后3-7天是皮肤的“大口喝水期”，请使用医用级别的<span class="highlight-blue">补水面膜和保湿产品</span>，加强保湿，能让皮肤恢复得更快更好。<br><br>
+                - <strong>防晒是重中之重：</strong>出门务必使用SPF30+、PA+++以上的物理或化学防晒霜，并配合硬防晒（遮阳伞、帽子），<span class="highlight-yellow">严格防晒能有效防止色素返沉</span>，巩固美白成果！☂️
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

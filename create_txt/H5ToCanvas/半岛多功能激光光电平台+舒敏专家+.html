@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>半岛光电平台 + 舒敏专家 | 敏感肌修护方案</title>
+    
+    <!-- TailwindCSS 3.4.1 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Source Han Sans SC (思源黑体) via CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 自定义基础样式与字体 --- */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #334155; /* 石墨灰 - 正文色 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- 字体样式定义 --- */
+        .font-source-bold {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700;
+        }
+        .font-source-medium {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif;
+            font-weight: 500;
+        }
+
+        /* --- 标题样式 & 优先级提升 --- */
+        h1, .h1-style {
+            font-size: 2.4rem !important;
+            line-height: 1.3 !important;
+            color: #1E2A5A !important; /* 深空蓝 */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        h2, .h2-style {
+            font-size: 1.25rem !important;
+            line-height: 1.6 !important;
+            color: #1E2A5A !important; /* 深空蓝 */
+        }
+        h3, .h3-style {
+            font-size: 1.3rem !important;
+            line-height: 1.5 !important;
+            color: #1E2A5A !important; /* 深空蓝 */
+            padding-bottom: 0.75rem !important;
+        }
+        h4, h5, h6 {
+            color: #1E2A5A !important; /* 深空蓝 */
+        }
+
+        /* --- 内容区块：半透明毛玻璃质感 --- */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.85);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* --- 重点文字高亮样式 --- */
+        mark, .highlight {
+            background-color: rgba(255, 229, 153, 0.8); /* 温暖的鹅黄色高亮 */
+            color: inherit;
+            padding: 0.1em 0.3em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+
+        /* --- 子产品介绍区块特定样式 --- */
+        .product-intro-card {
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            flex-grow: 1;
+        }
+        .product-intro-card h4 {
+            font-size: 1rem !important;
+            margin-bottom: 0.5rem;
+        }
+        .product-intro-card p {
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 页面主容器 -->
+    <main class="max-w-[550px] mx-auto px-4 pt-[100px] pb-12">
+
+        <!-- 1. 标题与子标题 -->
+        <header class="text-center mb-10">
+            <h1 class="h1-style font-source-bold">
+                半岛光电平台 + 舒敏专家
+            </h1>
+            <h2 class="h2-style font-source-medium mt-3">
+                告别“脸红尴尬”，重塑健康强韧肌底！
+            </h2>
+        </header>
+
+        <!-- 2. 子产品介绍 -->
+        <div class="flex flex-row gap-4 mb-6">
+            <div class="product-intro-card">
+                <h4 class="font-source-bold">半岛多功能激光光电平台</h4>
+                <p>这是一台专业的舒敏修复“大白灯”💡。它利用高纯度LED黄光和红外光，精准作用于皮肤深层，快速消炎退红，加速屏障自我修复。</p>
+            </div>
+            <div class="product-intro-card">
+                <h4 class="font-source-bold">舒敏专家</h4>
+                <p>这是你的专属皮肤“营养师”👨‍⚕️。它通过无创电磁波技术，将修复精华“推”入肌底，同时结合光疗，从根源改善肌肤敏感。</p>
+            </div>
+        </div>
+
+        <!-- 3. 功效互补 -->
+        <section class="content-block">
+            <h3 class="h3-style font-source-bold">
+                <i class="fas fa-layer-group mr-2"></i>强强联合，效果 1+1 > 2
+            </h3>
+            <p class="text-base leading-relaxed">
+                还在为反复敏感烦恼吗？单打独斗不如联手出击！<br><br>
+                <mark>「舒敏专家」</mark>首先像一个“开路先锋”，利用无创电磁波打开皮肤通道，把营养成分精准送到位，从内部<mark>滋养和修复</mark>。
+                <br><br>
+                紧接着，<mark>「半岛光电平台」</mark>接力上场，用它的“修复之光”——高纯度黄光和红外光，对皮肤进行<mark>深层光疗照射</mark>。一个主内（导入营养），一个主外（光疗消炎），双管齐下，不仅能快速<mark>褪红、消炎、止痒</mark>，更能从根本上<mark>重建皮肤屏障</mark>，让你的皮肤恢复健康状态，告别脆弱！💪
+            </p>
+        </section>
+
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/4bb7c17f-29da-4b1c-b2d6-71c563d87dc2.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 4. 产品体验 -->
+        <section class="content-block">
+            <h3 class="h3-style font-source-bold">
+                <i class="fas fa-couch mr-2"></i>舒适无痛，午休式变美
+            </h3>
+            <p class="text-base leading-relaxed">
+                整个过程非常舒适放松，几乎没有痛感。首先，治疗师会用「舒敏专家」的导入头在脸上轻轻滑动，感觉凉凉的，像在做面部SPA。
+                <br><br>
+                接着是「半岛光电平台」的光照环节，你只需闭上眼睛，感受温暖而不灼热的光线，就像在享受一场<mark>温暖的“日光浴”</mark>☀️。整个过程大约30-40分钟，结束后皮肤的泛红和不适感会立刻得到缓解，非常适合忙碌的你，堪称<mark>“午休式”的皮肤管理项目</mark>。
+            </p>
+        </section>
+
+        <!-- 5. 技术原理 -->
+        <section class="content-block">
+            <h3 class="h3-style font-source-bold">
+                <i class="fas fa-microscope mr-2"></i>黑科技揭秘，美丽有“理”
+            </h3>
+            <p class="text-base leading-relaxed">
+                这个组合拳的核心技术在于“导入”与“光调”的完美结合。🔬
+                <br><br>
+                「舒敏专家」运用了<mark>低能量电磁波导入技术</mark>，它能暂时打开细胞间的通道，让大分子的修复精华也能轻松穿透表皮，直达受损区域，效率远超普通涂抹。
+                <br><br>
+                而「半岛光电平台」则采用了<mark>LLLT低能量光疗法</mark>，它发射的特定波长（590nm黄光&830nm红外光）高纯度LED光，能被细胞“吃”进去，<mark>激活细胞能量工厂（线粒体）</mark>，从而加速血液循环，抑制炎症，促进胶原蛋白新生，让皮肤自己“强”起来！
+            </p>
+        </section>
+
+        <!-- 6. 适用人群 -->
+        <section class="content-block">
+            <h3 class="h3-style font-source-bold">
+                <i class="fas fa-user-check mr-2"></i>这些“红脸蛋”星人，请对号入座
+            </h3>
+            <ul class="list-none space-y-3 text-base leading-relaxed">
+                <li>😭 天生或后天形成的<mark>敏感肌</mark>，角质层薄，皮肤锁不住水。</li>
+                <li>😡 患有<mark>玫瑰痤疮</mark>，面部潮红、灼热、有丘疹。</li>
+                <li>🥵 医美术后（如果酸、激光等）出现的<mark>急性红肿和炎症</mark>，需要快速修复。</li>
+                <li>😊 皮肤状态不稳定，洗脸、换季、情绪激动时<mark>容易泛红发痒</mark>的朋友。</li>
+                <li>🤰 甚至<mark>孕哺期</mark>的妈妈们也可以安心选择，温和修复肌肤问题。</li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+</html>

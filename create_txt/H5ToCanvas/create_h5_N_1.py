@@ -31,8 +31,8 @@ with open(md_path, "r", encoding="utf-8") as f:
 
 # 替换prompt中的变量
 db = PostgresDB(env_prefix="CORE")
-goods_id = "289"
-product_id = "75,2105"
+goods_id = "317"
+product_id = "2111,10,1422"
 rows = db.execute_query(f"SELECT * FROM tb_goods WHERE id IN ({goods_id})")
 goods_text = []
 ## 遍历rows添加到product_data
@@ -42,7 +42,13 @@ prompt_text = prompt_text.replace("{title_text}", title_text)
 prompt_text = prompt_text.replace("{subtitle_text}", subtitle_text)
 
 product_info = """
-乔雅登丰颜XC/瑞蓝定采/保柔缇紫色 3选1
+6项全享
+1:王牌核心权益 【高奢蛋白光光子嫩肤三年畅享】
+2:殿堂级清洁维养权益【超气泡全面部清洁三年畅享】
+3:皮肤维稳抗衰避风港【半岛黄极光三年畅享】
+4:专家级精准诊断权益【副主任医师三年随诊】
+5:皮肤多层次精准检测【可视化b超三年畅享】
+6:沙龙首批邀约权益【崇塑三年内沙龙优先邀约】
 """
 # 将product_info dict 转为 JSON 字符串填充到模板
 product_info_text = json.dumps(product_info, ensure_ascii=False, indent=2)

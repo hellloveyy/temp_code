@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>半岛黄极光 + 舒敏专家</title>
+    
+    <!-- TailwindCSS 3.0+ CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome (Icons) CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts (Source Han Sans SC / Noto Sans SC) CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基础样式和字体定义 */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #333; /* 统一正文颜色，与银白磨砂背景形成清晰对比 */
+        }
+
+        /* 字体优先级与样式设定 */
+        h1, .font-bold-2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700;
+        }
+        h2, .font-medium-2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif;
+            font-weight: 500;
+        }
+        h3, h4, h5, h6 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700 !important;
+        }
+        p, span {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+        }
+        
+        /* 标题样式 */
+        h1 {
+            font-size: 2.4rem !important;
+            color: #1E3A8A !important; /* 高饱和深蓝色 */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            font-size: 1.25rem !important;
+            color: #1E40AF !important; /* 高饱和蓝色 */
+            margin-top: 0.5rem;
+        }
+
+        /* 内容区块：半透明毛玻璃质感 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* 重点文字高亮样式 */
+        .highlight-mark {
+            background-color: rgba(251, 235, 162, 0.8); /* 柔和的黄色背景 */
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* 子产品介绍区块 */
+        .sub-product-card {
+            flex: 1;
+            border: 1px solid rgba(30, 64, 175, 0.2);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="max-w-[550px] mx-auto px-4 pb-20" style="padding-top: 100px;">
+        
+        <!-- 1. 海报标题 -->
+        <h1 class="text-center font-bold-2">半岛黄极光 + 舒敏专家</h1>
+        
+        <!-- 2. 一句话子标题 -->
+        <h2 class="text-center font-medium-2">告别“红苹果”🍎，和敏感肌说拜拜！</h2>
+
+        <!-- 3. 子产品介绍 -->
+        <div class="mt-10 mb-8">
+            <p class="text-center text-gray-700 mb-4">✨ 2大王牌仪器，精准协同 ✨</p>
+            <div class="flex gap-4" style="flex-direction: row !important;">
+                <div class="sub-product-card">
+                    <h4 class="font-bold-2 text-lg text-blue-800 mb-2">半岛黄极光</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">院线舒敏大“黄伞”☂️，利用高纯度LED黄光快速为肌肤消炎褪红，就像给发烫的皮肤一个温柔的拥抱。</p>
+                </div>
+                <div class="sub-product-card">
+                    <h4 class="font-bold-2 text-lg text-blue-800 mb-2">舒敏专家</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">屏障修复“建筑师”🧱，通过无创电磁波导入营养，从深层强韧皮肤屏障，让你的脸皮“厚”起来！</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 功效互补 -->
+        <div class="content-block">
+            <h3 class="text-xl font-bold-2 text-blue-900 mb-4"><i class="fas fa-handshake mr-2"></i>强强联手，效果 1+1 > 2！</h3>
+            <p class="text-base leading-loose">
+                还在为反复泛红、刺痛发痒而烦恼吗？单打独斗不如组合出击！<br><br>
+                <mark class="highlight-mark">半岛黄极光先上场，像“消防员”一样快速扑灭皮肤的“火灾”</mark>，迅速褪红、舒缓不适，让你立刻感到镇静和舒服。
+                <br><br>
+                紧接着，<mark class="highlight-mark">“舒敏专家”接力上阵，扮演“修复工程师”的角色</mark>，通过无创电磁技术，把修复屏障的“养料”精准送到皮肤深处，从根本上加固你的“皮肤城墙”🧱。
+                <br><br>
+                一个快速治标，一个深入治本，双管齐下，让敏感肌不仅得到即时安抚，更能养出长久的健康和强韧！💪
+            </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/bc6c58ab-c181-49d7-ae2f-a9ce61eb012f.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 5. 产品体验 -->
+        <div class="content-block">
+            <h3 class="text-xl font-bold-2 text-blue-900 mb-4"><i class="fas fa-couch mr-2"></i>躺着变美，是种什么样的体验？</h3>
+            <p class="text-base leading-loose">
+                整个过程超级舒服，就像在做一个温暖的面部SPA。没有针刺，没有疼痛，<mark class="highlight-mark">你只会感觉到一股温和的热量</mark>，像午后的阳光☀️轻轻洒在脸上。
+                <br><br>
+                很多姐妹在照光的时候都会舒服到睡着哦～ 治疗结束后，<mark class="highlight-mark">皮肤的泛红肉眼可见地褪去大半</mark>，摸上去水水润润的，完全没有恢复期，化个淡妆就能美美地去约会啦！
+            </p>
+        </div>
+        
+        <!-- 6. 技术原理 -->
+        <div class="content-block">
+            <h3 class="text-xl font-bold-2 text-blue-900 mb-4"><i class="fas fa-microchip mr-2"></i>变美的“黑科技”是什么？</h3>
+            <p class="text-base leading-loose">
+                这套组合拳的背后是强大的科学支撑！🔬 
+                <br><br>
+                半岛黄极光采用的是<mark class="highlight-mark">LLLT低能量光疗法</mark>，用特定波长的LED高纯度光能“唤醒”你的皮肤细胞，给它们充电加油，让它们自己动起来去修复炎症。
+                <br><br>
+                而舒敏专家则运用了<mark class="highlight-mark">电磁注氧技术</mark>，它能暂时打开皮肤细胞间的通道，像一个“超级快递员”🚚，把修复精华又快又准地送到需要它们的地方，吸收率大大提升！
+            </p>
+        </div>
+
+        <!-- 7. 适用人群 -->
+        <div class="content-block">
+            <h3 class="text-xl font-bold-2 text-blue-900 mb-4"><i class="fas fa-users mr-2"></i>看看你是不是天选“敏皮”人？</h3>
+            <p class="text-base leading-loose">
+                如果你有以下烦恼，那这个套餐简直是为你量身定制的！✨<br>
+                👉 天生皮肤薄，红血丝明显<br>
+                👉 换季、戴口罩就容易泛红、发痒<br>
+                👉 医美术后（如果酸、光子嫩肤等）需要快速褪红修复<br>
+                👉 皮肤屏障受损，外油内干，护肤品不吸收<br>
+                👉 正在经历玫瑰痤疮的困扰<br><br>
+                无论你是哪种情况，这套黄金搭档都能帮你重塑健康肌肤，找回自信！
+            </p>
+        </div>
+
+    </main>
+
+</body>
+</html>

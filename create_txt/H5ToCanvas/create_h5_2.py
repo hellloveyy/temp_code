@@ -33,7 +33,7 @@ with open(md_path, "r", encoding="utf-8") as f:
 
 
 db = PostgresDB(env_prefix="CONTENT")
-product_id = "354,75"
+product_id = "2091,1422"
 title_text = ''
 rows = db.execute_query(f"SELECT * FROM content_library_baike WHERE product_id IN ({product_id})")
 product_baike_text = []

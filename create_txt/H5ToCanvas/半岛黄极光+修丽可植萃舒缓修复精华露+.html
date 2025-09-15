@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>半岛黄极光 + 修丽可植萃精华</title>
+    
+    <!-- TailwindCSS 3.x via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
+    
+    <!-- Custom Styles and Font Imports -->
+    <style>
+        /* 引入思源黑体 (Noto Sans SC as a web-friendly alternative) */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+        body {
+            /* 设置基础字体和背景 */
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #2d3748; /* 默认文字颜色，提供良好对比度 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 强制重写标题样式，确保优先级 */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+        }
+
+        h1 {
+            /* 主标题: SourceHanSansSC-Bold-2, 2.4rem, 高饱和深色 */
+            font-size: 2.4rem !important;
+            line-height: 1.2 !important;
+            color: #1e293b !important; /* Tailwind slate-800 */
+        }
+        
+        h2 {
+            /* 子标题: SourceHanSansSC-Medium-2, 高饱和色彩 */
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important;
+            color: #334155 !important; /* Tailwind slate-700 */
+            font-size: 1.25rem !important; /* text-xl */
+        }
+
+        h3 {
+            /* 小标题: SourceHanSansSC-Bold-2 */
+            font-size: 1.5rem !important; /* text-2xl */
+            line-height: 2rem !important;
+            color: #1e293b !important; /* Tailwind slate-800 */
+            margin-bottom: 1rem !important;
+        }
+
+        /* 为“功效互补”标题添加文字阴影 */
+        .text-shadow-custom {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* 内容区块的毛玻璃质感背景 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1.5rem; /* p-6 */
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 重点文字高亮背景标签 */
+        .highlight { padding: 0.1em 0.5em; border-radius: 0.375rem; font-weight: 500;}
+        .highlight-yellow { background-color: rgba(254, 240, 138, 0.8); }
+        .highlight-blue { background-color: rgba(191, 219, 254, 0.8); }
+        .highlight-green { background-color: rgba(187, 247, 208, 0.8); }
+        .highlight-aqua { background-color: rgba(165, 243, 252, 0.8); }
+        .highlight-red { background-color: rgba(254, 202, 202, 0.8); }
+    </style>
+</head>
+<body class="antialiased">
+
+  <main class="mx-auto max-w-[550px] pt-[100px] px-4 pb-16">
+    
+    <!-- 1. 海报标题 -->
+    <h1 class="text-center font-bold">
+      半岛黄极光 + 修丽可植萃精华
+    </h1>
+
+    <!-- 2. 一句话子标题 -->
+    <h2 class="text-center mt-4">
+      红敏肌的「红绿灯」CP，先褪红后修复，一站式告别敏感！
+    </h2>
+
+    <!-- 3. 子产品介绍 -->
+    <div class="mt-8 flex flex-row gap-4 items-stretch">
+      <div class="flex-1 content-block !p-4 !my-0 text-center flex flex-col">
+        <h4 class="text-lg font-bold !text-slate-800">半岛黄极光</h4>
+        <p class="text-sm mt-2 text-slate-600 leading-relaxed">院线级舒敏大杀器，高纯度LED黄光直达肌底，精准狙击炎症泛红。</p>
+      </div>
+      <div class="flex-1 content-block !p-4 !my-0 text-center flex flex-col">
+        <h4 class="text-lg font-bold !text-slate-800">修丽可植萃舒缓修复精华露</h4>
+        <p class="text-sm mt-2 text-slate-600 leading-relaxed">大名鼎鼎的“色修精华”，植物萃取力量，温和褪红，给肌肤喝饱水。</p>
+      </div>
+    </div>
+    
+    <!-- 4. 功效互补 (产品简要营销总结) -->
+    <div class="content-block">
+      <h3 class="text-shadow-custom">强强联手：1+1 > 2 的修护魔法 ✨</h3>
+      <p class="text-base leading-relaxed">
+        半岛黄极光像一个<span class="highlight highlight-yellow">冷静的指挥官</span>，利用低能量光疗（LLLT）技术，深入皮肤底层<span class="highlight highlight-blue">“喊停”</span>炎症风暴，快速为躁动的肌肤降温、褪红。🚦 这就像是为后续的修复工作清扫了战场。
+        <br><br>
+        紧接着，<span class="highlight highlight-green">“绿色药液”修丽可植萃精华</span>登场，它像温柔的后勤部队，满载黄瓜、百里香等植物舒缓成分，为刚刚“退烧”的肌肤送上<span class="highlight highlight-aqua">清凉补给</span>，密集补水，加速修复受损的皮肤屏障。一个主内（深层消炎），一个主外（表层舒缓），双管齐下，让褪红修护效果直接拉满！🚀
+      </p>
+    </div>
+
+    <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/a8201b38-9c46-4a43-a4f8-dd28a62e4438.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+    <!-- 5. 产品体验 -->
+    <div class="content-block">
+      <h3>沉浸式舒缓体验 ☁️</h3>
+      <p class="text-base leading-relaxed">
+        整个过程非常舒适放松。首先是温和洁面，然后躺下来，让<span class="highlight highlight-yellow">暖洋洋的黄光</span>像阳光一样轻柔地包裹住整个面部，没有任何刺痛或灼热感，只有一种被安抚的温热。
+        <br><br>
+        大约20分钟的光照后，皮肤的燥热和泛红就明显减轻了。随后，涂上<span class="highlight highlight-green">清爽水润的修丽可植萃精华</span>，冰冰凉凉的凝露质地瞬间吸收，皮肤立刻感觉“喝饱了水”，紧绷感一扫而空。做完即刻就能看到肤色变得更均匀、透亮！
+      </p>
+    </div>
+
+    <!-- 6. 技术原理 -->
+    <div class="content-block">
+      <h3>硬核科技，温柔守护 🔬</h3>
+      <p class="text-base leading-relaxed">
+        半岛黄极光的核心是<span class="highlight highlight-yellow">LLLT低能量光疗</span>技术。它使用特定波长（590nm）的高纯度LED黄光，这种光能被皮肤细胞线粒体吸收，像给细胞<span class="highlight highlight-blue">“充电”</span>一样，能有效抑制炎症因子，促进血管收缩，从而达到快速褪红、消炎的效果。
+        <br><br>
+        而修丽可植萃精华则运用了<span class="highlight highlight-green">高浓度植物萃取</span>技术，复配小分子<span class="highlight highlight-aqua">透明质酸（HA）</span>，不仅能从表面舒缓泛红，还能渗透进皮肤补充水分，从根源上强韧肌肤屏障，减少敏感的发生。
+      </p>
+    </div>
+
+    <!-- 7. 适用人群 -->
+    <div class="content-block">
+      <h3>谁是天选之子？🙋‍♀️</h3>
+      <div class="text-base leading-relaxed space-y-3">
+        <p>如果你是：</p>
+        <p>✓ <span class="highlight highlight-red">天生敏感肌</span>，动不动就脸红、发烫</p>
+        <p>✓ <span class="highlight highlight-red">玫瑰痤疮困扰者</span>，面部潮红反反复复</p>
+        <p>✓ 医美术后<span class="highlight highlight-blue">急性红肿</span>，想快速恢复</p>
+        <p>✓ 皮肤屏障受损，需要<span class="highlight highlight-green">温和修复</span>的宝子</p>
+        <p class="mt-4">那么这个组合就是为你量身打造的“灭火器”和“修护霜”！孕哺期的妈妈们也可以安心选择哦～</p>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

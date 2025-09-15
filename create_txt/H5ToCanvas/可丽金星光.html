@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可丽金星光 产品详情页</title>
+    
+    <!-- TailwindCSS 3.0+ via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Google Fonts for Source Han Sans SC (Noto Sans SC) */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #333333; /* Default text color */
+        }
+
+        /* --- Font Styles --- */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700 !important;
+            font-size: 2.5rem !important; /* 40px */
+            line-height: 1.2 !important;
+            color: #2c3e50 !important; /* Dark Slate Blue */
+        }
+        
+        /* Special style for marketing summary */
+        .summary-title {
+             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif;
+            font-weight: 500 !important;
+            font-size: 1.5rem !important; /* 24px */
+            line-height: 1.4 !important;
+            color: #2c3e50 !important; /* Dark Slate Blue */
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700 !important;
+            font-size: 1.125rem !important; /* 18px */
+            line-height: 1.5 !important;
+            color: #34495e !important; /* Wet Asphalt */
+        }
+        
+        p, li {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+            font-size: 1rem; /* 16px */
+            line-height: 1.8;
+        }
+
+        /* --- Layout & Block Styles --- */
+        .content-wrapper {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem;
+        }
+
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75); /* Simulating frosted glass */
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* --- Highlight Styles --- */
+        mark {
+            border-radius: 6px;
+            padding: 0.1em 0.4em;
+            margin: 0 0.1em;
+            color: inherit;
+        }
+        .mark-pink { background-color: rgba(255, 222, 233, 0.9); }
+        .mark-blue { background-color: rgba(214, 234, 255, 0.9); }
+        .mark-yellow { background-color: rgba(255, 243, 205, 0.9); }
+        .mark-green { background-color: rgba(212, 245, 228, 0.9); }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="content-wrapper">
+
+        <!-- Main Titles -->
+        <h1 class="text-center summary-title">可丽金星光</h1>
+        <h2 class="text-center mt-2">你的高阶水光新选择，重塑肌肤年轻光采 ✨</h2>
+
+        <!-- Product Brief Marketing Summary -->
+        <div class="mt-8 text-center px-4">
+            <p>
+                还在做普通补水？是时候给肌肤来点“硬核”营养了！🧬<br>
+                可丽金星光，可不止是水光那么简单！它搭载了<mark class="mark-pink">黑科技「重组Ⅲ型胶原蛋白」</mark>，是专为亚洲肤质打造的皮肤修复方案。
+            </p>
+            <p class="mt-4">
+                它能精准修复你的<mark class="mark-blue">脆弱屏障</mark>，淡化那些讨厌的<mark class="mark-yellow">干纹细纹</mark>，让皮肤从内到外<mark class="mark-green">透出健康光泽</mark>。就像给皮肤注入了一道星光，bling bling的！更重要的是，它拥有<mark class="mark-pink">Ⅲ类医疗器械认证</mark>，安全又高效，让你美得安心。💖
+            </p>
+        </div>
+
+        <!-- CASE_IMAGES Placeholder -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/3e216f07-5ac0-4132-915e-814ba5df852d.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+
+        <!-- Efficacy Description -->
+        <div class="content-block">
+            <h2 class="text-center">不止补水，更是全能修复 💧</h2>
+            <div class="mt-6 space-y-6">
+                <div>
+                    <h3><i class="fa-solid fa-shield-halved mr-2 text-blue-500"></i>修复皮肤屏障</h3>
+                    <p>换季就泛红？护肤品总感觉不吸收？这都是皮肤屏障在向你求救！可丽金星光里的<mark class="mark-blue">重组胶原蛋白</mark>能直达肌底，像“水泥”一样修补受损的“砖墙”，让皮肤重新变得强韧、健康。💪</p>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-wand-magic-sparkles mr-2 text-purple-500"></i>淡化干纹细纹</h3>
+                    <p>别让眼角、嘴角的干纹暴露你的年龄哦。星光疗法通过<mark class="mark-yellow">胶原+HA</mark>的黄金组合，为皮肤深层补充流失的养分，抚平细纹，让脸蛋儿恢复少女般的饱满平滑。✨</p>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-star mr-2 text-yellow-500"></i>提亮整体肤色</h3>
+                    <p>告别暗沉，轻松点亮“星光肌”！它能有效改善色素沉着，<mark class="mark-green">提升皮肤整体的通透感和光泽度</mark>，让你素颜出门也能自带高光！</p>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-clock-rotate-left mr-2 text-gray-500"></i>维持时间</h3>
+                    <p>一次治疗，效果就能让你惊喜！通常建议按疗程治疗，效果可以<mark class="mark-pink">稳定维持数月</mark>，让你的好皮肤状态长久在线，告别频繁补打的烦恼。🗓️</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Experience -->
+        <div class="content-block">
+            <h2 class="text-center">如春雨般温柔的焕肤之旅 🌿</h2>
+            <p class="mt-6">
+                整个过程非常轻松，就像给皮肤做了一次深度的SPA。通过<mark class="mark-blue">水光注射或微针</mark>的方式，治疗师会将满满的营养精华精准地送到你的皮肤深处。
+            </p>
+            <p class="mt-4">
+                治疗时会有轻微的感觉，但完全在可接受范围内。术后可能会有轻微泛红，但通常很快就会消退。之后你就能亲身感受到皮肤<mark class="mark-green">“喝饱水”的嘭弹感</mark>，变得水润、透亮、有弹性！
+            </p>
+            <p class="mt-4">
+                💡 温馨提示：记得<mark class="mark-yellow">24小时内不要碰水</mark>，后续几天也要认真做好防晒和温和保湿，给皮肤一个完美的恢复期哦。
+            </p>
+        </div>
+
+        <!-- Product Characteristics -->
+        <div class="content-block">
+            <h2 class="text-center">解码“星光”的独特魅力 🔬</h2>
+            <div class="mt-6 space-y-6">
+                <div>
+                    <h3>STAR星光疗法</h3>
+                    <p>这不是单一成分的简单堆砌，而是<mark class="mark-pink">科学复配的「星光疗法」</mark>。胶原蛋白负责修复和再生，非交联HA负责补水和充盈，强强联手，实现 1+1 > 2 的护肤效果！</p>
+                </div>
+                <div>
+                    <h3>类人胶原蛋白</h3>
+                    <p>划重点！这可不是普通的动物胶原。它是<mark class="mark-blue">重组Ⅲ型人源化胶原蛋白</mark>，和我们人体自身的胶原蛋白结构高度相似，吸收率高，<mark class="mark-green">几乎没有排异和过敏风险</mark>，就算是敏感肌也能放心拥抱！</p>
+                </div>
+                <div>
+                    <h3>高标准安全认证</h3>
+                    <p>它拥有国家药监局颁发的<mark class="mark-yellow">Ⅲ类医疗器械注册证</mark>（认证编号：陕械注准2019210042），这是最高级别的安全认证之一，意味着它的安全性和有效性都经过了国家最严格的考验，让你安心变美。✅</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Principle -->
+        <div class="content-block">
+            <h2 class="text-center">科技之力，唤醒胶原再生 🧬</h2>
+            <p class="mt-6">
+                我们的皮肤为什么会老化？很大原因是胶原蛋白的流失。可丽金星光的核心技术就是<mark class="mark-blue">「外源补充 + 内源激活」</mark>双管齐下。
+            </p>
+            <p class="mt-4">
+                <strong class="text-lg">① 外源补充：</strong>通过微注射，直接将<mark class="mark-pink">高纯度的重组胶原蛋白</mark>和<mark class="mark-yellow">非交联HA</mark>补充到真皮层，就像给干涸的土地施肥浇水，立刻缓解肌肤的“干渴”与“营养不良”。
+            </p>
+            <p class="mt-4">
+                <strong class="text-lg">② 内源激活：</strong>更厉害的是，补充进去的胶原蛋白还能作为“信号兵”，<mark class="mark-green">刺激我们自身的成纤维细胞</mark>，让它们重新“打起精神”，努力工作，源源不断地产生更多自己的胶原蛋白，实现皮肤真正的自我新生！
+            </p>
+        </div>
+
+        <!-- Suitable Audience -->
+        <div class="content-block">
+            <h2 class="text-center">看看你是不是“星光”要找的人？🙋‍♀️</h2>
+            <ul class="mt-6 space-y-4 list-none">
+                <li>🌵 <mark class="mark-blue">皮肤干燥、敏感</mark>，屏障功能受损的你</li>
+                <li>🌚 <mark class="mark-yellow">肤色暗沉、有色斑</mark>，渴望提亮美白的你</li>
+                <li>🕰️ <mark class="mark-pink">初老现象出现</mark>，有干纹、细纹困扰的你</li>
+                <li>✨ 想要从根本上<mark class="mark-green">提升肤质</mark>，让皮肤更细腻、更有光泽的你</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>

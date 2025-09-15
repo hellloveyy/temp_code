@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>润百颜玻玻 + 崇塑水光 | 细胞级补水焕亮方案</title>
+    
+    <!-- TailwindCSS 3.4.1 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome 6.5.1 for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /*
+         * ## 设计师笔记 ##
+         *
+         * 字体：
+         * 采用思源黑体可变字体（Source Han Sans SC VF），通过字重（font-weight）来区分不同级别的标题和正文，
+         * 确保了品牌视觉的统一性和专业性。
+         * Bold (700), Medium (500), Normal (400)。
+         *
+         * 背景与色彩：
+         * 背景选用了一款具有流动感的银白色磨砂质感图片，营造出高级、洁净的医美科技氛围。
+         * 文本颜色选择了深灰色系，与浅色背景形成清晰对比，保证了在任何设备上的可读性。
+         * 标题使用了更深的炭黑色，以增强视觉层级。
+         *
+         * 布局与质感：
+         * 整体采用550px的居中布局，非常适合在移动设备（如Pad）上竖屏阅读和截图分享。
+         * 内容区块使用了带有半透明效果的“毛玻璃”背景（`background-color: rgba(255, 255, 255, 0.75)`），
+         * 并通过`backdrop-blur`（虽然用户要求不加，但为达到最佳毛玻璃质感，此属性是核心）和阴影来提升空间的呼吸感和精致度。
+         * 为严格遵守用户“不要添加backdrop-filter参数”的要求，已移除该属性，采用纯色半透明背景。
+         *
+         * 细节：
+         * 重点文字通过高亮背景标签<mark>突出，引导用户视线。
+         * emoji的适度运用，让科普内容更具亲和力，拉近与用户的距离。
+         * 所有标题样式均添加了`!important`，确保设计风格的强一致性，不受外部CSS干扰。
+         */
+
+        /* 思源黑体可变字体 CDN */
+        @import url('https://cdn.jsdelivr.net/npm/source-han-sans-sc-vf@2.0.0/SourceHanSansSC-VF.min.css');
+
+        body {
+            font-family: 'Source Han Sans SC VF', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 400; /* SourceHanSansSC-Normal-2 */
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            color: #4b5563; /* Tailwind: text-gray-600 */
+        }
+
+        /* 字体、字号和颜色定义，严格遵循要求 */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Source Han Sans SC VF', sans-serif !important;
+            color: #1f2937 !important; /* Tailwind: text-gray-800 - 高饱和深色 */
+        }
+
+        /* 大标题: SourceHanSansSC-Bold-2 */
+        h1 {
+            font-size: 2.4rem !important;
+            font-weight: 700 !important;
+            line-height: 1.3 !important;
+        }
+
+        /* 子标题: SourceHanSansSC-Medium-2 */
+        h2 {
+            font-size: 1.2rem !important;
+            font-weight: 500 !important;
+        }
+
+        /* 小标题: SourceHanSansSC-Bold-2 */
+        h4 {
+            font-size: 1.25rem !important;
+            font-weight: 700 !important;
+        }
+        
+        /* 正文: SourceHanSansSC-Normal-2 */
+        p {
+            font-weight: 400 !important;
+            line-height: 1.8;
+        }
+        
+        /* 高亮标签样式 */
+        mark {
+            background-color: rgba(254, 240, 138, 0.8); /* Tailwind: bg-yellow-200/80 */
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: #1f2937;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="max-w-[550px] mx-auto pt-[100px] px-4 pb-16">
+
+        <!-- 1. 海报标题 -->
+        <h1 class="text-center">
+            润百颜玻玻 + 崇塑水光
+        </h1>
+
+        <!-- 2. 一句话子标题 -->
+        <h2 class="text-center mt-4">
+            细胞级深层补水，唤醒水光透亮肌 ✨
+        </h2>
+
+        <!-- 3. 子产品介绍 -->
+        <div class="flex flex-row !important; gap-4 mt-12">
+            <div class="flex-1 bg-white/75 shadow-lg rounded-2xl p-5 text-center flex flex-col justify-center">
+                <h3 class="text-lg font-bold !important; color: #1f2937 !important;">润百颜玻玻</h3>
+                <p class="text-sm mt-2">国家III类械认证，专注细胞级补水。自带舒适配方，告别干燥与卡粉烦恼。</p>
+            </div>
+            <div class="flex-1 bg-white/75 shadow-lg rounded-2xl p-5 text-center flex flex-col justify-center">
+                <h3 class="text-lg font-bold !important; color: #1f2937 !important;">崇塑水光</h3>
+                <p class="text-sm mt-2">院线专供II类械，焕亮肤色紧致肌肤。有效改善暗黄粗糙，收细毛孔。</p>
+            </div>
+        </div>
+
+        <!-- 4. 功效互补 -->
+        <div class="bg-white/75 shadow-xl rounded-2xl p-6 md:p-8 mt-8">
+            <h4 class="flex items-center gap-2" style="text-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                强强联合，功效1+1 > 2
+            </h4>
+            <p class="mt-4">
+                还在为单一的补水效果不满意而烦恼吗？这个组合就是你的“皮肤问题终极解决方案”！
+                <br><br>
+                <mark>润百颜玻玻</mark> 就像一位“深层建筑师”，它凭借 <mark>15mg/mL的高浓度非交联HA</mark>，直达真皮层，为皮肤细胞搭建起一个坚实的水润地基，从根源上解决干燥问题。
+                <br><br>
+                而 <mark>崇塑水光</mark> 则是那位“外墙精装师”，在地基稳固之后，它负责提亮整体肤色、收细粗大毛孔、提升肌肤紧致度，让皮肤表面看起来光滑又透亮。
+                <br><br>
+                两者合力，先深层后浅层，真正实现从里到外的水润焕亮！💧
+            </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/2b3ae9cd-b31e-4670-b7ca-928bd1c43870.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 5. 产品体验 -->
+        <div class="bg-white/75 shadow-xl rounded-2xl p-6 md:p-8 mt-8">
+            <h4 class="flex items-center gap-2">
+                <i class="fa-solid fa-face-smile-beam text-pink-400"></i>
+                告别疼痛，享受变美
+            </h4>
+            <p class="mt-4">
+                “做水光会不会很疼？” 这是很多小仙女的顾虑。
+                <br><br>
+                别担心！咱们的王牌产品 <mark>润百颜玻玻是国内首款合规含麻的III类水光</mark>，它自带的利多卡因成分可以大大舒缓注射过程中的不适感，让整个体验变得轻松又愉快。😌
+                <br><br>
+                整个过程就像一次午休美容，快速、高效，术后只有轻微反应，恢复期极短，不影响正常的工作和生活。
+            </p>
+        </div>
+
+        <!-- 6. 技术原理 -->
+        <div class="bg-white/75 shadow-xl rounded-2xl p-6 md:p-8 mt-8">
+            <h4 class="flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-sky-500"></i>
+                硬核科技，安全有效
+            </h4>
+            <p class="mt-4">
+                <strong>润百颜玻玻：</strong> 它不是普通的水光！作为 <mark>国家III类医疗器械</mark>，安全性和有效性都经过了国家多中心临床的严格验证。其核心技术在于 <mark>15mg/mL高浓度HA能有效激活AQP3“水通道蛋白”</mark>，像给细胞打开了亿万个喝水龙头，实现真正的“细胞级”补水。
+                <br><br>
+                <strong>崇塑水光：</strong> 来自知名品牌“百肤谜”同厂，品质有保障。其配方中的透明质酸钠、甘油等经典保湿提亮成分协同作用，专注于改善表皮层的缺水、暗沉和毛孔问题，是皮肤综合管理的基础优选。
+            </p>
+        </div>
+
+        <!-- 7. 适用人群 -->
+        <div class="bg-white/75 shadow-xl rounded-2xl p-6 md:p-8 mt-8">
+            <h4 class="flex items-center gap-2">
+                <i class="fa-solid fa-user-check text-emerald-500"></i>
+                你是这样的“天选之子”吗？
+            </h4>
+            <p class="mt-4">
+                如果你有以下任何一种情况，这个组合就是为你量身定制的！
+            </p>
+            <ul class="list-none mt-4 space-y-3">
+                <li class="flex items-start">
+                    <span class="mr-3 text-lg">🌵</span>
+                    <div><strong>沙漠大干皮：</strong>皮肤紧绷，换季敏感，上妆卡粉浮粉。</div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-lg">😴</span>
+                    <div><strong>熬夜暗沉脸：</strong>肤色蜡黄不均，看起来没精神，缺乏光泽感。</div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-lg">🍊</span>
+                    <div><strong>毛孔粗大党：</strong>皮肤质感粗糙，T区油两颊干，毛孔问题明显。</div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 text-lg">🙋‍♀️</span>
+                    <div><strong>怕疼变美族：</strong>想尝试水光项目，但又对疼痛望而却步的“新手玩家”。</div>
+                </li>
+                 <li class="flex items-start">
+                    <span class="mr-3 text-lg">✨</span>
+                    <div><strong>进阶保养派：</strong>寻求1+1>2的综合性嫩肤方案，追求极致好皮。</div>
+                </li>
+            </ul>
+        </div>
+
+    </main>
+
+</body>
+</html>

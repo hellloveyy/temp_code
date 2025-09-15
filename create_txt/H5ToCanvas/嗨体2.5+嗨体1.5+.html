@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嗨体2.5+嗨体1.5 联合抗衰方案</title>
+    
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    
+    <!-- Font Awesome for Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Source Han Sans SC Font via CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+         * 字体映射: 
+         * Noto Sans SC (思源黑体) 400 -> Normal
+         * Noto Sans SC 500 -> Medium
+         * Noto Sans SC 700 -> Bold
+         */
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 400; /* Corresponds to SourceHanSansSC-Normal-2 */
+            color: #3d4451; /* 深灰色，确保在银白背景上的可读性 */
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg'); /* 使用一个更具体的银白磨砂背景 */
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+        }
+
+        /* 标题字体与颜色 */
+        h1 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 700 !important; /* Corresponds to SourceHanSansSC-Bold-2 */
+            font-size: 2.4rem !important;
+            color: #1f2937 !important; /* 高饱和深色 */
+            line-height: 1.3 !important;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 500 !important; /* Corresponds to SourceHanSansSC-Medium-2 */
+            color: #374151 !important; /* 高饱和次深色 */
+            font-size: 1.25rem !important;
+            line-height: 1.6 !important;
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 700 !important; /* Corresponds to SourceHanSansSC-Bold-2 */
+            font-size: 1.4rem !important;
+            color: #1f2937 !important;
+            margin-bottom: 1rem !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h4, h5, h6 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 700 !important;
+            color: #1f2937 !important;
+        }
+
+        /* 内容区块毛玻璃质感 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 重点文字高亮背景 */
+        .highlight {
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        .highlight-yellow {
+            background-color: rgba(254, 240, 138, 0.8); /* a soft yellow */
+            color: #78350f;
+        }
+        .highlight-blue {
+            background-color: rgba(191, 219, 254, 0.9); /* a soft blue */
+            color: #1e40af;
+        }
+        .highlight-pink {
+            background-color: rgba(252, 211, 242, 0.9); /* a soft pink */
+            color: #86198f;
+        }
+        
+        /* 强制flex-direction, 应对可能的外部样式覆盖 */
+        .force-flex-row {
+            flex-direction: row !important;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-[550px] mx-auto">
+        <div class="pt-[100px] px-4 pb-16">
+
+            <!-- 1. 海报标题 -->
+            <h1 class="text-center">嗨体2.5+嗨体1.5</h1>
+
+            <!-- 2. 一句话子标题 -->
+            <h2 class="text-center mt-2">1+1>2重焕青春光采，颈纹退退退！ ✨</h2>
+            
+            <!-- 3. 子产品介绍 -->
+            <div class="mt-8 flex force-flex-row gap-4 justify-center">
+                <div class="flex-1 bg-white/80 p-4 rounded-lg shadow-sm text-center">
+                    <p class="font-bold text-lg text-gray-800">嗨体2.5</p>
+                    <p class="text-sm mt-1 text-gray-600">肌肤的营养师，为皮肤注入活力，补水润肤，让颈部肌肤重现紧致与弹性。</p>
+                </div>
+                <div class="flex-1 bg-white/80 p-4 rounded-lg shadow-sm text-center">
+                    <p class="font-bold text-lg text-gray-800">嗨体1.5</p>
+                    <p class="text-sm mt-1 text-gray-600">颈纹淡化小熨斗🔪，精准填充颈部纹路，刺激胶原，再现优雅天鹅颈。</p>
+                </div>
+            </div>
+
+            <!-- 4. 功效互补 -->
+            <div class="content-block">
+                <h3><i class="fa-solid fa-wand-magic-sparkles text-purple-500"></i>1+1>2,还原你的天鹅颈</h3>
+                <p class="text-base leading-relaxed" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                    别让你的颈纹暴露、甚至加深你的年龄！现在，嗨体2.5与1.5的组合，一步到位，优雅天鹅颈线条完美杀回来！
+                    <br><br>
+                    嗨体2.5浅层滋养：<span class="highlight highlight-blue">小分子高渗透</span>，通过德医EME微针技术平铺全颈，为肌肤注入营养，修复肌底、提升弹性，淡化细纹。
+                    <br><br>
+                    而嗨体1.5则化身“精雕大师”，精准作用于恼人的颈纹，不仅能 <span class="highlight highlight-pink">有效填充凹陷纹路</span>，更能激活深层胶原蛋白再生，从根本上 <span class="highlight highlight-blue">提升颈部肌肤的紧致与弹性</span>。
+                    <br><br>
+                    两者合力，颈部平滑无纹路，实现全方位无死角的年轻化效果，让青春不止停留在脸上！👑
+                </p>
+            </div>
+
+            <!-- 案例图片占位符 -->
+            <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/114a06d5-9b8a-4b27-8e8b-b455af6fdcbb.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+            <!-- 5. 产品体验 -->
+            <div class="content-block">
+                <h3><i class="fa-regular fa-face-smile-beam text-amber-500"></i>如沐春风，轻松变美</h3>
+                <p class="text-base leading-relaxed">
+                    变美，也可以是一场舒适惬意的体验。嗨体疗程采用 <span class="highlight highlight-yellow">预灌封注射器</span> 和极细的 <span class="highlight highlight-blue">30G无痛针头</span>，大大减轻了操作过程中的不适感。
+                    <br><br>
+                    整个过程快速便捷，堪称“午休式医美” ☕️。治疗后仅需注意简单的护理，如 <span class="highlight highlight-pink">24小时内避免沾水化妆</span>，做好基础的保湿与防晒，即可轻松回归日常生活，悄悄变美，不留痕迹。
+                </p>
+            </div>
+
+            <!-- 6. 技术原理 -->
+            <div class="content-block">
+                <h3><i class="fa-solid fa-atom text-sky-500"></i>青春的“肌”密武器</h3>
+                <p class="text-base leading-relaxed">
+                    嗨体系列的核心魅力，在于其科学的复合配方。它不仅仅是简单的补水，更是一场深入真皮层的营养盛宴。🍽️
+                    <br><br>
+                    其主要成分 <span class="highlight highlight-blue">非交联透明质酸</span>，是天然的“保湿海绵”，能为肌肤牢牢锁住水分。更关键的是，它还复配了 <span class="highlight highlight-yellow">L-肌肽、多种氨基酸和维生素B2</span> 等多种“能量因子”。
+                    <br><br>
+                    这些成分协同作用，能够有效 <span class="highlight highlight-pink">抵抗氧化、清除自由基</span>，为细胞提供充足营养，并 <span class="highlight highlight-blue">刺激自身胶原蛋白的新生</span>。这才是从源头改善肤质、实现持久年轻态的真正奥秘！
+                </p>
+            </div>
+
+            <!-- 7. 适用人群 -->
+            <div class="content-block">
+                <h3><i class="fa-solid fa-user-check text-emerald-500"></i>你是“天选之子”吗？</h3>
+                <p class="text-base leading-relaxed">
+                    如果你有以下心愿，那么这套方案就是为你而来：
+                    <br><br>
+                    
+                    - 对脖子上的 <span class="highlight highlight-yellow">轻、中度颈纹</span> 感到困扰，显得没精神
+                    <br>
+                    - 希望 <span class="highlight highlight-pink">提升颈部皮肤的弹性和紧致度</span>，隐藏年龄秘密
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

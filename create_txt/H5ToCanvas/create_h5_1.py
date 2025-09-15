@@ -21,7 +21,7 @@ except ModuleNotFoundError:
 db = PostgresDB(env_prefix="CONTENT")
 
 # 必填字段
-product_id = "1597"
+product_id = "1981"
 
 
 

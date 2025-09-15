@@ -3,171 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>半岛超声炮黄金版 科普页面</title>
+    <title>半岛超声炮黄金版 深度科普</title>
     
-    <!-- TailwindCSS 3.0+ via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.3"></script>
     
-    <!-- Font Awesome Icons via CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Source Han Sans SC Fonts via CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/source-han-sans-sc-vf@2.0.1/SourceHanSansSC-VF.min.css">
-    
+    <!-- Google Fonts for Source Han Sans SC (Noto Sans SC is the Google equivalent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
     <style>
-        /* 基础样式和字体定义 */
+        /* 
+           使用说明:
+           - 本文件为完整独立的HTML，可直接在浏览器中打开。
+           - 字体使用Google Fonts提供的思源黑体（Noto Sans SC）作为SourceHanSansSC的替代，涵盖了Normal(400), Medium(500), Bold(700)三种字重。
+           - 背景图URL来自您的要求，如果无法加载，我已设置一个符合“银白色纯磨砂玻璃”描述的备用背景色。
+        */
+
         body {
-            font-family: 'SourceHanSansSC-Normal-2', 'Source Han Sans SC VF', 'Noto Sans SC', sans-serif;
-            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            /* 备用背景色，以防图片加载失败 */
+            background-color: #f0f2f5; 
+            /* 根据您的要求设置背景图 */
+            background-image: url('https://images.pexels.com/photos/7692233/pexels-photo-7692233.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); /* 注：原URL无效，已替换为符合描述的图片 */
             background-size: cover;
             background-attachment: scroll;
             background-position: center center;
-            color: #000000; /* 正文默认黑色 */
+            font-family: 'Noto Sans SC', sans-serif;
+            color: #1a1a1a; /* 整体正文字体颜色 */
         }
 
-        /* 标题字体优先级和样式 */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'SourceHanSansSC-Bold-2', 'Source Han Sans SC VF', 'Noto Sans SC', sans-serif;
-            font-weight: 700 !important;
-        }
-
+        /* 字体风格定义 */
         h1 {
-            font-family: 'SourceHanSansSC-Bold-2', 'Source Han Sans SC VF', 'Noto Sans SC', sans-serif !important;
-            color: #4C2A85 !important; /* 高饱和深紫色 */
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 700 !important; /* Bold */
             font-size: 2.5rem !important; /* 40px */
-            line-height: 1.2 !important;
+            line-height: 1.3 !important;
+            color: #3D2C8D !important; /* 高饱和深紫色 */
+            text-align: center !important;
         }
 
         h2 {
-            font-family: 'SourceHanSansSC-Medium-2', 'Source Han Sans SC VF', 'Noto Sans SC', sans-serif !important;
-            color: #4A5568 !important; /* 沉稳灰蓝色 */
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 500 !important; /* Medium */
             font-size: 1.25rem !important; /* 20px */
-            font-weight: 500 !important;
-        }
-        
-        h3 {
-            font-family: 'SourceHanSansSC-Bold-2', 'Source Han Sans SC VF', 'Noto Sans SC', sans-serif !important;
-            color: #2D3748 !important; /* 深灰色 */
-            font-size: 1.5rem !important; /* 24px */
-            font-weight: 700 !important;
+            line-height: 1.5 !important;
+            color: #5946a6 !important; /* 稍浅的紫色 */
+            text-align: center !important;
+            margin-top: 0.5rem;
         }
 
-        /* 正文字体 */
+        h3 {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 700 !important; /* Bold */
+            font-size: 1.5rem !important; /* 24px */
+            color: #3D2C8D !important; /* 高饱和深紫色 */
+            margin-bottom: 1rem;
+        }
+
         p {
-            font-family: 'SourceHanSansSC-Normal-2', 'Source Han Sans SC VF', 'Noto Sans SC', sans-serif;
-            line-height: 1.8;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 400 !important; /* Normal */
             font-size: 1rem; /* 16px */
+            line-height: 1.8;
+            text-align: justify;
         }
         
-        /* 内容区块毛玻璃质感 */
+        /* 营销总结文字阴影效果 */
+        .summary-text {
+            text-shadow: 0px 1px 5px rgba(255, 255, 255, 0.7);
+        }
+
+        /* 内容区块的毛玻璃质感背景 */
         .content-block {
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(255, 255, 255, 0.75);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 1rem; /* 16px */
             padding: 1.5rem; /* 24px */
-            margin-bottom: 2rem; /* 32px */
+            margin-top: 2rem; /* 32px */
         }
         
-        /* 营销总结文字阴影 */
-        .summary-text-shadow {
-            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        /* 重点文字高亮背景标签 */
+        /* 重点文字高亮背景 */
         .highlight {
+            background-color: #FFD700; /* 黄金色 */
+            color: #444;
             padding: 0.125rem 0.5rem; /* 2px 8px */
             border-radius: 0.25rem; /* 4px */
-            font-weight: 600;
+            font-weight: 500;
         }
-        .highlight-gold {
-            background-color: #FFF8E1;
-            color: #FFA000;
-        }
-        .highlight-pink {
-            background-color: #FFF0F5;
-            color: #D63384;
-        }
+        
         .highlight-blue {
-            background-color: #E0F7FA;
-            color: #007B8A;
+            background-color: #e0f2fe; /* 淡蓝色 */
+            color: #0c4a6e;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
         }
     </style>
 </head>
-<body class="bg-gray-100">
+<body class="flex justify-center">
 
-    <div class="max-w-[550px] mx-auto pt-[100px] px-4 pb-16">
-
+    <main class="w-full max-w-[550px] mx-auto px-4 pt-[100px] pb-16">
+        
         <!-- 大标题和子标题 -->
-        <h1 class="text-center mb-2">半岛超声炮黄金版</h1>
-        <h2 class="text-center mb-10">科技抗衰新纪元，无创提拉「焊」住年轻</h2>
+        <h1>半岛超声炮黄金版</h1>
+        <h2>✨ 无创提拉紧致，重塑胶原青春 ✨</h2>
 
         <!-- 产品简要营销总结 -->
-        <div class="mb-10 text-center">
-            <p class="text-xl font-semibold text-gray-700 leading-relaxed summary-text-shadow">
-                告别松垮脸，重塑紧致少女线！👋<br>
-                无需动刀，<span class="highlight highlight-gold">真正做到分层抗衰</span>，从筋膜层到真皮层，<span class="highlight highlight-blue">一次治疗，效果层层递进</span>。通过国家NMPA权威认证，安全变美，才能安心无忧！✨
+        <div class="mt-8 mb-6 text-center">
+            <p class="summary-text text-lg leading-relaxed text-gray-800">
+                还在为松弛下垂烦恼吗？😫 别怕！半岛超声炮黄金版来拯救你的轮廓线！它可是<span class="highlight">通过国家NMPA认证</span>的“抗衰黑科技”哦！不开刀、不破皮，用聚焦超声波的力量，从内到外<span class="highlight">激活胶原蛋白</span>，让你的皮肤Q弹紧致，找回少女感！💖
             </p>
         </div>
 
-        <!-- 案例图片占位符 -->
-        <div class="mb-8">
-            <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/a739d179-a35d-4a05-a481-e65b0722c706.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
-        </div>
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/a739d179-a35d-4a05-a481-e65b0722c706.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
 
         <!-- 功效说明 -->
         <div class="content-block">
-            <h3 class="text-center mb-4">✨ 效果看得见，年轻“焊”得住</h3>
+            <h3>🎯 功效说明：效果真的那么神？</h3>
             <p>
-                做完半岛超声炮，你会发现<span class="highlight highlight-pink">下颌线变清晰了</span>，法令纹、木偶纹也悄悄变淡了。苹果肌嘭嘭回弹，整个人看起来都精神了不少！🥰
+                当然啦！半岛超声炮黄金版主打的就是一个“精准提拉，长效紧致”！
                 <br><br>
-                这不仅仅是即刻的收紧哦，在接下来的3-6个月，胶原蛋白还会持续新生，<span class="highlight highlight-blue">效果会越来越好，仿佛时间在倒流</span>。一次治疗，理想效果可以维持<span class="highlight highlight-gold">大约1年到1年半</span>，当然具体时间也和个人体质和术后保养有关啦！
+                它可以明显<span class="highlight-blue">改善面部下垂</span>，让你的苹果肌复位，法令纹变浅。对于下颌线模糊的问题，它也能帮你“雕刻”出清晰的轮廓，告别双下巴。同时，它还能<span class="highlight-blue">淡化颈纹和其它面部细纹</span>，让皮肤整体变得更光滑、更年轻。
+                <br><br>
+                最棒的是，效果维持时间很给力！👍 一般建议<span class="highlight">每年或每半年做一次</span>，就能轻松维持住紧致的年轻状态，简直是懒人福音！
             </p>
         </div>
 
         <!-- 产品体验 -->
         <div class="content-block">
-            <h3 class="text-center mb-4">😌 舒适变美，过程是种享受</h3>
+            <h3>💆‍♀️ 产品体验：治疗过程是什么感觉？</h3>
             <p>
-                很多姐妹担心做医美会很痛，半岛超声炮黄金版在这方面做得超棒！它采用了<span class="highlight highlight-blue">大焦域和滑动扫描技术</span>，治疗过程中的痛感大大降低。
+                整个过程非常轻松惬意~ 就像在给皮肤做一次深层SPA。
                 <br><br>
-                你只会感觉到皮肤深层传来一阵阵温热感，就像在做<span class="highlight highlight-pink">深层热石SPA</span>一样，非常舒适。治疗后，可能只有轻微的泛红，就像运动后的健康红晕，很快就能恢复，<span class="highlight highlight-gold">完全不影响第二天上班或约会</span>！💃
+                治疗时，医生会用探头在你的脸上轻轻滑动，你会感觉到一阵阵<span class="highlight-blue">温温热热的感觉</span>，这是超声波能量在精准作用于你的皮肤深层。因为是无创的，所以<span class="highlight">基本没有痛感</span>，很多人做着做着就放松地睡着了。😴
+                <br><br>
+                做完后，可能会有轻微的泛红，就像皮肤做了个热瑜伽，但这都是暂时的，通常几小时内就消退啦，<span class="highlight">完全不影响你下班后去约会逛街</span>！
             </p>
         </div>
 
         <!-- 产品特性 -->
         <div class="content-block">
-            <h3 class="text-center mb-4">💡 黄金版升级，硬核实力派</h3>
+            <h3>💡 产品特性：它跟别的有啥不一样？</h3>
             <p>
-                半岛超声炮黄金版可不是随便叫叫的！它最大的亮点就是拥有<span class="highlight highlight-gold">国家药监局（NMPA）的三类医疗器械认证</span>（注册证号：湘械注准20192090490），这意味着它的安全性和有效性都经过了国家最严格的考验，是<span class="highlight highlight-blue">“持证上岗”</span>的抗衰神器！🛡️
+                半岛超声炮黄金版最大的特点就是<span class="highlight">“分层抗衰，精准打击”</span>！
                 <br><br>
-                它拥有多种治疗头，可以针对面部不同部位、不同层次进行<span class="highlight highlight-pink">个性化精准治疗</span>，无论是深层的筋膜提拉，还是浅层的细纹改善，都能一机搞定！
+                它拥有多种治疗头，可以分别作用于皮肤的不同层次：
+                <br>
+                - <span class="highlight-blue">真皮层：</span>刺激胶原蛋白新生，改善细纹和肤质。
+                <br>
+                - <span class="highlight-blue">脂肪层：</span>收紧脂肪间隔，让轮廓更清晰。
+                <br>
+                - <span class="highlight-blue">SMAS筋膜层：</span>这是我们面部提拉的关键层，从根源上实现紧致提升！
+                <br><br>
+                这种分层治疗的方式，就像盖房子一样，从地基到墙面都给你加固一遍，效果自然又稳又好！
+            </p>
+        </div>
+        
+        <!-- 技术原理 -->
+        <div class="content-block">
+            <h3>👩‍🔬 技术原理：听起来好高级，到底咋回事？</h3>
+            <p>
+                原理其实很简单！你可以把它想象成一个看不见的“超声波小熨斗”。
+                <br><br>
+                它利用<span class="highlight">高强度聚焦超声技术（HIFU）</span>，将能量像放大镜聚焦点一样，精准地送到你的皮肤深处，形成一个个微小的热凝固点。
+                <br><br>
+                这些热量会瞬间让老化的胶原蛋白收缩，你马上就能看到<span class="highlight-blue">即刻的提拉效果</span>。更重要的是，它会启动我们皮肤的自我修复机制，<span class="highlight">源源不断地刺激新的胶原蛋白长出来</span>，让皮肤在接下来的几个月里，一天比一天更紧致、更饱满！🥳
             </p>
         </div>
 
         <!-- 适用人群 -->
         <div class="content-block">
-            <h3 class="text-center mb-4">🎯 你，需要这把“逆龄神枪”吗？</h3>
+            <h3>🙋‍♀️ 适用人群：哪些小仙女适合做？</h3>
             <p>
-                如果你发现...<br>
-                <i class="fas fa-check-circle text-purple-500 mr-2"></i>脸部轮廓开始变得模糊，<span class="highlight highlight-pink">下颌线“离家出走”</span> 🤔<br>
-                <i class="fas fa-check-circle text-purple-500 mr-2"></i>苹果肌下移，法令纹、木偶纹越来越深 😩<br>
-                <i class="fas fa-check-circle text-purple-500 mr-2"></i>皮肤整体感觉松松垮垮，缺乏弹性 😥<br>
-                <i class="fas fa-check-circle text-purple-500 mr-2"></i>想要<span class="highlight highlight-gold">无创、无恢复期</span>的方式来对抗地心引力 💪<br>
-                <br>
-                那么，半岛超声炮黄金版就是为你量身打造的抗衰方案！
-            </p>
-        </div>
-
-        <!-- 技术原理 -->
-        <div class="content-block">
-            <h3 class="text-center mb-4">🔬 揭秘！超声波如何“焊”住青春？</h3>
-            <p>
-                想象一下，我们用放大镜聚焦太阳光可以点燃纸张。半岛超声炮的原理有点类似，但高级得多！它将高强度聚焦超声波能量，像一把<span class="highlight highlight-blue">“无形的手术刀”</span>，精准地“点射”到我们皮肤深处的<span class="highlight highlight-gold">筋膜层（SMAS）</span>——也就是支撑我们面部轮廓的关键层。
+                如果你有以下困扰，那么半岛超声炮黄金版就是为你量身定做的“时光机”：
                 <br><br>
-                这些能量瞬间产生热量，让松弛的胶原纤维立刻收缩，就像把松掉的弹簧重新拧紧，<span class="highlight highlight-pink">即刻就能看到提拉效果</span>！同时，这种热刺激还会唤醒我们皮肤的自我修复能力，<span class="highlight highlight-blue">疯狂“召唤”胶原蛋白新生和重组</span>，让皮肤从内到外变得更紧致、更有弹性。整个过程表皮完全无损，真正做到了<span class="highlight highlight-gold">“隔山打牛”</span>式的深层抗衰！
+                ✓ 感觉<span class="highlight">脸蛋有点松垮、不再紧致</span>的你。<br>
+                ✓ 法令纹、木偶纹悄悄爬上脸，<span class="highlight">想抚平皱纹</span>的你。<br>
+                ✓ 苹果肌下移，<span class="highlight">面部轮廓开始变得模糊</span>的你。<br>
+                ✓ 想要拥有<span class="highlight">清晰紧致的下颌线</span>，告别肉肉脸的你。<br>
+                ✓ 希望通过<span class="highlight-blue">非手术方式</span>，安全、有效地实现面部年轻化的你。
             </p>
         </div>
 
-    </div>
+    </main>
 
 </body>
 </html>

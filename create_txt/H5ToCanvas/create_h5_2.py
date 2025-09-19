@@ -33,7 +33,7 @@ with open(md_path, "r", encoding="utf-8") as f:
 
 
 db = PostgresDB(env_prefix="CONTENT")
-product_id = "2091,1422"
+product_id = "1575,75"
 title_text = ''
 rows = db.execute_query(f"SELECT * FROM content_library_baike WHERE product_id IN ({product_id})")
 product_baike_text = []
@@ -79,7 +79,11 @@ LIMIT 1;
 rows = db.execute_query(sql, (product_ids, product_ids))
 print(rows)
 if len(rows) > 0:
-  case_images = [rows[0]['compare_img_url']]
+  # 如果source != ai 则取 url 字段
+  if rows[0]['source'] != 'ai':
+    case_images = [rows[0]['url']]
+  else:
+    case_images = [rows[0]['compare_img_url']]
 else:
   case_images = []
 # exit()
@@ -262,7 +266,7 @@ def run_render():
   out_path = os.path.splitext(html_file)[0] + ".png"
 
   print(f"渲染HTML为图片: {html_file} -> {out_path}")
-  render_html_to_image_and_upload(
+  render_html_to_image(
     html_file,
     out_path,
     css_width=550,

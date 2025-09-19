@@ -37,7 +37,7 @@ client = OpenAI(
 
 # 读取同目录下的 Markdown 文件作为提示词
 script_dir = os.path.dirname(os.path.abspath(__file__))
-md_path = os.path.join(script_dir, "触点第一天.md")
+md_path = os.path.join(script_dir, "触点朋友圈文案.md")
 with open(md_path, "r", encoding="utf-8") as f:
   prompt_text = f.read()
 

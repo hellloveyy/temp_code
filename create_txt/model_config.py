@@ -10,7 +10,7 @@ Config_model = {
     
     "zoopcool": {   
         # 包含default和官方渠道
-        "图像":{
+        "gpt-image-1":{
             "model_name" : "gpt-image-1",
             "url": "https://api.zoopcool.com/v1/images/generations",
             "api_key": "",
@@ -23,6 +23,11 @@ Config_model = {
         "gpt5":{
             "model_name" : "gpt-5",
             "url": "https://api.zoopcool.com/v1/chat/completions",
+            "api_key": "",
+        },
+        "gpt-image-1-public":{
+            "model_name" : "gpt-image-1",
+            "url": "https://api.zoopcool.com/v1/images/generations",
             "api_key": "",
         },
     },

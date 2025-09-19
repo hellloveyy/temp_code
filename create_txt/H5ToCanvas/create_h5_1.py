@@ -21,7 +21,7 @@ except ModuleNotFoundError:
 db = PostgresDB(env_prefix="CONTENT")
 
 # 必填字段
-product_id = "1981"
+product_id = "2134"
 
 
 
@@ -97,7 +97,11 @@ LIMIT 1;
 rows = db.execute_query(sql, (product_ids, product_ids))
 print(rows)
 if len(rows) > 0:
-  case_images = [rows[0]['compare_img_url']]
+  # 如果source != ai 则取 url 字段
+  if rows[0]['source'] != 'ai':
+    case_images = [rows[0]['url']]
+  else:
+    case_images = [rows[0]['compare_img_url']]
 else:
   case_images = []
 print(prompt_text)

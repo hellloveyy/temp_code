@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欧洲之星·星极秒 | 移动端网页</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts for Source Han Sans SC (Noto Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基础和字体设置 */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            color: #1f2937; /* 深灰色字体，保证在银白背景上的可读性 */
+        }
+
+        /* 标题样式，使用 !important 提升优先级 */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700;
+            color: #4338ca !important; /* 高饱和度的深靛蓝色 */
+            font-size: 2.5rem !important; /* 40px */
+            line-height: 1.2 !important;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif;
+            font-weight: 500;
+            color: #4f46e5 !important; /* 高饱和度的靛蓝色 */
+            font-size: 1.25rem !important; /* 20px */
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem !important; /* 24px */
+            color: #111827 !important; /* 近黑色 */
+            border-left: 4px solid #6366f1;
+            padding-left: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+            line-height: 1.8;
+            font-size: 1rem; /* 16px */
+        }
+
+        /* 内容区块的毛玻璃背景效果 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem; /* 24px */
+            margin-top: 2rem; /* 32px */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* 营销总结的文字阴影 */
+        .summary-text-shadow {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 自定义高亮背景颜色 */
+        mark {
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            color: inherit;
+        }
+        .highlight-yellow {
+            background-color: rgba(254, 249, 195, 0.8); /* 黄色高亮 */
+        }
+        .highlight-blue {
+            background-color: rgba(219, 234, 254, 0.8); /* 蓝色高亮 */
+        }
+        .highlight-pink {
+            background-color: rgba(252, 231, 243, 0.8); /* 粉色高亮 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="max-w-[550px] mx-auto pt-[100px] px-4 pb-20">
+
+        <!-- 大标题和子标题 -->
+        <h1 class="text-center">欧洲之星·星极秒</h1>
+        <h2 class="text-center mt-2">皮秒激光新纪元，净肤「星」体验 ✨</h2>
+
+        <!-- 产品简要营销总结 -->
+        <div class="mt-10 text-center summary-text-shadow">
+            <p class="text-lg leading-relaxed">
+                告别“斑”门弄斧，迎接净透新生！欧洲之星·星极秒，作为<mark class="highlight-yellow">皮秒激光家族的“顶流”</mark>，它不止是快，更是精准与智慧的结合。它就像一位皮肤艺术家，用<mark class="highlight-blue">光声效应温和地震碎黑色素</mark>，而不是粗暴加热。无论是顽固色斑、陈年痘印，还是不想要的纹身，都能被它“秒”杀，还你一张干净无瑕的“初恋脸”！
+            </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+
+        <!-- 功效说明 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>它的神奇功效</h3>
+            <p>
+                星极秒就像一把多功能的美肤钥匙 🔑，能解锁你对无瑕肌肤的所有想象！<br><br>
+                它的超能力覆盖范围超广：<br>
+                - <strong>祛斑狙击手</strong>：雀斑、晒斑、黄褐斑、老年斑...<mark class="highlight-yellow">各类色素斑点一网打尽</mark>，让脸蛋重回纯净。🎯<br>
+                - <strong>纹身橡皮擦</strong>：不管是彩色还是黑色纹身，都能<mark class="highlight-blue">高效、安全地淡化</mark>，告别过去的印记。<br>
+                - <strong>嫩肤魔法师</strong>：刺激胶原蛋白新生，<mark class="highlight-pink">收细毛孔、提亮肤色、改善细纹</mark>，皮肤摸起来滑溜溜！👶<br>
+                - <strong>瑕疵修正液</strong>：对付痘印、胎记甚至是一些<mark class="highlight-blue">血管性病变（如红血丝）</mark>也有意想不到的效果。<br><br>
+                通常，经过一个<mark class="highlight-yellow">完整的疗程（约3-6次）</mark>，效果可以维持相当长的时间，只要你做好日常防晒和护理，就能长久享受这份干净透亮！
+            </p>
+        </div>
+
+        <!-- 产品体验 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-face-grin-stars mr-2"></i>心动的治疗体验</h3>
+            <p>
+                很多姐妹担心做激光会很疼，但星极秒的体验感绝对会让你惊喜！😌<br><br>
+                整个过程非常舒适快捷。治疗前会敷上麻药，治疗时你能感觉到像<mark class="highlight-pink">被小皮筋轻轻弹过</mark>的感觉，完全在可接受范围内。这得益于它独特的<mark class="highlight-blue">MaQX超短脉冲技术</mark>，能量作用时间极短，对皮肤的热损伤微乎其微。<br><br>
+                治疗后，脸上只会有轻微的泛红，就像运动后的健康红晕，配合专业的术后护理，<mark class="highlight-yellow">几个小时内就能基本消退</mark>。不破皮、恢复快，不影响正常的工作和社交，简直是为现代快节奏生活量身定制的！
+            </p>
+        </div>
+
+        <!-- 产品特性 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-microchip mr-2"></i>硬核产品特性</h3>
+            <p>
+                星极秒之所以能成为高端皮秒的代表，全靠这些“黑科技”加持！🚀<br><br>
+                - <strong class="text-indigo-600">双波长精准打击</strong>：拥有<mark class="highlight-blue">1064nm和532nm两种黄金波长</mark>，深层、浅层的黑色素都能精准锁定，治疗更具针对性。<br>
+                - <strong class="text-indigo-600">MaQX超短脉冲</strong>：它的脉冲宽度比传统纳秒激光短得多，能产生强大的“光声效应”，<mark class="highlight-yellow">将色素“震碎”成粉末</mark>，更容易被身体代谢掉。<br>
+                - <strong class="text-indigo-600">ASP智能脉冲调控</strong>：这简直是“自动挡”模式！设备能<mark class="highlight-pink">智能识别并调整能量输出</mark>，确保每次治疗都安全又有效，告别能量不均的烦恼。<br>
+                - <strong class="text-indigo-600">EFC能量恒定技术</strong>：保证每一发激光的能量都稳定如一，<mark class="highlight-blue">效果可预测，安全性MAX</mark>！
+            </p>
+        </div>
+
+        <!-- 技术原理 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-gears mr-2"></i>秒懂技术原理</h3>
+            <p>
+                听起来很复杂？其实很简单！🤔<br><br>
+                想象一下，普通的激光像用“热”去烤化一块大石头（黑色素），效率低还容易伤到周围（皮肤）。<br><br>
+                而星极秒的<mark class="highlight-yellow">MaQX光声效应（PhotoAcoustic）</mark>技术，则像用一把“声波”锤子 🔨，以极快的速度瞬间把大石头<mark class="highlight-blue">“震”成细小的沙砾</mark>。这个过程几乎不产生热量，所以对皮肤非常温和。<br><br>
+                同时，它还结合了皮秒和纳秒两种模式，以及独特的<mark class="highlight-pink">ACC微秒级点状加热技术</mark>，既能强力祛斑，又能温和嫩肤，实现“一机多能”，效果自然更上一层楼！
+            </p>
+        </div>
+
+        <!-- 适用人群 -->
+        <div class="content-block">
+            <h3><i class="fa-solid fa-user-check mr-2"></i>哪些小仙女适合？</h3>
+            <p>
+                如果你有以下困扰，星极秒就是为你而来的！💖<br><br>
+                ✅ 脸上有<mark class="highlight-yellow">雀斑、晒斑、咖啡斑</mark>等，渴望拥有干净面容的你。<br>
+                ✅ 受到<mark class="highlight-pink">痘印、痘疤</mark>困扰，希望抚平岁月痕迹的你。<br>
+                ✅ 想要<mark class="highlight-blue">洗掉不喜欢的纹身或纹眉</mark>的你。<br>
+                ✅ 感觉<mark class="highlight-yellow">肤色暗沉、毛孔粗大</mark>，想全面提升肤质的你。<br>
+                ✅ 年龄在18至55岁之间，追求高效、安全、舒适医美体验的你。<br><br>
+                快来开启你的“星”级美肤之旅，和瑕疵说拜拜吧！👋
+            </p>
+        </div>
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/477a4be1-aaf5-449a-94ff-dae9517a41b2.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/afd2577c-c84d-4cff-8791-f7b37b2d0adc.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>丽驻兰黑盒 + 嘉实超声刀 | 联合抗衰方案</title>
+    
+    <!-- TailwindCSS 3.4.1 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans SC (Source Han Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* 基础样式和背景设定 */
+        body {
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-repeat: no-repeat;
+            background-position: center center;
+            color: #2d3748; /* 深灰蓝，与银白背景对比清晰 */
+        }
+        
+        /* 统一定义字体族 */
+        .font-normal-2 { font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif; font-weight: 400; }
+        .font-medium-2 { font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif; font-weight: 500; }
+        .font-bold-2 { font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif; font-weight: 700; }
+
+        /* 强制覆盖标题样式 */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
+        }
+        h1 {
+            font-size: 2.4rem !important;
+            line-height: 1.2 !important;
+            color: #1a202c !important; /* 更深的黑，突出标题 */
+        }
+        h2 {
+            font-size: 1.2rem !important;
+            color: #2d3748 !important;
+        }
+        h3 {
+            font-size: 1.3rem !important;
+            color: #1a202c !important;
+        }
+
+        /* 内容区块的毛玻璃效果 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            /* backdrop-filter: blur(10px); -- 根据要求，禁用此项 */
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem; /* 24px */
+            margin-bottom: 2rem; /* 32px */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* 重点文字高亮样式 */
+        mark {
+            background-color: #fef9c3; /* 淡黄色 */
+            padding: 0.1em 0.4em;
+            margin: 0 0.1em;
+            border-radius: 0.3em;
+            color: inherit;
+        }
+        mark.cyan {
+            background-color: #cffafe; /* 青色 */
+        }
+        mark.pink {
+            background-color: #fce7f3; /* 粉色 */
+        }
+        
+        /* 功效互补部分的文字阴影 */
+        .text-shadow-highlight {
+            text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-normal-2">
+
+    <div class="max-w-[550px] mx-auto px-4" style="padding-top: 100px;">
+
+        <!-- 主副标题 -->
+        <h1 class="font-bold-2 text-center mb-4">丽驻兰黑盒 + 嘉实超声刀</h1>
+        <h2 class="font-medium-2 text-center mb-10">深层提拉 x 浅层焕肤，解锁1+1>2的无死角抗衰公式 ✨</h2>
+
+        <!-- 子产品介绍 -->
+        <div class="content-block">
+            <div class="flex flex-row !important; gap-4">
+                <!-- 丽驻兰黑盒 -->
+                <div class="flex-1 text-center p-4 bg-white/50 rounded-lg">
+                    <h4 class="font-bold-2 text-base mb-2">丽驻兰黑盒</h4>
+                    <p class="text-sm font-normal-2">肌肤再生修复，淡化细纹痘坑，重焕水光透亮。</p>
+                </div>
+                <!-- 嘉实超声刀 -->
+                <div class="flex-1 text-center p-4 bg-white/50 rounded-lg">
+                    <h4 class="font-bold-2 text-base mb-2">嘉实超声刀</h4>
+                    <p class="text-sm font-normal-2">精准提拉紧致，重塑面部轮廓，对抗松弛下垂。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 功效互补 -->
+        <div class="content-block">
+            <h3 class="mb-4 flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>功效互补：合则无敌</h3>
+            <p class="font-normal-2 leading-relaxed text-shadow-highlight">
+                想象一下，我们的面部抗衰就像盖房子 🏠。
+                <br><br>
+                <strong class="font-bold-2">嘉实超声刀</strong> 就像是房子的<mark class="cyan">钢筋铁骨</mark>。它通过高能聚焦超声波，直达皮肤深处的 <mark>SMAS筋膜层</mark>，进行精准加热，让松弛的筋膜层收紧复位。这就好比把地基和承重墙重新加固，从根本上解决<mark class="pink">轮廓下垂、松弛</mark>的问题，实现强有力的提拉效果！
+                <br><br>
+                而 <strong class="font-bold-2">丽驻兰黑盒</strong> 则是房子的<mark class="cyan">精致软装</mark>。它作用在真皮层，通过高纯度的PN再生因子，为皮肤细胞提供“养料”，刺激<mark>胶原蛋白和弹性纤维</mark>源源不断地新生。这相当于给墙壁刷上细腻的涂料，修复<mark class="pink">细纹、痘坑、毛孔</mark>，改善肤质，让皮肤恢复水润、透亮、有弹性的健康状态。
+                <br><br>
+                两者结合，真正做到了<strong class="font-bold-2">「内提拉，外焕肤」</strong>，效果绝不是简单叠加，而是指数级放大！🚀
+            </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/27882c83-35d6-4b68-b121-085a47dcf666.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 产品体验 -->
+        <div class="content-block">
+            <h3 class="mb-4 flex items-center gap-2"><i class="fa-solid fa-face-grin-beam text-rose-400"></i>产品体验：一场舒适的变美之旅</h3>
+            <p class="font-normal-2 leading-relaxed">
+                整个过程比你想象得要轻松愉快得多哦！
+                <br><br>
+                首先是<strong class="font-bold-2">嘉实超声刀</strong>，你会感觉像在皮肤深处做了一场精准的“热瑜伽”🧘‍♀️。治疗头划过皮肤时，会有一阵阵温热和轻微的酸胀感，尤其在骨骼突出部位会明显一些，但得益于它的<mark>超脉冲技术</mark>，痛感非常低，完全在可接受范围内。做完半边脸，就能立刻看到即刻的收紧和提升感！
+                <br><br>
+                接着，是为皮肤“施肥”的<strong class="font-bold-2">丽驻兰黑盒</strong>环节。医生会通过细致的手法，将满满的再生精华注入皮肤。整个过程就像在给干渴的土地浇水 🌱，会有些轻微的触感。术后皮肤上出现的小“米粒包”，正是<mark>高浓度PN精华</mark>正在努力工作的标志，一般几小时内就会吸收消失，留下的将是水润和新生！
+            </p>
+        </div>
+
+        <!-- 技术原理 -->
+        <div class="content-block">
+            <h3 class="mb-4 flex items-center gap-2"><i class="fa-solid fa-microchip text-sky-500"></i>技术原理：硬核科技为你护航</h3>
+            <p class="font-normal-2 leading-relaxed">
+                <strong class="font-bold-2">🔬 嘉实超声刀：</strong>
+                <br>
+                它的核心是<mark class="cyan">HIFU技术（高强度聚焦超声）</mark>，就像用放大镜聚焦太阳光一样，将能量精准聚焦在皮下特定深度，形成数千个微小的热凝固点。特别厉害的是它的<mark>双芯片闭环反馈系统</mark>，能实时监控皮肤阻抗，确保每一发能量都精准、恒定，避免了能量过高或不足的风险，既保证了效果又提升了安全性。
+                <br><br>
+                <strong class="font-bold-2">🧬 丽驻兰黑盒：</strong>
+                <br>
+                它的灵魂成分是<mark class="pink">PN（多核苷酸）</mark>，这是一段从鲑鱼DNA中提取的、与人体DNA碱基组成高度相似的生物再生因子。它进入皮肤后，不会被当成异物，而是像一把“钥匙”🔑，直接激活成纤维细胞，命令它们开始大量生产胶原蛋白。同时，它还能<mark>抗炎、修复屏障</mark>，为皮肤创造一个健康的微环境，从根源上提升<mark>皮肤自我愈合和再生</
+            </p>
+        </div>
+
+        <!-- 适用人群 -->
+        <div class="content-block">
+            <h3 class="mb-4 flex items-center gap-2"><i class="fa-solid fa-user-check text-emerald-500"></i>适用人群：这说的就是你吗？</h3>
+            <p class="font-normal-2 leading-relaxed">
+                如果你发现自己有以下困扰，那么这个“王炸组合”就是为你量身定制的！🎯
+                <br><br>
+                ✔️ 感觉<strong class="font-bold-2">面部轮廓开始模糊</strong>，苹果肌下移，出现了法令纹、木偶纹。
+                <br><br>
+                ✔️ 皮肤<strong class="font-bold-2">松弛、缺乏弹性</strong>，不再像以前那样紧致饱满。
+                <br><br>
+                ✔️ 同时，肤质也亮起红灯：<strong class="font-bold-2">暗沉、毛孔粗大</strong>，甚至有烦人的<mark>痘印痘坑</mark>和难以消除的<mark>干纹细纹</mark>。
+                <br><br>
+                ✔️ 希望一次治疗既能<strong class="font-bold-2">提升紧致</strong>，又能<strong class="font-bold-2">改善肤质</strong>，追求全面、高效的抗衰效果。
+            </p>
+        </div>
+        
+        <!-- 页面底部留白 -->
+        <div class="h-16"></div>
+
+    </div>
+
+</body>
+</html>

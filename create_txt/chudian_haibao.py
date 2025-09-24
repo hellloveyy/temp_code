@@ -27,10 +27,10 @@ client = Ark(
     api_key=config_model['api_key'], 
 ) 
 # 变量
-activity_id = 29
-goods_id = "553,552"
+activity_id = 28
+goods_id = "471,474,476,478,483,484,490,493,497,501"
 series_name = "人生不止一面"
-hospital = "北京雅靓医疗美容"
+hospital = "宝鸡第三人民医院"
 
 # 变量数组
 # variables = [
@@ -137,13 +137,13 @@ for variable in json.loads(completion1v1.choices[0].message.content):
             f.write(response.content)
         
         # 使用opencv 处理图片获取坐标
-        img_path = f"create_txt/海报外宣/{variable['skuid']}.jpeg"
-        squares = detect_bottom_left_square(img_path)
-        print(squares)
+        # img_path = f"create_txt/海报外宣/{variable['skuid']}.jpeg"
+        # squares = detect_bottom_left_square(img_path)
+        # print(squares)
+        # # exit()
+        # # 使用qr2cover 处理图片
+        # qr_image = f"create_txt/chudian_二维码.png"
+        # result = qr2cover(qr_image=qr_image, background_image=img_path, coordinates=squares)
+        # # 保存处理后的图片
+        # cv2.imwrite(f"create_txt/海报外宣/{variable['skuid']}_with_qr.jpeg", result.image)
         # exit()
-        # 使用qr2cover 处理图片
-        qr_image = f"create_txt/chudian_二维码.png"
-        result = qr2cover(qr_image=qr_image, background_image=img_path, coordinates=squares)
-        # 保存处理后的图片
-        cv2.imwrite(f"create_txt/海报外宣/{variable['skuid']}_with_qr.jpeg", result.image)
-        exit()

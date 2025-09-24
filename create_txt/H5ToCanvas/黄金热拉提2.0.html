@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金热拉提2.0 产品详情页</title>
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <style>
+        /* 引入思源黑体字体 */
+        @font-face {
+            font-family: 'SourceHanSansSC-Normal-2';
+            src: url('https://cdn.jsdelivr.net/gh/lazywasp/source-han-sans@3.0.1/SubsetOTF/CN/SourceHanSansCN-Regular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'SourceHanSansSC-Medium-2';
+            src: url('https://cdn.jsdelivr.net/gh/lazywasp/source-han-sans@3.0.1/SubsetOTF/CN/SourceHanSansCN-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'SourceHanSansSC-Bold-2';
+            src: url('https://cdn.jsdelivr.net/gh/lazywasp/source-han-sans@3.0.1/SubsetOTF/CN/SourceHanSansCN-Bold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        /* 全局样式设定 */
+        body {
+            font-family: 'SourceHanSansSC-Normal-2', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            background-repeat: no-repeat;
+            color: #1f2937; /* 深灰色字体，保证在银白背景上的可读性 */
+        }
+
+        /* 容器样式 */
+        .main-container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem;
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-family: 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-size: 2.8rem !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+            color: #3730a3 !important; /* 高饱和深靛蓝色 */
+            margin-bottom: 1.5rem !important;
+        }
+
+        h2 {
+            font-family: 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-size: 1.75rem !important;
+            line-height: 1.3 !important;
+            text-align: center !important;
+            color: #4338ca !important; /* 高饱和靛蓝色 */
+            margin-bottom: 1.5rem !important;
+        }
+        
+        /* 兼容性，确保h3,h4,h5,h6也有!important */
+        h3, h4, h5, h6 {
+            font-family: 'SourceHanSansSC-Bold-2', sans-serif !important;
+        }
+
+        /* 内容区块毛玻璃质感 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* 营销总结特殊阴影效果 */
+        .marketing-summary {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            font-family: 'SourceHanSansSC-Medium-2', sans-serif;
+            color: #374151;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2.5rem;
+        }
+
+        /* 正文样式 */
+        .content-block p {
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .content-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 高亮标签样式 */
+        .highlight {
+            padding: 0.1rem 0.5rem;
+            border-radius: 0.375rem;
+            font-family: 'SourceHanSansSC-Bold-2', sans-serif;
+        }
+        .highlight-blue {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        .highlight-yellow {
+            background-color: #fef9c3;
+            color: #854d0e;
+        }
+        .highlight-green {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <main class="main-container">
+        
+        <!-- 大标题 -->
+        <h1>黄金热拉提2.0</h1>
+
+        <!-- 产品简要营销总结 -->
+        <p class="marketing-summary">
+            还在为皮肤松弛、皱纹烦恼吗？😫 告别“垮脸”焦虑，拥抱紧致少女线！来自以色列的抗衰黑科技——<span class="highlight highlight-blue">黄金热拉提2.0</span>来啦！它就像一把无形的“熨斗”，<span class="highlight highlight-yellow">无创、舒适、高效</span>，让你在不知不觉中，找回青春轮廓，美得不动声色。✨
+        </p>
+
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/6ae60f99-4123-4f5c-97e1-d8f5da2624ab.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 功效说明 -->
+        <section class="content-block">
+            <h2>🎯 功效说明 🎯</h2>
+            <p>
+                黄金热拉提2.0是一项全能的抗衰选手，能为你带来肉眼可见的改变！
+            </p>
+            <p>
+                首先是<span class="highlight highlight-blue">紧致提拉</span>，它能有效收紧松弛的皮肤，让下颌线变得清晰，苹果肌复位，和“双下巴”说拜拜👋。其次是<span class="highlight highlight-yellow">减轻皱纹</span>，无论是法令纹、木偶纹还是颈纹，都能得到显著淡化，让面部看起来更平滑、更年轻。它还能进行局部<span class="highlight highlight-green">塑形</span>，让面部轮廓更立体。最核心的是，它能<span class="highlight highlight-blue">刺激胶原新生</span>，这种效果是持续性的，治疗结束后，你的皮肤状态还会越来越好！
+            </p>
+            <p>
+                做完一次，效果就能维持 <strong class="text-indigo-600">1-2年</strong> 左右，是性价比超高的抗衰投资哦！📈
+            </p>
+        </section>
+
+        <!-- 产品体验 -->
+        <section class="content-block">
+            <h2>💆‍♀️ 产品体验 💆‍♀️</h2>
+            <p>
+                一提到“热”，很多人会担心烫、会痛。但黄金热拉提2.0的体验感绝对会让你惊喜！
+            </p>
+            <p>
+                它的核心技术之一就是<span class="highlight highlight-yellow">隔空加热+多点制冷</span>。治疗头并不会直接紧贴你的皮肤，而是在保持一段微小距离的情况下传递能量。在加热的同时，强大的制冷系统会瞬间冷却表皮，所以整个过程你只会感觉到<span class="highlight highlight-green">一阵阵温热感</span>，就像在做一个舒服的暖肤SPA。全程几乎没有痛感，非常适合怕痛的宝宝们。😌
+            </p>
+        </section>
+
+        <!-- 产品特性 -->
+        <section class="content-block">
+            <h2>🔬 产品特性 🔬</h2>
+            <p>
+                为什么它效果这么好？来看看它的“独门绝技”吧！
+            </p>
+            <p>
+                <strong>1. 双聚能横纵向聚焦射频：</strong> 这不是普通的“平面”加热，而是像一张<span class="highlight highlight-blue">立体3D能量网</span>，横向加热真皮层，纵向深入SMAS筋膜层，实现全层次的提拉紧致，效果更全面，无死角。
+            </p>
+            <p>
+                <strong>2. 65℃胶原新生黄金温度：</strong> 科学研究表明，<span class="highlight highlight-yellow">65℃是刺激胶原蛋白有效新生的最佳温度</span>。热拉提能精准地将深层组织加热到这个温度，高效启动胶原“生产线”，同时保证表皮安全。
+            </p>
+            <p>
+                <strong>3. 三档分层治疗：</strong> 针对不同层次的衰老问题，它有<span class="highlight highlight-green">三种不同深度的治疗头</span>，可以实现“浅层去皱、中层紧致、深层提拉”的个性化精准治疗。
+            </p>
+        </section>
+
+        <!-- 技术原理 -->
+        <section class="content-block">
+            <h2>💡 技术原理 💡</h2>
+            <p>
+                听起来很神奇？其实背后是尖端的科学原理。黄金热拉提2.0采用的是<span class="highlight highlight-blue">新一代40.68MHz射频技术</span>。这是个什么概念呢？
+            </p>
+            <p>
+                你可以把它想象成一个超高频率的“微波炉”，但它只对你皮下的水分子“感兴趣”。当这种高频能量作用于皮肤时，水分子会高速旋转摩擦，从而产生热量。而<span class="highlight highlight-yellow">40.68MHz的频率能让能量更集中、更均匀</span>，精准地作用于真皮层和筋膜层，刺激胶原蛋白收缩和再生，最终达到紧肤提拉的效果。整个过程非常智能，能量只在目标区域释放，对周围组织“秋毫无犯”，所以非常安全。🛡️
+            </p>
+        </section>
+
+        <!-- 适用人群 -->
+        <section class="content-block">
+            <h2>🙋‍♀️ 适用人群 🙋‍♀️</h2>
+            <p>
+                如果你符合以下情况，那么黄金热拉提2.0就是为你量身打造的“时光机”！
+            </p>
+            <p>
+                年龄在 <span class="highlight highlight-green">25岁至55岁</span> 之间，开始感受到皮肤初老或已经出现<span class="highlight highlight-blue">轻中度的松弛和皱纹</span>。比如，感觉脸部线条不再紧致、苹果肌下移、法令纹加深、想改善眼周细纹、或者希望下颌缘轮廓更清晰的人群，都非常适合通过黄金热拉提2.0来进行改善和保养。这是一种<span class="highlight highlight-yellow">预防与治疗兼顾</span>的抗衰方式。💖
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

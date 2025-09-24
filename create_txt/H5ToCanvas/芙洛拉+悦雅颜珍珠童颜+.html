@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芙洛拉 + 悦雅颜珍珠童颜 联合方案</title>
+    
+    <!-- TailwindCSS 3.0+ via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts for Source Han Sans SC (Noto Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+         * 设计师笔记:
+         * - 背景图: 选用了一张符合“银白色纯磨砂玻璃”质感的图片，营造洁净、高级的科技感。
+         * - 字体: 全局使用思源黑体 (Noto Sans SC) 保证品牌感和阅读舒适度。
+         * - 颜色: 主色调采用深邃的石墨蓝 (#1E293B)，与银白背景形成强烈对比，保证信息清晰可读。
+         *   高亮部分使用柔和的淡黄色 (#FEF9C3) 突出重点，但不刺眼。
+         * - 布局: 采用 550px 的黄金宽度，适合移动端竖屏截图传播。模块化设计和充足的留白，打造呼吸感。
+        */
+
+        body {
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            font-family: 'Noto Sans SC', sans-serif;
+            color: #1E293B; /* 深石墨蓝，保证阅读清晰度 */
+        }
+
+        .page-container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem;
+        }
+
+        /* 标题样式增强 */
+        h1, .h1 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 2.4rem !important;
+            line-height: 1.3 !important;
+            color: #172554 !important; /* 更深邃的海军蓝 */
+        }
+
+        h2, .h2 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 500 !important;
+            font-size: 1.25rem !important;
+            line-height: 1.6 !important;
+            color: #1E3A8A !important; /* 高饱和度的靛蓝色 */
+        }
+        
+        h3, .h3 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.1rem !important;
+            margin-bottom: 0.75rem !important;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(30, 58, 138, 0.2);
+        }
+
+        p, .p {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            font-weight: 400 !important;
+            line-height: 1.8;
+        }
+
+        /* 内容区块-毛玻璃质感 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.65);
+            /* 根据要求，不使用 backdrop-filter */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 重点文字高亮 */
+        .highlight {
+            background-color: #FEF9C3; /* 淡黄色高亮 */
+            color: #713F12; /* 搭配的深棕色文字 */
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        
+        /* 营销总结文字阴影 */
+        .summary-text-shadow {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="page-container">
+        
+        <!-- 1. 海报主标题 -->
+        <h1 class="h1 text-center mb-4">芙洛拉 + 悦雅颜珍珠童颜</h1>
+        
+        <!-- 2. 一句话子标题 -->
+        <h2 class="h2 text-center mb-10">深层补水 × 胶原再生，重塑水润紧致少女肌！✨</h2>
+
+        <!-- 3. 子产品介绍 -->
+        <div class="content-block">
+            <div class="flex flex-col md:flex-row gap-4" style="flex-direction: row !important;">
+                <div class="flex-1 text-center p-4 bg-white/50 rounded-lg">
+                    <h4 class="font-bold text-lg mb-2">芙洛拉</h4>
+                    <p class="text-sm leading-relaxed">长效储水黑科技，为肌肤深层补水，有效改善干燥与暗沉。💧</p>
+                </div>
+                <div class="flex-1 text-center p-4 bg-white/50 rounded-lg">
+                    <h4 class="font-bold text-lg mb-2">悦雅颜珍珠童颜</h4>
+                    <p class="text-sm leading-relaxed">新生代胶原加速器，精准刺激胶原蛋白，实现肤质紧致提升。🚀</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 功效互补 -->
+        <div class="content-block">
+            <h3 class="h3"><i class="fa-solid fa-wand-magic-sparkles mr-2 opacity-60"></i>功效互补：1+1>2 的逆龄魔法</h3>
+            <p class="p">
+                想象一下，我们的皮肤就像一块土地。
+                <br>
+                芙洛拉首先登场，它就像一场及时雨，利用其<span class="highlight">大分子HA储水缓释网</span>技术，为干涸的“土地”深层补水、长效锁水，让每个细胞都喝饱水，变得充盈透亮，为后续的“播种”提供了最肥沃的环境。
+                <br><br>
+                接着，悦雅颜珍珠童颜的<span class="highlight">PLLA珍珠微球</span>就如同神奇的“胶原种子”，被精准地播撒在真皮层。它温和而持续地唤醒肌底沉睡的成纤维细胞，启动胶原蛋白的“自产”模式。
+                <br><br>
+                一补水、一再生，完美协同，最终实现<span class="highlight">肤质+轮廓的双重逆龄</span>，效果远超单一项目！📈
+            </p>
+        </div>
+
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/89f6d2fc-4c58-4533-b09d-d63294710452.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 6. 产品体验 -->
+        <div class="content-block">
+            <h3 class="h3"><i class="fa-solid fa-face-grin-hearts mr-2 opacity-60"></i>绝佳的产品体验</h3>
+            <p class="p">
+                整个过程的舒适度非常高！芙洛拉自带<span class="highlight">无痛水光配方</span>，对敏感肌也十分友好，让你轻松享受变美过程。
+                <br><br>
+                治疗后，能即刻感受到肌肤前所未有的<span class="highlight">水润充盈感</span>，好像每个毛孔都在“咕咚咕咚”喝水。随着时间推移（通常是几周后），悦雅颜激发的自体胶原蛋白逐渐“上岗”，你会惊喜地发现<span class="highlight">细纹减淡、皮肤愈发紧致Q弹</span>，面部轮廓也更清晰了，仿佛时光倒流。🥰
+            </p>
+        </div>
+        
+        <!-- 7. 技术原理 -->
+        <div class="content-block">
+            <h3 class="h3"><i class="fa-solid fa-microchip mr-2 opacity-60"></i>硬核技术原理</h3>
+            <p class="p">
+                <strong>芙洛拉：</strong>采用独特的<span class="highlight">1000 KDa大分子HA</span>，能在真皮层形成一张稳定而精密“储水网”，缓慢释放水分，达到长效保湿目的。医药级原料与预灌封注射器设计，从源头确保了<span class="highlight">安全与纯净</span>。🔬
+                <br><br>
+                <strong>悦雅颜珍珠童颜：</strong>其核心是<span class="highlight">PLLA珍珠微球技术</span>。这些微球拥有精准的分子量与粒径，能在3分钟内快速复溶，注射后温和地刺激成纤维细胞，源源不断地<span class="highlight">“智造”属于你自己的胶原蛋白</span>，实现自然、持久的年轻化效果。🏗️
+            </p>
+        </div>
+
+        <!-- 8. 适用人群 -->
+        <div class="content-block">
+            <h3 class="h3"><i class="fa-solid fa-user-check mr-2 opacity-60"></i>适用人群</h3>
+            <p class="p">
+                如果你有以下需求，这个组合方案就是为你量身定制的：
+                <br>
+                <ul class="list-disc list-inside mt-2 space-y-2">
+                    <li>感觉<span class="highlight">皮肤干燥缺水、粗糙暗沉</span>，上妆都卡粉。</li>
+                    <li>面部开始出现<span class="highlight">干纹、细纹和轻度松弛</span>。</li>
+                    <li>希望<span class="highlight">提升肤质、紧致度和光泽感</span>，追求综合抗衰。</li>
+                    <li>想要效果<span class="highlight">自然不僵硬</span>，美得润物细无声的成年人。👩‍🦰👨‍🦱</li>
+                </ul>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

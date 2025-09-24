@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉实超声刀 - 国产HIFU抗衰新标杆</title>
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    
+    <!-- Google Fonts for SourceHanSansSC (Noto Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基础样式和字体定义 */
+        body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-position: center center;
+            background-repeat: no-repeat;
+            color: #2c3e50; /* 基础文字颜色，深蓝灰色，对比清晰 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 标题样式，增加!important提升优先级 */
+        h1 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-size: 2.4rem !important;
+            font-weight: 700 !important;
+            color: #1E3A8A !important; /* 高饱和深蓝色 */
+            line-height: 1.2 !important;
+        }
+
+        h2 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-size: 1.2rem !important;
+            font-weight: 500 !important;
+            color: #1E40AF !important; /* 高饱和蓝色 */
+        }
+
+        h3 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+            color: #1E3A8A !important;
+            border-left: 5px solid #3B82F6;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 正文样式 */
+        p, li {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        /* 内容区块的毛玻璃质感背景 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.88);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        /* 重点文字高亮背景标签 */
+        .highlight {
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+        }
+        .highlight-blue {
+            background-color: rgba(59, 130, 246, 0.15);
+            color: #1d4ed8;
+        }
+        .highlight-yellow {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #b45309;
+        }
+        .highlight-green {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #047857;
+        }
+        
+        /* 功效互补标题的文字阴影 */
+        #synergy-title {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 适用人群列表样式 */
+        .custom-list li {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .custom-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <main class="max-w-[550px] mx-auto pt-[100px] px-4 pb-16">
+
+        <!-- 1. 标题和子标题 -->
+        <header class="text-center mb-10">
+            <h1 class="mb-2">嘉实超声刀</h1>
+            <h2 class="max-w-md mx-auto">国产HIFU新标杆，精准提拉，温和抗衰新体验</h2>
+        </header>
+
+        <!-- 2. 子产品介绍 -->
+        <section class="mb-8">
+             <div class="flex flex-row !important">
+                <div class="content-block w-full">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">嘉实超声刀</h4>
+                    <p class="text-sm">
+                        源自国产前沿科技，专为国人肤质设计。它能深入筋膜层，实现由内而外的紧致提拉，让你告别松弛，重塑年轻轮廓。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 功效互补 -->
+        <section class="content-block">
+            <h3 id="synergy-title">全层抗衰，精准定制你的年轻方案</h3>
+            <p>
+                还在为法令纹、双下巴、轮廓模糊而烦恼吗？😫 嘉实超声刀就像一位皮肤的“雕塑大师”，它不仅仅是单一层次的提拉，而是<span class="highlight highlight-blue">真正实现了从浅层到深层的全方位抗衰</span>。
+                <br><br>
+                利用 1.5mm、2.0mm、3.0mm、4.5mm 多种治疗头，可以<span class="highlight highlight-yellow">像盖房子一样，分层、分区地收紧你的皮肤</span>。从紧致表皮、淡化细纹，到收紧筋膜层、提拉轮廓，一步到位！它的<span class="highlight highlight-green">智能温控和低痛感设计</span>，让变美过程更舒适，效果更持久，真正做到 1+1 > 2 的叠加效应！🚀
+            </p>
+        </section>
+        
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/238fa928-894c-49a6-8fcc-6f89e2035aac.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 4. 产品体验 -->
+        <section class="content-block">
+            <h3>告别“烤肉感”，享受温和变美之旅</h3>
+            <p>
+                提到超声刀，很多人第一反应是“疼”！😱 但嘉实超声刀会颠覆你的认知。
+                <br><br>
+                得益于它的<span class="highlight highlight-blue">正弦波超脉冲技术</span>，治疗过程中的痛感大大降低，你只会感觉到一种<span class="highlight highlight-yellow">温温热热、微微酸胀</span>的感觉，就像在做一次深层SPA。整个过程大约 45 分钟，午休时间就能完成。术后只有轻微泛红，冰敷一下很快就能恢复，<span class="highlight highlight-green">几乎没有恢复期</span>，不影响正常工作和生活，悄悄变美就是这么简单！😎
+            </p>
+        </section>
+
+        <!-- 5. 技术原理 -->
+        <section class="content-block">
+            <h3>揭秘！智慧双芯如何实现精准抗衰</h3>
+            <p>
+                为什么嘉实超声刀效果又好又安全？秘密就在于它的“智慧大脑”——<span class="highlight highlight-blue">智能精控双芯片反馈系统</span>！🧠
+                <br><br>
+                这个系统就像给能量发射装上了“实时导航”，它能<span class="highlight highlight-yellow">时刻监测你皮下的阻抗变化</span>，确保每一发能量都不多不少，精准地作用在目标层次，能量转化率高达 99%！🔥 再加上<span class="highlight highlight-green">脉宽≤21ms的超脉冲技术</span>，热量能牢牢锁在焦点，不会向周围扩散，既保证了效果，又提升了舒适度。
+            </p>
+        </section>
+
+        <!-- 6. 适用人群 -->
+        <section class="content-block">
+            <h3>如果你有这些烦恼，它就是为你而来</h3>
+            <ul class="space-y-3 custom-list">
+                <li>感觉脸部线条开始“往下掉”，轮廓不再清晰的你。</li>
+                <li>法令纹、木偶纹、颈纹越来越明显的你。</li>
+                <li>皮肤松松垮垮，缺乏弹性的你。</li>
+                <li>希望改善眼周细纹、提升眉眼状态的你。</li>
+                <li>想追求更优越抗衰效果，又担心疼痛的你。</li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+</html>

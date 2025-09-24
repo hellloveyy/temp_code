@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>picoway超皮秒 深度科普</title>
+    
+    <!-- TailwindCSS 3.0+ via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans SC (Source Han Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+         * 自定义字体和基础样式
+         * SourceHanSansSC-Normal-2 -> Noto Sans SC 400
+         * SourceHanSansSC-Medium-2 -> Noto Sans SC 500
+         * SourceHanSansSC-Bold-2 -> Noto Sans SC 700
+        */
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 400; /* 对应 Normal-2 */
+            background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+            background-size: cover;
+            background-attachment: scroll;
+            background-repeat: no-repeat;
+            background-position: center center;
+            color: #1a202c; /* 默认字体颜色，深灰色 */
+        }
+
+        /* 标题字体优先级提升 */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Noto Sans SC', sans-serif !important;
+        }
+
+        h1 {
+            font-size: 2.5rem !important; /* 40px */
+            line-height: 1.2 !important;
+            font-weight: 700 !important; /* 对应 Bold-2 */
+            color: #134e4a !important; /* 高饱和深青色 */
+        }
+
+        h2 {
+            font-size: 1.25rem !important; /* 20px */
+            line-height: 1.75rem !important;
+            font-weight: 500 !important; /* 对应 Medium-2 */
+            color: #047857 !important; /* 高饱和绿色 */
+        }
+
+        h3 {
+            font-size: 1.5rem !important; /* 24px */
+            line-height: 2rem !important;
+            font-weight: 700 !important; /* 对应 Bold-2 */
+            margin-bottom: 1rem !important;
+            color: #1a202c !important; /* 小标题使用深灰色，保证内容块内协调 */
+        }
+
+        /* 正文样式 */
+        p {
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+
+        /* 内容区块的毛玻璃质感背景 */
+        .content-block {
+            background-color: rgba(255, 255, 255, 0.75);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* 营销总结部分的文字阴影，加强视觉 */
+        .summary-text {
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 高亮标记样式 */
+        mark {
+            background-color: #fef08a; /* 柔和的黄色背景 */
+            padding: 0.1em 0.4em;
+            border-radius: 0.3em;
+            font-weight: 500;
+            color: #713f12;
+        }
+        mark.style-2 {
+            background-color: #bae6fd;
+            color: #0c4a6e;
+        }
+        mark.style-3 {
+            background-color: #fbcfe8;
+            color: #831843;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="mx-auto px-4" style="max-width: 550px; padding-top: 100px;">
+
+        <!-- 大标题和子标题 -->
+        <h1 class="text-center mb-2">PicoWay 超皮秒</h1>
+        <h2 class="text-center mb-8">你的「全能皮肤橡皮擦」来了！</h2>
+
+        <!-- 产品简要营销总结 -->
+        <div class="mb-8 text-center summary-text">
+            <p class="text-lg text-gray-800">
+                还在为脸上的斑点、痘坑烦恼吗？或者对某个旧纹身感到后悔？😫
+            </p>
+            <p class="text-lg text-gray-800">
+                来自美国赛诺龙的 <strong class="text-emerald-700">PicoWay超皮秒</strong>，就是你的终极解决方案！它凭借 <strong class="text-emerald-700">300ps超短脉冲</strong> 和独特的 <strong class="text-emerald-700">“光声效应”</strong>，能精准、高效、温柔地击碎色素，同时刺激胶原新生。✨ 一台设备，解决色斑、纹身、痘坑、细纹四大难题，带你重返无瑕美肌！
+            </p>
+        </div>
+
+        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/12784e7d-e69d-4dd0-af78-1603c6207f21.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
+
+        <!-- 功效说明 -->
+        <div class="content-block">
+            <h3>✨ 它的效果有多惊人？</h3>
+            <p>
+                PicoWay可不是单一功能的选手，它是个“多面手”，能帮你实现：
+            </p>
+            <p>
+                <strong>1. 斑点清道夫 🧹：</strong>无论是<mark>雀斑、晒斑，还是顽固的黄褐斑</mark>，超皮秒都能精准定位并将其击碎成微小粉尘，随身体代谢排出，让你的脸蛋干净透亮。
+            </p>
+            <p>
+                <strong>2. 纹身橡皮擦 🎨：</strong>各种颜色的“后悔纹身”或不满意的纹眉，在它<mark class="style-2">多波长（特别是新增的730nm）</mark>的攻击下都无处可逃，还你一片纯净肌肤。
+            </p>
+            <p>
+                <strong>3. 肤质优化器 🌱：</strong>通过Resolve全息点阵模式，刺激真皮层胶原蛋白和弹力纤维新生，有效<mark class="style-3">改善痘坑、抚平细纹、提亮肤色</mark>，让皮肤重获紧致与平滑。
+            </p>
+            <p>
+                效果维持时间很长久，但变美是场持久战，疗程结束后坚持科学护肤和严格防晒，才能让好皮肤一直在线哦！😉
+            </p>
+        </div>
+
+        <!-- 产品体验 -->
+        <div class="content-block">
+            <h3>😌 治疗过程是什么感觉？</h3>
+            <p>
+                很多小仙女关心疼不疼，别担心，体验感比你想象的好很多！
+            </p>
+            <p>
+                治疗前会敷表麻，所以过程中的感觉更像是<mark>许多小皮筋在脸上轻轻弹跳</mark>，完全在可接受范围内。整个面部治疗也就15-20分钟，一杯奶茶的功夫就搞定啦！☕️
+            </p>
+            <p>
+                做完后皮肤会有轻微泛红，像晒过太阳一样，这是正常现象。医生会立刻给你<mark class="style-2">冰敷或敷上医用冷膜</mark>来降温舒缓。通常几小时到一两天内，泛红就会消退。之后只要做好保湿和防晒，就可以美美地等待蜕变啦！
+            </p>
+        </div>
+
+        <!-- 产品特性 -->
+        <div class="content-block">
+            <h3>🚀 凭什么它这么牛？</h3>
+            <p>
+                PicoWay之所以能站在皮秒界的顶端，全靠这几大“杀手锏”：
+            </p>
+            <p>
+                <strong>1. 速度即正义：</strong>拥有<mark>300-450ps的超短脉冲宽度</mark>，比传统纳秒激光快了近千倍！速度越快，瞬间能量越高，爆破色素的效率也就越高，同时热损伤极小。
+            </p>
+            <p>
+                <strong>2. 温柔的爆破：</strong>它采用的是<mark class="style-2">“光声效应”而非“光热效应”</mark>。简单说，它不是把色素“烤熟”，而是用强大的声波能量把它“震碎”，对周围健康皮肤的伤害降到最低，大大减少了术后反黑的风险。
+            </p>
+            <p>
+                <strong>3. 波长全覆盖：</strong>拥有<mark class="style-3">532nm, 730nm, 785nm(部分地区), 1064nm</mark>四大波长，深浅通吃。无论是表皮的雀斑，还是真皮的纹身，都能找到最适合的波长进行精准打击。
+            </p>
+        </div>
+        
+        <!-- 技术原理 -->
+        <div class="content-block">
+            <h3>🔬 它是怎么工作的？</h3>
+            <p>
+                听起来很玄乎？其实原理很简单：
+            </p>
+            <p>
+                一方面，超皮秒激光以皮秒级的速度发射能量，这股强大的能量瞬间冲击色素团，产生“光声效应”，就像用冲击钻凿石头，直接把<mark>大块的色素“震”成极细的粉末</mark>，然后由我们体内的免疫细胞轻松搬运走。
+            </p>
+            <p>
+                另一方面，当使用Resolve全息手具时，激光会在皮肤深处（真皮层）形成一个个<mark class="style-2">“光学击穿”所致的微小空泡（LIOB）</mark>。这个过程不会损伤表皮，却能启动我们皮肤的自我修复机制，刺激<mark class="style-3">胶原蛋白和弹性纤维大量新生</mark>，从而填平痘坑、淡化细纹。
+            </p>
+        </div>
+
+        <!-- 适用人群 -->
+        <div class="content-block">
+            <h3>🎯 哪些人是它的“天选之子”？</h3>
+            <p>
+                如果你有以下需求，PicoWay超皮秒就是为你量身定做的：
+            </p>
+            <ul class="list-disc list-inside space-y-2">
+                <li>被<mark>黄褐斑、雀斑、日晒斑、咖啡斑</mark>等各种斑点困扰，渴望拥有干净脸蛋的你。</li>
+                <li>身上有<mark class="style-2">专业或业余、黑色或彩色纹身</mark>，想要彻底告别的你。</li>
+                <li>希望改善<mark class="style-3">痤疮疤痕（痘坑）、细纹</mark>，让整体肤质和肤色都得到提升的你。</li>
+                <li>追求<strong class="text-emerald-700">高效、舒适、恢复期短</strong>的顶级皮肤治疗体验的你。💖</li>
+            </ul>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发烧仪 - 躺着“享瘦”的健康黑科技</title>
+  
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+  
+  <!-- Font Awesome CDN for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts for Source Han Sans SC (思源黑体) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 字体定义 */
+    @font-face {
+      font-family: 'SourceHanSansSC-Normal-2';
+      src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&display=swap');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'SourceHanSansSC-Medium-2';
+      src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&display=swap');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'SourceHanSansSC-Bold-2';
+      src: url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&display=swap');
+      font-weight: 700;
+    }
+
+    /* 基础样式和背景 */
+    body {
+      background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
+      background-size: cover;
+      background-attachment: scroll;
+      background-position: center center;
+      font-family: 'SourceHanSansSC-Normal-2', 'Noto Sans SC', sans-serif;
+      color: #1a202c; /* 深灰色，确保在银白背景上的可读性 */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 标题样式，增加 !important 提升优先级 */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: bold !important;
+    }
+
+    h1 {
+      font-family: 'SourceHanSansSC-Bold-2', 'Noto Sans SC', sans-serif !important;
+      font-size: 3rem !important; /* 48px */
+      line-height: 1.2 !important;
+      color: #2c3e50 !important; /* 高饱和深蓝灰色 */
+      text-align: center !important;
+    }
+    
+    h2 {
+      font-family: 'SourceHanSansSC-Medium-2', 'Noto Sans SC', sans-serif !important;
+      font-size: 1.5rem !important; /* 24px */
+      line-height: 1.5 !important;
+      color: #34495e !important; /* 次级深蓝灰色 */
+      text-align: center !important;
+    }
+
+    h3 {
+      font-family: 'SourceHanSansSC-Bold-2', 'Noto Sans SC', sans-serif !important;
+      font-size: 1.25rem !important; /* 20px */
+      line-height: 1.6 !important;
+      color: #2c3e50 !important;
+      margin-bottom: 1rem !important;
+    }
+
+    /* 正文样式 */
+    p {
+      font-family: 'SourceHanSansSC-Normal-2', 'Noto Sans SC', sans-serif;
+      line-height: 1.8;
+      font-size: 1rem; /* 16px */
+    }
+
+    /* 内容区块毛玻璃质感背景 */
+    .content-block {
+      background-color: rgba(255, 255, 255, 0.75);
+      border-radius: 1rem; /* 16px */
+      padding: 1.5rem; /* 24px */
+      margin-top: 2rem; /* 32px */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 产品简要营销总结的文字阴影 */
+    .summary-text {
+      text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* 高亮背景标签 */
+    mark {
+      padding: 0.1em 0.4em;
+      border-radius: 0.3em;
+      color: #1a202c;
+    }
+    .mark-yellow { background-color: rgba(250, 204, 21, 0.6); }
+    .mark-blue { background-color: rgba(96, 165, 250, 0.6); }
+    .mark-green { background-color: rgba(74, 222, 128, 0.6); }
+    .mark-pink { background-color: rgba(244, 114, 182, 0.5); }
+    
+  </style>
+</head>
+<body class="pt-[100px] pb-16">
+
+  <main class="max-w-[550px] mx-auto px-4">
+    
+    <!-- 大标题 -->
+    <h1>发烧仪</h1>
+    
+    <!-- 产品简要营销总结 -->
+    <div class="mt-4 mb-8 text-center">
+      <h2 class="summary-text">
+        源自西班牙，风靡全球的健康黑科技 🇪🇸<br>
+        让你体验一场酣畅淋漓的“人工发烧”<br>
+        躺着就能“享瘦”的秘密武器！🔥
+      </h2>
+    </div>
+
+    <!-- CASE_IMAGES -->
+
+    <!-- 功效说明 -->
+    <section class="content-block">
+      <h3><i class="fas fa-rocket text-blue-500 mr-2"></i>功效说明</h3>
+      <p class="mb-4">
+        还在为挥之不去的顽固脂肪和身体亚健康烦恼吗？发烧仪为你带来全新解决方案！💡
+      </p>
+      <p class="mb-2">
+        <strong>1. 主动式“人工发烧”：</strong>
+        通过核心技术，将身体深层温度稳定提升至<mark class="mark-pink">38.5-40.5℃</mark>，模拟一场主动、可控的“发烧”。这能极大地<mark class="mark-yellow">促进全身新陈代谢</mark>，就像给身体按下了加速键！🚀
+      </p>
+      <p class="mb-2">
+        <strong>2. 无创减脂塑形：</strong>
+        当体温升高，代谢加快，身体会更高效地燃烧脂肪。特别是针对<mark class="mark-green">腰腹、大腿等部位的顽固脂肪</mark>，实现真正的“躺着瘦”！👙
+      </p>
+      <p>
+        <strong>3. 经络疏通与理疗：</strong>
+        深源热能有效<mark class="mark-blue">疏通经络、缓解宫寒痛经、改善肩颈酸痛</mark>。做完一次，感觉整个身体都通透了，暖洋洋的，特别舒服。😌
+      </p>
+      <p class="mt-4 text-sm text-gray-600">
+        *效果是逐步累积的，建议根据个人情况按疗程体验，以达到最佳和更持久的效果。
+      </p>
+    </section>
+
+    <!-- 产品体验 -->
+    <section class="content-block">
+      <h3><i class="fas fa-couch text-purple-500 mr-2"></i>产品体验</h3>
+      <p class="mb-4">
+        整个过程非常享受，完全没有不适感。你会感觉自己躺在一张温暖的床上，一股暖流从身体深处缓缓散发出来，包裹着腰腹或肩颈。
+      </p>
+      <p class="mb-4">
+        操作师会先为你涂上专用的耦合介质（凉凉的，很舒服），然后用电极头在你的皮肤上轻轻滑动。你只会感到<mark class="mark-yellow">持续、稳定且深入骨髓的温热感</mark>，像在做一个高级的深层热石SPA。💆‍♀️
+      </p>
+      <p>
+        单次体验时间大约在<mark class="mark-green">30-60分钟</mark>，很多人在过程中都会舒服到睡着。结束后，你会感到前所未有的放松和轻松，仿佛身体的每一个细胞都被唤醒了。✨
+      </p>
+    </section>
+
+    <!-- 产品特性 -->
+    <section class="content-block">
+      <h3><i class="fas fa-star text-yellow-500 mr-2"></i>产品特性</h3>
+      <p class="mb-2">
+        <strong>🎯 深源热能，直达病灶：</strong>
+        普通热敷只能作用于表面，而发烧仪的热能可以深入皮下<mark class="mark-blue">足足12厘米</mark>！这意味着它可以直接作用于深层脂肪和内脏区域，效果自然更胜一筹。
+      </p>
+      <p class="mb-2">
+        <strong>🌡️ 0.01℃精准控温：</strong>
+        内置精密的NTC温控传感器，实现<mark class="mark-pink">0.01℃闭环控温</mark>。确保在整个过程中，温度既能达到效果，又绝对安全舒适，给你五星级的安心体验。
+      </p>
+      <p>
+        <strong>✌️ CAP/RES双模式：</strong>
+        拥有<mark class="mark-green">CAP（电容模式）</mark>和<mark class="mark-green">RES（电阻模式）</mark>两种模式。先用CAP模式加热表层和循环系统，再用RES模式深入加热深层组织和顽固脂肪。由浅入深，层层递进，效果加倍！
+      </p>
+    </section>
+
+    <!-- 技术原理 -->
+    <section class="content-block">
+      <h3><i class="fas fa-atom text-indigo-500 mr-2"></i>技术原理</h3>
+      <p class="mb-4">
+        听起来很神奇？其实背后是坚实的科学依据。发烧仪的核心是<mark class="mark-yellow">448 kHz的恒定射频电流</mark>。
+      </p>
+      <p class="mb-4">
+        这个特定的频率非常“聪明”！它不会破坏细胞，而是通过调节细胞内外的离子活动，<mark class="mark-blue">促进细胞的自我修复和新陈代谢平衡</mark>。当射频电流穿过身体组织时，会产生内源性热量（就是身体自己产生的热量），从而安全、均匀地提升深层体温。
+      </p>
+      <p>
+        这项技术源自西班牙INDIBA公司，自1983年原型发布以来，经过数十年的临床验证和技术迭代，拥有<mark class="mark-green">美国FDA、欧盟CE等多项国际权威认证</mark>，安全性和有效性都经过了全球市场的考验。
+      </p>
+    </section>
+
+    <!-- 适用人群 -->
+    <section class="content-block">
+      <h3><i class="fas fa-users text-green-500 mr-2"></i>适用人群</h3>
+      <p class="mb-4">
+        如果你有以下困扰，发烧仪简直就是为你量身定制的！🙋‍♀️
+      </p>
+      <ul class="list-none space-y-2">
+        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><mark class="mark-yellow">久坐办公族</mark>，腰腹部有“游泳圈”的你。</li>
+        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><mark class="mark-pink">体寒宫寒</mark>，每月都被“大姨妈”折磨的你。</li>
+        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><mark class="mark-blue">肩颈僵硬酸痛</mark>，感觉脖子上扛着一座山的你。</li>
+        <li><i class="fas fa-check-circle text-green-500 mr-2"></i>感觉身体沉重、代谢缓慢，处于<mark class="mark-green">亚健康状态</mark>的你。</li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -60,6 +60,11 @@ Config_model = {
             "model_name" : "doubao-seed-1-6-thinking-250715",
             "url": "https://ark.cn-beijing.volces.com/api/v3",
             "api_key": "",
+        },
+        "doubao-seedream-4-0-250828-public":{
+            "model_name" : "doubao-seedream-4-0-250828",
+            "url": "https://ark.cn-beijing.volces.com/api/v3",
+            "api_key": "",
         }
     },
     "aliyun":{
@@ -136,4 +141,26 @@ Config_model = {
             "api_key": "",
         },
     },
+    "evolink":{
+        "gpt-4o-image":{
+            "model_name" : "gpt-4o-image",
+            "url": "https://api.evolink.ai/v1/images/generations",
+            "api_key": "",
+        },
+        "gpt-4o-image-public":{
+            "model_name" : "gpt-4o-image",
+            "url": "https://api.evolink.ai/v1/images/generations",
+            "api_key": "",
+        },
+        "doubao-seedream-4.0-public":{
+            "model_name" : "doubao-seedream-4.0",
+            "url": "https://api.evolink.ai/v1/images/generations",
+            "api_key": "",
+        },
+        "gemini-2.5-flash-image-public":{
+            "model_name" : "gemini-2.5-flash-image",
+            "url": "https://api.evolink.ai/v1/images/generations",
+            "api_key": "",
+        }
+    }
 }

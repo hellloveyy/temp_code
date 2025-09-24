@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>欧洲之星·星极秒 | 移动端网页</title>
+    <title>丝丽动能素532 产品介绍</title>
     
     <!-- TailwindCSS CDN -->
-    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -17,162 +17,221 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* 基础和字体设置 */
+        /* 基础和背景设置 */
         body {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
             background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
             background-size: cover;
-            background-position: center;
             background-repeat: no-repeat;
             background-attachment: scroll;
-            color: #1f2937; /* 深灰色字体，保证在银白背景上的可读性 */
+            background-position: center center;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            color: #1f2937; /* 深灰色，确保在银白背景上的可读性 */
         }
 
-        /* 标题样式，使用 !important 提升优先级 */
+        /* 页面主容器 */
+        .main-container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem; /* 顶部100px padding，左右1rem */
+        }
+
+        /* 字体和标题样式 (根据要求增加 !important) */
         h1 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
-            font-weight: 700;
-            color: #4338ca !important; /* 高饱和度的深靛蓝色 */
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
             font-size: 2.5rem !important; /* 40px */
             line-height: 1.2 !important;
+            color: #111827 !important; /* 高饱和深色 */
+            text-align: center !important;
+            margin-bottom: 0.5rem !important;
         }
 
         h2 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif;
-            font-weight: 500;
-            color: #4f46e5 !important; /* 高饱和度的靛蓝色 */
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-weight: 500 !important;
             font-size: 1.25rem !important; /* 20px */
+            color: #1e3a8a !important; /* 高饱和深蓝色 */
+            text-align: center !important;
+            margin-bottom: 2.5rem !important;
         }
 
         h3 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
-            font-weight: 700;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
             font-size: 1.5rem !important; /* 24px */
-            color: #111827 !important; /* 近黑色 */
-            border-left: 4px solid #6366f1;
-            padding-left: 0.75rem;
-            margin-bottom: 1rem;
+            color: #374151 !important;
+            margin-bottom: 1rem !important;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(29, 78, 216, 0.3);
         }
         
-        p {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
-            font-weight: 400;
-            line-height: 1.8;
-            font-size: 1rem; /* 16px */
+        /* h4, h5, h6 备用，同样增加 !important */
+        h4, h5, h6 {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-weight: 700 !important;
         }
 
-        /* 内容区块的毛玻璃背景效果 */
+        /* 内容区块的毛玻璃质感背景 */
         .content-block {
-            background-color: rgba(255, 255, 255, 0.75);
-            border-radius: 1rem; /* 16px */
-            padding: 1.5rem; /* 24px */
-            margin-top: 2rem; /* 32px */
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景，模拟毛玻璃质感 */
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
         }
 
-        /* 营销总结的文字阴影 */
-        .summary-text-shadow {
-            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        /* 正文段落样式 */
+        .content-block p {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-size: 1rem; /* 16px */
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #374151; /* 确保可读性的深灰色 */
+        }
+        .content-block p:last-child {
+            margin-bottom: 0;
         }
 
-        /* 自定义高亮背景颜色 */
-        mark {
+        /* 营销总结部分的文字阴影 */
+        .summary-text {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 重点文字高亮标签 */
+        .highlight-tag {
             padding: 0.1em 0.4em;
             border-radius: 0.3em;
-            color: inherit;
-        }
-        .highlight-yellow {
-            background-color: rgba(254, 249, 195, 0.8); /* 黄色高亮 */
+            font-weight: 500;
         }
         .highlight-blue {
-            background-color: rgba(219, 234, 254, 0.8); /* 蓝色高亮 */
+            background-color: rgba(59, 130, 246, 0.15);
+            color: #1d4ed8;
         }
-        .highlight-pink {
-            background-color: rgba(252, 231, 243, 0.8); /* 粉色高亮 */
+        .highlight-yellow {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #b45309;
+        }
+        .highlight-green {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #047857;
         }
     </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <main class="max-w-[550px] mx-auto pt-[100px] px-4 pb-20">
-
+    <div class="main-container">
+        
         <!-- 大标题和子标题 -->
-        <h1 class="text-center">欧洲之星·星极秒</h1>
-        <h2 class="text-center mt-2">皮秒激光新纪元，净肤「星」体验 ✨</h2>
+        <h1>丝丽动能素532</h1>
+        <h2>「高定抗氧水光」，焕活你的少女肌 ✨</h2>
 
         <!-- 产品简要营销总结 -->
-        <div class="mt-10 text-center summary-text-shadow">
-            <p class="text-lg leading-relaxed">
-                告别“斑”门弄斧，迎接净透新生！欧洲之星·星极秒，作为<mark class="highlight-yellow">皮秒激光家族的“顶流”</mark>，它不止是快，更是精准与智慧的结合。它就像一位皮肤艺术家，用<mark class="highlight-blue">光声效应温和地震碎黑色素</mark>，而不是粗暴加热。无论是顽固色斑、陈年痘印，还是不想要的纹身，都能被它“秒”杀，还你一张干净无瑕的“初恋脸”！
+        <div class="summary-text">
+            <p>
+                还在为皮肤干燥、暗沉无光而烦恼吗？🤔 告别瓶瓶罐罐的表面功夫，来体验真正的深层养护！
+                <br>
+                丝丽动能素532，将 <span class="highlight-tag highlight-blue">32mg高浓度透明质酸</span> 与 <span class="highlight-tag highlight-yellow">独家CT50复合活性配方</span> 完美融合。
+                <br>
+                它不是简单的补水，而是一场为肌肤定制的 <span class="highlight-tag highlight-green">“营养盛宴”</span>，一次解决补水、提亮、抗氧三大难题，让你的肌肤重返水润、透亮、紧致的巅峰状态！🚀
             </p>
         </div>
 
-        <!-- 案例图片占位符 -->
+        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/0901ebc0-6264-427d-937c-b8be53c0a709.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
 
         <!-- 功效说明 -->
         <div class="content-block">
-            <h3><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>它的神奇功效</h3>
+            <h3><i class="fas fa-star-of-life fa-fw mr-2 text-blue-600"></i>功效说明</h3>
             <p>
-                星极秒就像一把多功能的美肤钥匙 🔑，能解锁你对无瑕肌肤的所有想象！<br><br>
-                它的超能力覆盖范围超广：<br>
-                - <strong>祛斑狙击手</strong>：雀斑、晒斑、黄褐斑、老年斑...<mark class="highlight-yellow">各类色素斑点一网打尽</mark>，让脸蛋重回纯净。🎯<br>
-                - <strong>纹身橡皮擦</strong>：不管是彩色还是黑色纹身，都能<mark class="highlight-blue">高效、安全地淡化</mark>，告别过去的印记。<br>
-                - <strong>嫩肤魔法师</strong>：刺激胶原蛋白新生，<mark class="highlight-pink">收细毛孔、提亮肤色、改善细纹</mark>，皮肤摸起来滑溜溜！👶<br>
-                - <strong>瑕疵修正液</strong>：对付痘印、胎记甚至是一些<mark class="highlight-blue">血管性病变（如红血丝）</mark>也有意想不到的效果。<br><br>
-                通常，经过一个<mark class="highlight-yellow">完整的疗程（约3-6次）</mark>，效果可以维持相当长的时间，只要你做好日常防晒和护理，就能长久享受这份干净透亮！
+                每一次治疗，都是对肌肤的一次全方位新生，让你亲眼见证肤质的惊人改善！
+            </p>
+            <p>
+                💧 <strong>深层保湿，水润Q弹</strong><br>
+                高浓度非交联透明质酸，像海绵一样为肌肤深层“喝”饱水，长效锁水，告别干燥起皮，让皮肤时刻水润饱满。
+            </p>
+            <p>
+                🌟 <strong>焕亮肤色，告别暗沉</strong><br>
+                复合维生素配方能有效抑制黑色素，改善肤色不均和暗黄，让肌肤由内而外透出健康光采，素颜也能自带高光！
+            </p>
+            <p>
+                ⏳ <strong>抚平细纹，重现平滑</strong><br>
+                通过补充营养和水分，有效淡化因干燥和初老产生的干纹、细纹，让面部、颈部和手背的肌肤恢复平滑细腻。
+            </p>
+            <p>
+                🛡️ <strong>强效抗氧，抵御初老</strong><br>
+                独特的 <span class="highlight-tag highlight-yellow">CT50抗氧化组合</span>，能中和自由基，保护细胞免受氧化损伤，从根源上延缓衰老进程。
+            </p>
+            <p>
+                <strong>维持时间：</strong>为了让肌肤持续“保鲜”，建议 <span class="highlight-tag highlight-blue">每3-4周进行一次</span> 巩固治疗，连续几次后，效果会更加稳定和持久哦！💖
             </p>
         </div>
 
         <!-- 产品体验 -->
         <div class="content-block">
-            <h3><i class="fa-solid fa-face-grin-stars mr-2"></i>心动的治疗体验</h3>
+            <h3><i class="fas fa-hand-holding-heart fa-fw mr-2 text-pink-500"></i>产品体验</h3>
             <p>
-                很多姐妹担心做激光会很疼，但星极秒的体验感绝对会让你惊喜！😌<br><br>
-                整个过程非常舒适快捷。治疗前会敷上麻药，治疗时你能感觉到像<mark class="highlight-pink">被小皮筋轻轻弹过</mark>的感觉，完全在可接受范围内。这得益于它独特的<mark class="highlight-blue">MaQX超短脉冲技术</mark>，能量作用时间极短，对皮肤的热损伤微乎其微。<br><br>
-                治疗后，脸上只会有轻微的泛红，就像运动后的健康红晕，配合专业的术后护理，<mark class="highlight-yellow">几个小时内就能基本消退</mark>。不破皮、恢复快，不影响正常的工作和社交，简直是为现代快节奏生活量身定制的！
+                整个过程就像给皮肤做了一次奢华SPA，舒适又安心。😌
+            </p>
+            <p>
+                治疗时，会通过专业的水光或微针设备，将满满的营养精华精准、均匀地注入到你的表浅真皮层。过程很快，痛感非常轻微，就像被小蚂蚁轻轻叮了几下。
+            </p>
+            <p>
+                术后可能会有轻微的泛红，但通常几个小时内就会消退。你只需要在 <span class="highlight-tag highlight-green">48小时内</span> 做好基础的补水和严格的防晒，之后就可以正常护肤和化妆啦！非常适合快节奏生活的都市丽人。
             </p>
         </div>
 
         <!-- 产品特性 -->
         <div class="content-block">
-            <h3><i class="fa-solid fa-microchip mr-2"></i>硬核产品特性</h3>
+            <h3><i class="fas fa-flask-vial fa-fw mr-2 text-purple-600"></i>产品特性</h3>
             <p>
-                星极秒之所以能成为高端皮秒的代表，全靠这些“黑科技”加持！🚀<br><br>
-                - <strong class="text-indigo-600">双波长精准打击</strong>：拥有<mark class="highlight-blue">1064nm和532nm两种黄金波长</mark>，深层、浅层的黑色素都能精准锁定，治疗更具针对性。<br>
-                - <strong class="text-indigo-600">MaQX超短脉冲</strong>：它的脉冲宽度比传统纳秒激光短得多，能产生强大的“光声效应”，<mark class="highlight-yellow">将色素“震碎”成粉末</mark>，更容易被身体代谢掉。<br>
-                - <strong class="text-indigo-600">ASP智能脉冲调控</strong>：这简直是“自动挡”模式！设备能<mark class="highlight-pink">智能识别并调整能量输出</mark>，确保每次治疗都安全又有效，告别能量不均的烦恼。<br>
-                - <strong class="text-indigo-600">EFC能量恒定技术</strong>：保证每一发激光的能量都稳定如一，<mark class="highlight-blue">效果可预测，安全性MAX</mark>！
+                1️⃣ <strong>王者级HA浓度</strong><br>
+                每支含有 <span class="highlight-tag highlight-blue">高达32mg的非交联透明质酸</span>，这个浓度在同类产品中堪称“天花板”级别，确保了卓越的补水和保湿效果。
+            </p>
+            <p>
+                2️⃣ <strong>独家CT50复合配方</strong><br>
+                这可不是简单的成分堆砌！CT50是Revitacare实验室的专利技术，包含多种维生素、氨基酸和抗氧化剂，经过科学配比，协同作用，效果1+1>2。
             </p>
         </div>
 
         <!-- 技术原理 -->
         <div class="content-block">
-            <h3><i class="fa-solid fa-gears mr-2"></i>秒懂技术原理</h3>
+            <h3><i class="fas fa-microscope fa-fw mr-2 text-teal-600"></i>技术原理</h3>
             <p>
-                听起来很复杂？其实很简单！🤔<br><br>
-                想象一下，普通的激光像用“热”去烤化一块大石头（黑色素），效率低还容易伤到周围（皮肤）。<br><br>
-                而星极秒的<mark class="highlight-yellow">MaQX光声效应（PhotoAcoustic）</mark>技术，则像用一把“声波”锤子 🔨，以极快的速度瞬间把大石头<mark class="highlight-blue">“震”成细小的沙砾</mark>。这个过程几乎不产生热量，所以对皮肤非常温和。<br><br>
-                同时，它还结合了皮秒和纳秒两种模式，以及独特的<mark class="highlight-pink">ACC微秒级点状加热技术</mark>，既能强力祛斑，又能温和嫩肤，实现“一机多能”，效果自然更上一层楼！
+                想知道丝丽532为什么这么神奇吗？它的秘密武器有两样：
+            </p>
+            <p>
+                首先是 <span class="highlight-tag highlight-blue">“非交联大分子HA保湿膜”技术</span>。它和用于填充塑形的玻尿酸不同，不会改变你的面部轮廓。这些大分子透明质酸进入皮肤后，会像一张隐形的锁水网，在真皮层形成保湿膜，持续不断地抓取水分，让肌肤时刻保持水润。
+            </p>
+            <p>
+                其次是 <span class="highlight-tag highlight-yellow">“维生素抗氧协同”技术</span>。CT50复合配方就像一个“细胞营养自助餐”，为皮肤细胞提供对抗氧化压力所需的一切“弹药”。维生素C、E等强效抗氧化剂协同作战，清除导致衰老的自由基，保护胶原蛋白不被破坏，从根本上维持肌肤的年轻态。
             </p>
         </div>
 
         <!-- 适用人群 -->
         <div class="content-block">
-            <h3><i class="fa-solid fa-user-check mr-2"></i>哪些小仙女适合？</h3>
+            <h3><i class="fas fa-user-check fa-fw mr-2 text-orange-500"></i>适用人群</h3>
             <p>
-                如果你有以下困扰，星极秒就是为你而来的！💖<br><br>
-                ✅ 脸上有<mark class="highlight-yellow">雀斑、晒斑、咖啡斑</mark>等，渴望拥有干净面容的你。<br>
-                ✅ 受到<mark class="highlight-pink">痘印、痘疤</mark>困扰，希望抚平岁月痕迹的你。<br>
-                ✅ 想要<mark class="highlight-blue">洗掉不喜欢的纹身或纹眉</mark>的你。<br>
-                ✅ 感觉<mark class="highlight-yellow">肤色暗沉、毛孔粗大</mark>，想全面提升肤质的你。<br>
-                ✅ 年龄在18至55岁之间，追求高效、安全、舒适医美体验的你。<br><br>
-                快来开启你的“星”级美肤之旅，和瑕疵说拜拜吧！👋
+                如果你有以下变美的愿望，丝丽532就是为你量身定制的“发光瓶”！💡
+            </p>
+            <p>
+                ✅ 皮肤感觉 <span class="highlight-tag highlight-blue">干燥紧绷</span>，上妆卡粉，渴望拥有水光肌的你。
+            </p>
+            <p>
+                ✅ 肤色 <span class="highlight-tag highlight-yellow">暗沉发黄</span>，缺乏光泽，想找回透亮感的你。
+            </p>
+            <p>
+                ✅ 脸上开始出现 <span class="highlight-tag highlight-green">恼人的小干纹、细纹</span>，希望延缓衰老、进行初抗老保养的你。
+            </p>
+            <p>
+                ✅ 经常熬夜、面对电脑，需要 <span class="highlight-tag highlight-blue">强效抗氧化</span> 来保护皮肤的你。
             </p>
         </div>
-        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/477a4be1-aaf5-449a-94ff-dae9517a41b2.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
-        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/afd2577c-c84d-4cff-8791-f7b37b2d0adc.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
 
-    </main>
+    </div>
 
 </body>
 </html>

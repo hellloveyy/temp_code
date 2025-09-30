@@ -15,16 +15,6 @@ Config_model = {
             "url": "https://api.zoopcool.com/v1/images/generations",
             "api_key": "",
         },
-        "claude4":{
-            "model_name" : "claude-sonnet-4-20250514",
-            "url": "https://api.zoopcool.com/v1",
-            "api_key": "",
-        },
-        "gpt5":{
-            "model_name" : "gpt-5",
-            "url": "https://api.zoopcool.com/v1/chat/completions",
-            "api_key": "",
-        },
         "gpt-image-1-public":{
             "model_name" : "gpt-image-1",
             "url": "https://api.zoopcool.com/v1/images/generations",
@@ -68,8 +58,8 @@ Config_model = {
         }
     },
     "aliyun":{
-        "qwen3plus":{
-            "model_name" : "qwen-max-latest",
+        "qwen3-max-public":{
+            "model_name" : "qwen3-max",
             "url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
             "api_key": "",
         }

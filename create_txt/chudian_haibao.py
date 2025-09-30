@@ -1,3 +1,4 @@
+from itertools import count
 import os 
 from volcenginesdkarkruntime import Ark 
 from volcenginesdkarkruntime.types.images.images import SequentialImageGenerationOptions
@@ -18,90 +19,97 @@ except ModuleNotFoundError:
     from db_connect import PostgresDB
 
 
-config_model = Config_model["volcengine"]["doubao-seedream-4-0-250828-public"]
+# 变量
+activity_id = 7
+goods_id = "157"
+series_name = "人生不止一面"
+hospital = "欧慈医美"
 
-# 请确保您已将 API Key 存储在环境变量 ARK_API_KEY 中 
-# 初始化Ark客户端，从环境变量中读取您的API Key 
+config_model = Config_model["volcengine"]["doubao-seedream-4-0-250828-public"]
 client = Ark( 
     base_url=config_model['url'], 
     api_key=config_model['api_key'], 
 ) 
-# 变量
-activity_id = 28
-goods_id = "471,474,476,478,483,484,490,493,497,501"
-series_name = "人生不止一面"
-hospital = "宝鸡第三人民医院"
+# ======================== 获取商品信息 ========================
+temps = [
+    
 
-# 变量数组
-# variables = [
-#     {
-#         "color": "红色",
-#         "solgen": "当了妈妈后 也别忘了做自己",
-#         "product": "《飞顿钛提升》肤质+轮廓+深层支撑三重提升",
-#         "title": "#超人妈妈",
-#         "series": "人生不止一面",
-#         "price": "¥3980 带给妈妈高能复位全维度抗衰！",
-#         "role": "一位温柔的妈妈抱着自己的小孩，背景是温馨的家庭环境。妈妈看起来充满自信和光彩，展现出自己照顾孩子同时也不忘关爱自己的状态。",
-#     },
-# ]
-core_db = PostgresDB(env_prefix="CORE")
-activity = f"SELECT * FROM tb_activity_goods WHERE activity_id = {activity_id} AND goods_id in ({goods_id})"
-activity = core_db.execute_query(activity)
-
-product_paipin = []
-
-for item in activity:
-  skuid = item['goods_id']
-  query = f"SELECT * FROM tb_goods WHERE id = {skuid}"
-  # 执行查询
-  result = core_db.execute_query(query)
-  if not result:
-    raise RuntimeError(f"未在核心库找到商品: id={skuid}")
-
-  # 拼接商品信息
-  product_paipin.append({
-    "skuid": result[0]['id'],
-    "商品名": result[0]['name'],
-    "卖点": result[0]['sell_point'],
-    "描述": result[0]['description'],
-    "原价": result[0]['price']/100,
-    "活动价": item['price']/100,
-  })
-# print(product_paipin)
-# exit()
-script_dir = os.path.dirname(os.path.abspath(__file__))
-md_path = os.path.join(script_dir, "chudian_haibao宣传文字.md")
-with open(md_path, "r", encoding="utf-8") as f:
-    prompt_text = f.read()
-prompt_text = prompt_text.replace("{product_info}", json.dumps(product_paipin, ensure_ascii=False, indent=2))
-prompt_text = prompt_text.replace("{series_name}", series_name)
-# print(prompt_text)
-# exit()
-config_model_1 = Config_model["kimi"]["k2-turbo-public"]
-OpenAIclient = OpenAI(
-    base_url=config_model_1['url'],
-    api_key=config_model_1['api_key'],
-)
-completion1v1 = OpenAIclient.chat.completions.create(
-timeout=None,
-extra_body={"temperature": 0.8},
-model=config_model_1['model_name'],
-messages=[
+    
+    
     {
-    "role": "user",
-    "content": [
-        {
-        "type": "text",
-        "text": prompt_text
-        }
-    ]
-    }
+        "skuid": 6,
+        "color": "橙色",
+        "solgen": "人生无限精彩 旅行不再等闲",
+        "product": "艾维岚上瘾红 革命性童颜水光",
+        "title": "#旅行博主",
+        "series": "人生不止一面",
+        "price": "活动到手¥2999 让你无法拒绝",
+        "role": "一位穿着时尚的女性站在海滩上，背后是广阔的海洋和蔚蓝的天空。她手持相机或手机，准备记录下美丽的旅行瞬间，充满活力和自由的气息。"
+    },
+
+    
+
 ]
-)
-print(completion1v1.choices[0].message.content)
-# exit()
+if len(temps) == 0:    
+    core_db = PostgresDB(env_prefix="CORE")
+    activity = f"SELECT * FROM tb_activity_goods WHERE activity_id = {activity_id} AND goods_id in ({goods_id})"
+    activity = core_db.execute_query(activity)
+
+    product_paipin = []
+
+    for item in activity:
+        skuid = item['goods_id']
+        query = f"SELECT * FROM tb_goods WHERE id = {skuid}"
+        # 执行查询
+        result = core_db.execute_query(query)
+        if not result:
+            raise RuntimeError(f"未在核心库找到商品: id={skuid}")
+
+        # 拼接商品信息
+        product_paipin.append({
+            "skuid": result[0]['id'],
+            "商品名": result[0]['name'],
+            "卖点": result[0]['sell_point'],
+            "描述": result[0]['description'],
+            "活动价": item['price']/100,
+    })
+    # print(product_paipin)
+    # exit()
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    md_path = os.path.join(script_dir, "chudian_haibao宣传文字.md")
+    with open(md_path, "r", encoding="utf-8") as f:
+        prompt_text = f.read()
+    prompt_text = prompt_text.replace("{product_info}", json.dumps(product_paipin, ensure_ascii=False, indent=2))
+    prompt_text = prompt_text.replace("{series_name}", series_name)
+    # print(prompt_text)
+    # exit()
+    config_model_1 = Config_model["volcengine"]["thinking-public"]
+    OpenAIclient = OpenAI(
+        base_url=config_model_1['url'],
+        api_key=config_model_1['api_key'],
+    )
+    completion1v1 = OpenAIclient.chat.completions.create(
+        timeout=None,
+        extra_body={"temperature": 0.8},
+        model=config_model_1['model_name'],
+        messages=[
+            {
+            "role": "user",
+            "content": [
+                {
+                "type": "text",
+                "text": prompt_text
+                }
+            ]
+            }
+        ]
+    )
+    print(completion1v1.choices[0].message.content)
+    temps = json.loads(completion1v1.choices[0].message.content)
+# ============================= 生成海报 ========================
+
 # 遍历
-for variable in json.loads(completion1v1.choices[0].message.content):
+for variable in temps:
     script_dir = os.path.dirname(os.path.abspath(__file__))
     md_path = os.path.join(script_dir, "chudian_haibao宣传图.md")
     with open(md_path, "r", encoding="utf-8") as f:
@@ -127,14 +135,15 @@ for variable in json.loads(completion1v1.choices[0].message.content):
         response_format="url",
         watermark=False
     )  
-    # 遍历所有图片数据
-    for image in imagesResponse.data:
+    # 遍历所有图片数据，增加数字后缀
+    for i, image in enumerate(imagesResponse.data):
         # 输出当前图片的url和size
-        print(f"title: {variable['title']}, URL: {image.url}, Size: {image.size}")
+        print(f"skuid: {variable['skuid']}, title: {variable['title']}, URL: {image.url}, Size: {image.size}")
 
         response = requests.get(image.url)
-        with open(f"create_txt/海报外宣/{variable['skuid']}.jpeg", "wb") as f:
+        with open(f"create_txt/海报外宣/{variable['skuid']}_{i}.jpeg", "wb") as f:
             f.write(response.content)
+
         
         # 使用opencv 处理图片获取坐标
         # img_path = f"create_txt/海报外宣/{variable['skuid']}.jpeg"

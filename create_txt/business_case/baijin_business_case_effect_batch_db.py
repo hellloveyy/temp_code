@@ -16,11 +16,11 @@ MAX_WORKERS = BATCH_SIZE = 5  # 您可以修改此数量控制生成数量 # 并
 # # ========================================== 生成图片 ==========================================
 # # 1.初始化变量
 # ## 产品
-product = "润致格格针（华熙生物）+嗨体2.5"
+product = "超声V拉美+光纤溶脂"
 # ## 部位
-part = "下颌缘"
+part = "面部法令纹"
 # ## 功效
-effect = "紧致"
+effect = "针对脂肪型法令纹，去除效果明显"
 
 # 线程锁，用于Excel写入
 excel_lock = Lock()
@@ -44,7 +44,7 @@ def generate_single_case(case_id):
 ## 任务要求
 - 我需要1个针对中国女性的，{part}部位的描述的说明，以及针对当前女性使用「{product}」医美产品后的体验说明，以女性第一人称角度描述；
 - 这个女性使用了医美产品，治疗了部位{part}、产生了功效{effect},人物不带表情为静态状态下
-- 面部描述要求：面部较为有特点，{random_number}岁，用于生成完全不一样的{part}部位照片，{part}部位要明显,人物要有一些真实性的缺陷，例如大小眼，面部比例失衡，下巴大一些等等；还需要包含穿着衣服的描述，这一部分要包含随机性；
+- 面部描述要求：面部较为有特点，肥胖脂肪堆积导致的法令纹明显，{random_number}岁，用于生成完全不一样的{part}部位照片，{part}部位要明显,人物要有一些真实性的缺陷，例如大小眼，面部比例失衡，下巴大一些等等；还需要包含穿着衣服的描述，这一部分要包含随机性；
 - 体验说明要求：以女性第一人称角度，描述使用该产品后的体验，例如效果、过程、注意事项等；不要提及结节、硬块、硬结、淤青、抽动、肿包、感染、凹凸不平、过敏等
 - 术前针对产品症状的客观描述，以短句的形式，用于后续调用模型生成图片使用，不超过 20个字
 - 术后针对产品效果的客观描述，以短句的形式，用于后续调用模型生成图片使用，不超过 25个字
@@ -117,7 +117,7 @@ def generate_single_case(case_id):
 生成做完医美项目的{person_age}中国女性{part}治疗前后对比图，在一张图内左右分布比较,极其普通的中国女性自拍 iPhone,增加一些瑕疵保证真实性,对比效果真实自然,不夸张.图片上不生成任何文字.
 
 # 人物描述
-<{person}>,identical face structure and features, same pose, different clothing and jewelry, different hairstyles, maintain consistency in the neck,
+<{person}>,脂肪堆积导致的法令纹明显，identical face structure and features, same pose, different clothing and jewelry, different hairstyles, maintain consistency in the neck,
 
 # 图像质量
 straight-on portrait,solid light grey background, high resolution 4k, ultra-detailed skin texture, film-like grain, pbr realistic,
@@ -126,7 +126,7 @@ makeup-free::1.5, authentic bare-faced skin, visible pores, no exaggerated glow,
 # 对比要求
 LEFT side (Before): <{symptom_description}>, subtle clinical lighting,
 
-RIGHT side (After): 对比Before图中人物，<稍微改变，{effect_description}>,identical lighting,no changes in neck or eyes, no changes in skin structure,
+RIGHT side (After): 对比Before图中人物，<{effect_description}>,identical lighting,no changes in neck or eyes, no changes in skin structure,
 """
         
         print(f"案例 {case_id} - 开始生成图片...")

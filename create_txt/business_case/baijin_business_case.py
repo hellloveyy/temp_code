@@ -9,7 +9,7 @@ import random
 conn = http.client.HTTPSConnection("api.moonshot.cn")
 # # 1.初始化变量
 # ## 产品
-product = "范思柏润泽水光+黑金超光子"
+product = "超声V拉美"
 # ## 部位
 part = "面部"
 # ## 功效
@@ -105,7 +105,7 @@ print("体验说明:",person_description)
 print("症状描述:",symptom_description)
 print("效果描述:",effect_description)
 print("展示方式:",show_way)
-exit()
+# exit()
 
 # # 3.组装最终创建案例的提示词
 create_case_prompt = f"""

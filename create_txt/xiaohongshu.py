@@ -26,11 +26,11 @@ client = OpenAI(
 
 # 变量
 product_id = 2141
-part = "法令纹和口角囊袋"
-effect = "去口角囊袋"
-baike_info_arr = ""
-product_name = "范思柏"
-compare_name = "娃娃针"
+# part = "法令纹和口角囊袋"
+# effect = "去口角囊袋"
+# baike_info_arr = ""
+# product_name = "范思柏"
+# compare_name = "娃娃针"
 
 # 1.获取产品信息
 db = PostgresDB(env_prefix="CONTENT")
@@ -42,14 +42,15 @@ product_info = product_info[0]
 baike_info = baike_info[0]
 
 ## 1.1 获取竞品信息并拼装
+compare_name = ''
 compare_id_list = product_info['compare_product_ids']
 for compare_id in compare_id_list:
     compare_info = db.execute_query(f"SELECT * FROM content_library_baike WHERE product_id = {compare_id}")
     compare_name = compare_info[0]['product_name']
     compare_info = compare_info[0]
     compare_name = compare_name + ", "
-compare_name = compare_name[:-2]
-# print(compare_name)
+
+print(compare_name)
 # exit()
 
 ## 1.2获取产品信息
@@ -132,7 +133,7 @@ for part_effect in product_info['part_effect_list']:
         + 直接生成文字内容中不要包含 markdown 语法
         + 以让用户看不出是推销的角度，潜移默化顺理成章的提及产品即可，不要过多提及技术细节
         + 一定减少营销的痕迹，不要让用户看出是推销
-        + 正文开头不要讲产品，减少广告营销的痕迹
+        + 正文开头不要讲产品，减少广告营销的痕迹，这不是广告，是分享
         + 如果有竞品，需要对比竞品，但是不要贬低竞品，隐晦的凸显产品优势
     """
     wenzhang_completion = client.chat.completions.create(
@@ -246,7 +247,7 @@ for part_effect in product_info['part_effect_list']:
                         print("--------------------------------")
                         print(f"术前图片 {index} 已保存到: {filename}")
                         
-                        # 5.调用nano生成照片
+                        # 5.调用nano生成照片,对比和套组
                         create_shuhou_prompt = f"""
                         # 修改要求
                         - 将照片中的中国女性人物面部参照{effect}进行细微调整，保持其余特征面部不变
@@ -254,6 +255,15 @@ for part_effect in product_info['part_effect_list']:
                         - 将照片中的背景进行随机替换，保证背景真实自然
                         - 将照片中的人物衣着、首饰进行随机替换，保证衣着、首饰真实自然
                         - 面向屏幕自拍的姿势,增加一点微表情,不要露出手机
+                        """
+                        create_shuhou_n_prompt = f"""
+                        # 修改要求 
+                        - 当前照片为女性在做医美项目之前的照片，需要生成2张图
+                        - 第一张为术后，带着蓝色的一次性医用帽子，在美容院候客区，除了面部泛红，面部不要做其余改变，真实自拍无美颜
+                        - 第二张为做完一周，将照片中的人物面部参照功效收缩毛孔, 美白, 舒敏去红, 补水, 淡化细纹, 修复肌肤屏障进行细微调整，改变很细微，真实自拍无美颜
+                        - 每张照片的背景都不相同，保证背景真实自然清晰
+                        - 每张照片的人物衣着、首饰进行随机替换，保证衣着、首饰真实自然
+                        - 每张照片的人物姿势进行调整，但是依旧为面向屏幕自拍的姿势,不要露出手机
                         """
                         conn = http.client.HTTPSConnection("api.zoopcool.com")
                         payload = json.dumps({

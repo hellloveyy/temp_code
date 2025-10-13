@@ -21,7 +21,7 @@ except ModuleNotFoundError:
 
 # 变量
 activity_id = 7
-goods_id = "157"
+goods_id = "157" # 这里查询商品逻辑： 主推品>低价引流品>普通品
 series_name = "人生不止一面"
 hospital = "欧慈医美"
 

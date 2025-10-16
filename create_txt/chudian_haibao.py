@@ -11,6 +11,7 @@ from pathlib import Path
 from chudian_haibao_opencv import detect_bottom_left_square
 from chudian_haibao_qr2cover import cover_region_with_qr as qr2cover
 import cv2
+import random
 try:
     from db_connect import PostgresDB  # 同目录文件
 except ModuleNotFoundError:
@@ -20,10 +21,10 @@ except ModuleNotFoundError:
 
 
 # 变量
-activity_id = 7
+activity_id = 34
 goods_id = "" # 这里查询商品逻辑： 主推品>低价引流品>普通品
 series_name = "人生不止一面"
-hospital = "欧慈医美"
+hospital = "梅朵医疗美容"
 
 config_model = Config_model["volcengine"]["doubao-seedream-4-0-250828-public"]
 client = Ark( 
@@ -33,10 +34,27 @@ client = Ark(
 # ======================== 获取商品信息 ========================
 temps = [
 
+    
+    
+    {
+        "skuid": 3632,
+        "color": "玫红色",
+        "solgen": "社交大场面，稳稳拿捏",
+        "product": "《海菲秀》两次海菲秀 毛孔直接隐身",
+        "title": "#社交达人",
+        "series": "人生不止一面",
+        "price": "活动到手¥1111",
+        "role": "一群人在精致的咖啡厅或聚会场所愉快交谈，中心 人物展现出自信和优雅的社交风采。她与周围的人互动，展现出无与伦比的社交魅力。"
+    },
+    
 ]
+
 if len(temps) == 0:    
     core_db = PostgresDB(env_prefix="CORE")
-    activity = f"SELECT * FROM tb_activity_goods WHERE activity_id = {activity_id} AND goods_id in ({goods_id})"
+    if goods_id:
+        activity = f"SELECT * FROM tb_activity_goods WHERE activity_id = {activity_id} AND goods_id in ({goods_id})"
+    else:
+        activity = f"SELECT * FROM tb_activity_goods WHERE activity_id = {activity_id}"
     activity = core_db.execute_query(activity)
 
     product_paipin = []
@@ -53,7 +71,7 @@ if len(temps) == 0:
         product_paipin.append({
             "skuid": result[0]['id'],
             "商品名": result[0]['name'],
-            "卖点": result[0]['sell_point'],
+            "一句话卖点": result[0]['sell_point'],
             "描述": result[0]['description'],
             "活动价": item['price']/100,
     })
@@ -123,9 +141,9 @@ for variable in temps:
     for i, image in enumerate(imagesResponse.data):
         # 输出当前图片的url和size
         print(f"skuid: {variable['skuid']}, title: {variable['title']}, URL: {image.url}, Size: {image.size}")
-
+        random_name = random.randint(100000, 999999)
         response = requests.get(image.url)
-        with open(f"create_txt/海报外宣/{variable['skuid']}_{i}.jpeg", "wb") as f:
+        with open(f"create_txt/海报外宣/{variable['skuid']}_{i}_{random_name}.jpeg", "wb") as f:
             f.write(response.content)
 
         

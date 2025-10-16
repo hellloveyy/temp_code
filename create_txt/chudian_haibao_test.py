@@ -11,6 +11,7 @@ from pathlib import Path
 from chudian_haibao_opencv import detect_bottom_left_square
 from chudian_haibao_qr2cover import cover_region_with_qr as qr2cover
 import cv2
+import time
 try:
     from db_connect import PostgresDB  # 同目录文件
 except ModuleNotFoundError:
@@ -72,18 +73,53 @@ chanpin_prompt_text = """
 """
 # print(prompt_text)
 # exit()
-imagesResponse = client.images.generate( 
-    model=config_model["model_name"], 
-    prompt=chanpin_prompt_text,  
-    size="4K",
-    sequential_image_generation="auto",
-    sequential_image_generation_options=SequentialImageGenerationOptions(max_images=4),
-    response_format="url",
-    watermark=False
-)  
-print(imagesResponse.data[0].url)
-for i, image in enumerate(imagesResponse.data):
-    response = requests.get(image.url)
-    with open(f"create_txt/海报外宣/上瘾红2.jpeg", "wb") as f:
+# imagesResponse = client.images.generate( 
+#     model=config_model["model_name"], 
+#     prompt=chanpin_prompt_text,  
+#     size="4K",
+#     sequential_image_generation="auto",
+#     sequential_image_generation_options=SequentialImageGenerationOptions(max_images=4),
+#     response_format="url",
+#     watermark=False
+# )  
+# print(imagesResponse.data[0].url)
+# for i, image in enumerate(imagesResponse.data):
+#     response = requests.get(image.url)
+#     with open(f"create_txt/海报外宣/上瘾红2.jpeg", "wb") as f:
+#         f.write(response.content)
+
+url = "https://api.evolink.ai/v1/images/generations"
+
+payload = {
+    "model": "doubao-seedream-4.0",
+    "prompt": zaoan_prompt_text
+}
+headers = {
+    "Authorization": "",
+    "Content-Type": "application/json"
+}
+
+response = requests.post(url, json=payload, headers=headers)
+
+print("----开始生成----\n",response.json())
+# task_id = "ta"
+task_id = response.json()['id']
+complete = False
+while not complete:
+    url = f"https://api.evolink.ai/v1/tasks/{task_id}"
+    headers = {"Authorization": ""}
+
+    response = requests.get(url, headers=headers)
+    
+    if response.json()['status'] == 'completed':
+        print("----生成完成----\n",response.json())
+        complete = True
+        break
+    time.sleep(1)
+print("----返回链接----\n",response.json()['results'])
+
+for i, image in enumerate(response.json()['results']):
+    response = requests.get(image)
+    with open(f"create_txt/海报外宣/zaoan_{i}.jpeg", "wb") as f:
         f.write(response.content)
         

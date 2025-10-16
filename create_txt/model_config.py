@@ -36,7 +36,7 @@ Config_model = {
     },
 
     "volcengine":{
-        "flash":{
+        "flash-public":{
             "model_name" : "doubao-seed-1-6-flash-250715",
             "url": "https://ark.cn-beijing.volces.com/api/v3",
             "api_key": "",

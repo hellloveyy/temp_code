@@ -6,200 +6,200 @@ import time
 import random
 
 # # ========================================== 生成图片 ==========================================
-conn = http.client.HTTPSConnection("api.moonshot.cn")
-# # 1.初始化变量
-# ## 产品
-product = "超声V拉美"
-# ## 部位
-part = "面部"
-# ## 功效
-effect = "美白，水润，淡化细纹"
-# ##时间戳
-timestamp = time.strftime("%S%M%H%Y%m%d", time.localtime())
-# ## 随机数
-random_number = random.randint(25, 35)
+# conn = http.client.HTTPSConnection("api.moonshot.cn")
+# # # 1.初始化变量
+# # ## 产品
+# product = "超声V拉美"
+# # ## 部位
+# part = "面部"
+# # ## 功效
+# effect = "美白，水润，淡化细纹"
+# # ##时间戳
+# timestamp = time.strftime("%S%M%H%Y%m%d", time.localtime())
+# # ## 随机数
+# random_number = random.randint(25, 35)
 
-# 2.生成案例 人物描述 + 效果描述 （部位、功效、产品）
-create_person_prompt = f"""
-{timestamp}
-surnames_py = [
-    "王", "李", "张", "刘", "陈", "杨", "黄", "赵", "吴", "周",
-    "蔡", "曹", "常", "程", "崔", "戴", "邓", "丁", "董", "杜",
-    "段", "樊", "方", "冯", "傅", "高", "龚", "郭", "顾", "韩",
-    "郝", "何", "贺", "侯", "胡", "华", "贾", "江", "姜", "金",
-    "康", "孔", "赖", "雷", "梁", "廖", "林", "龙", "卢", "陆",
-    "罗", "吕", "马", "毛", "孟", "莫", "潘", "彭", "钱", "乔",
-    "秦", "邱", "屈", "任", "阮", "沈", "石", "史", "宋", "苏",
-    "孙", "谭", "汤", "唐", "田", "万", "汪", "魏", "温", "翁",
-    "夏", "向", "肖", "谢", "熊", "徐", "许", "严", "颜", "姚",
-    "叶", "尹", "于", "余", "袁", "曾", "詹", "郑", "钟", "朱",
-    "庄", "邹"
-]
+# # 2.生成案例 人物描述 + 效果描述 （部位、功效、产品）
+# create_person_prompt = f"""
+# {timestamp}
+# surnames_py = [
+#     "王", "李", "张", "刘", "陈", "杨", "黄", "赵", "吴", "周",
+#     "蔡", "曹", "常", "程", "崔", "戴", "邓", "丁", "董", "杜",
+#     "段", "樊", "方", "冯", "傅", "高", "龚", "郭", "顾", "韩",
+#     "郝", "何", "贺", "侯", "胡", "华", "贾", "江", "姜", "金",
+#     "康", "孔", "赖", "雷", "梁", "廖", "林", "龙", "卢", "陆",
+#     "罗", "吕", "马", "毛", "孟", "莫", "潘", "彭", "钱", "乔",
+#     "秦", "邱", "屈", "任", "阮", "沈", "石", "史", "宋", "苏",
+#     "孙", "谭", "汤", "唐", "田", "万", "汪", "魏", "温", "翁",
+#     "夏", "向", "肖", "谢", "熊", "徐", "许", "严", "颜", "姚",
+#     "叶", "尹", "于", "余", "袁", "曾", "詹", "郑", "钟", "朱",
+#     "庄", "邹"
+# ]
 
-## 任务要求
-- 我需要1个针对中国女性的，{part}描述的说明，以及针对当前女性使用某一款医美产品后的体验说明，以女性第一人称角度描述；
-- 这个女性使用了产品{product}，治疗了部位{part}、产生了功效{effect}
-- 姓名从surnames_py中随机；
-- 面部描述要求：一定要具有随机性和差异性，使用不同的种子，{random_number}岁，用于生成完全不一样的人像照片，人物要有一些真实性的缺陷，例如大小眼，面部比例失衡，下巴大一些等等；还需要包含穿着衣服的描述，这一部分要包含随机性；
-- 体验说明要求：以女性第一人称角度，描述使用该产品后的体验，例如效果、过程、注意事项等；
-    + 描述风格，按照女性性格随机进行描述
-    + 不要提及结节、硬块、硬结、淤青、抽动、肿包、感染、凹凸不平、过敏等
-- 术前针对产品症状的客观描述，以短句的形式，用于后续调用模型生成图片使用，不超过 20个字
-- 术后针对产品效果的客观描述，以短句的形式，描述内容使用轻微、稍、略显等词汇，用于后续调用模型生成图片使用，不超过 25个字
-- 根据对应的部位、功效，判断当前效果最好的照片展示方式为正面还是侧面
-## 返回示例：仅作参考，person_description 按照描述风格生成
-{{
-    "person": "杨阳｜34 岁｜圆脸｜单眼皮细长眼、内眦饱满；鼻梁与鼻根偏低、鼻翼稍宽；厚唇、人中短、下巴圆钝；皮肤自然偏黄，法令纹极浅、右脸颊有一颗小痣、毛孔明显；空气刘海+齐肩微卷，松散发丝遮耳；素颜轻抿嘴；",
-    "person_age": "34岁",
-    "person_name":"杨阳",
-    "person_description": "34的我做完一个月后感觉脸小了一点。最大的感受就是皮贴骨了.脸变得紧致了。不能说有太大的变化.但每次照镜子自己看着舒服一些这就够了.本人要求没那么高.有一点效果就觉得没白做.照片是苹果原相机后置.无任何美颜。现在摸着下额缘的地方还是有点疼.不能用太大劲儿去洗脸.细纹这些还是有.毕竟只做了一次.多少有一点点改变就可以了.不能要求太多.总体来说这次还是比较成功的."
-    "symptom_description":"面部轻度松弛，下颌缘模糊，法令纹较明显",
-    "effect_description": "面部轻微上提，下颌缘轮廓稍清晰，法令纹略浅，木偶纹变浅",
-    "show_way": "正面"
-}}
-## 返回结构
-- 以json格式返回；
-- 只输出 json 回答内容；
-{{
-    "person": "",
-    "person_age": "",
-    "person_name":"",
-    "person_description": "",
-    "symptom_description": "",
-    "effect_description": "",
-    "show_way": ""
-}}
-"""
-headers = {
-   'Authorization': '',
-   'Content-Type': 'application/json'
-}
-create_person_payload = json.dumps({
-   "model": "kimi-k2-turbo-preview",
-   "messages": [
-      {
-         "role": "user",
-         "content": create_person_prompt
-      }
-   ],
-   "max_tokens": 4000,
-   "temperature": 0.9
-})
-conn.request("POST", "/v1/chat/completions", create_person_payload, headers)
-res = conn.getresponse()
-data = res.read()
-# print(data.decode("utf-8"))
-# exit()
-# 返回结果打印 {"id":"019864e97f5f8fbb6f82aec73d351d13","choices":[{"finish_reason":"stop","index":0,"logprobs":null,"message":{"content":"{\n    \"person\": \"28 岁｜长脸｜右眼略大于左眼、轻微高低眉；山根低、鼻尖略翘；薄唇、人中偏长、下巴宽大且微前突；肤色冷白、两颊红血丝明显、法令纹深、木偶纹清晰；中分直发及锁骨、发尾毛躁；淡妆、嘴角自然下垂；\",\n    \"person_description\": \"做完超声炮整整三周，最大的惊喜是木偶纹真的淡了不少，自拍不用再把嘴角P上去了。过程比我想象疼，尤其下颌缘像被橡皮筋弹，做完当天肿得像仓鼠，冰敷了两天才消。现在洗脸还是避开颧骨，轻揉就行。脸整体往上提了一点，闺蜜说侧面线条利落些，但法令纹只是变浅，没完全消失。医生说一次只能改善5%，我想年底再做第二次。\",\n    \"symptom_description\": \"面部中度松弛，下颌缘松垮，法令纹与木偶纹明显，苹果肌轻微下移\",\n    \"effect_description\": \"提升比例 5%，面部整体轻微上提，下颌缘线条略收紧，法令纹与木偶纹稍变浅\"\n}","refusal":null,"role":"assistant","annotations":null,"audio":null,"function_call":null,"tool_calls":null}}],"created":1754039681,"model":"moonshotai/Kimi-K2-Instruct","object":"chat.completion","service_tier":null,"system_fingerprint":"","usage":{"completion_tokens":244,"prompt_tokens":483,"total_tokens":727,"completion_tokens_details":null,"prompt_tokens_details":null}}
-person = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person"]
-person_age = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person_age"]
-person_name = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person_name"]
-person_description = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person_description"]
-symptom_description = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["symptom_description"]
-effect_description = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["effect_description"]
-show_way = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["show_way"]
-print("人物描述:",person)
-print("人物年龄:",person_age)
-print("人物姓名:",person_name)
-print("体验说明:",person_description)
-print("症状描述:",symptom_description)
-print("效果描述:",effect_description)
-print("展示方式:",show_way)
-# exit()
+# ## 任务要求
+# - 我需要1个针对中国女性的，{part}描述的说明，以及针对当前女性使用某一款医美产品后的体验说明，以女性第一人称角度描述；
+# - 这个女性使用了产品{product}，治疗了部位{part}、产生了功效{effect}
+# - 姓名从surnames_py中随机；
+# - 面部描述要求：一定要具有随机性和差异性，使用不同的种子，{random_number}岁，用于生成完全不一样的人像照片，人物要有一些真实性的缺陷，例如大小眼，面部比例失衡，下巴大一些等等；还需要包含穿着衣服的描述，这一部分要包含随机性；
+# - 体验说明要求：以女性第一人称角度，描述使用该产品后的体验，例如效果、过程、注意事项等；
+#     + 描述风格，按照女性性格随机进行描述
+#     + 不要提及结节、硬块、硬结、淤青、抽动、肿包、感染、凹凸不平、过敏等
+# - 术前针对产品症状的客观描述，以短句的形式，用于后续调用模型生成图片使用，不超过 20个字
+# - 术后针对产品效果的客观描述，以短句的形式，描述内容使用轻微、稍、略显等词汇，用于后续调用模型生成图片使用，不超过 25个字
+# - 根据对应的部位、功效，判断当前效果最好的照片展示方式为正面还是侧面
+# ## 返回示例：仅作参考，person_description 按照描述风格生成
+# {{
+#     "person": "杨阳｜34 岁｜圆脸｜单眼皮细长眼、内眦饱满；鼻梁与鼻根偏低、鼻翼稍宽；厚唇、人中短、下巴圆钝；皮肤自然偏黄，法令纹极浅、右脸颊有一颗小痣、毛孔明显；空气刘海+齐肩微卷，松散发丝遮耳；素颜轻抿嘴；",
+#     "person_age": "34岁",
+#     "person_name":"杨阳",
+#     "person_description": "34的我做完一个月后感觉脸小了一点。最大的感受就是皮贴骨了.脸变得紧致了。不能说有太大的变化.但每次照镜子自己看着舒服一些这就够了.本人要求没那么高.有一点效果就觉得没白做.照片是苹果原相机后置.无任何美颜。现在摸着下额缘的地方还是有点疼.不能用太大劲儿去洗脸.细纹这些还是有.毕竟只做了一次.多少有一点点改变就可以了.不能要求太多.总体来说这次还是比较成功的."
+#     "symptom_description":"面部轻度松弛，下颌缘模糊，法令纹较明显",
+#     "effect_description": "面部轻微上提，下颌缘轮廓稍清晰，法令纹略浅，木偶纹变浅",
+#     "show_way": "正面"
+# }}
+# ## 返回结构
+# - 以json格式返回；
+# - 只输出 json 回答内容；
+# {{
+#     "person": "",
+#     "person_age": "",
+#     "person_name":"",
+#     "person_description": "",
+#     "symptom_description": "",
+#     "effect_description": "",
+#     "show_way": ""
+# }}
+# """
+# headers = {
+#    'Authorization': '',
+#    'Content-Type': 'application/json'
+# }
+# create_person_payload = json.dumps({
+#    "model": "kimi-k2-turbo-preview",
+#    "messages": [
+#       {
+#          "role": "user",
+#          "content": create_person_prompt
+#       }
+#    ],
+#    "max_tokens": 4000,
+#    "temperature": 0.9
+# })
+# conn.request("POST", "/v1/chat/completions", create_person_payload, headers)
+# res = conn.getresponse()
+# data = res.read()
+# # print(data.decode("utf-8"))
+# # exit()
+# # 返回结果打印 {"id":"019864e97f5f8fbb6f82aec73d351d13","choices":[{"finish_reason":"stop","index":0,"logprobs":null,"message":{"content":"{\n    \"person\": \"28 岁｜长脸｜右眼略大于左眼、轻微高低眉；山根低、鼻尖略翘；薄唇、人中偏长、下巴宽大且微前突；肤色冷白、两颊红血丝明显、法令纹深、木偶纹清晰；中分直发及锁骨、发尾毛躁；淡妆、嘴角自然下垂；\",\n    \"person_description\": \"做完超声炮整整三周，最大的惊喜是木偶纹真的淡了不少，自拍不用再把嘴角P上去了。过程比我想象疼，尤其下颌缘像被橡皮筋弹，做完当天肿得像仓鼠，冰敷了两天才消。现在洗脸还是避开颧骨，轻揉就行。脸整体往上提了一点，闺蜜说侧面线条利落些，但法令纹只是变浅，没完全消失。医生说一次只能改善5%，我想年底再做第二次。\",\n    \"symptom_description\": \"面部中度松弛，下颌缘松垮，法令纹与木偶纹明显，苹果肌轻微下移\",\n    \"effect_description\": \"提升比例 5%，面部整体轻微上提，下颌缘线条略收紧，法令纹与木偶纹稍变浅\"\n}","refusal":null,"role":"assistant","annotations":null,"audio":null,"function_call":null,"tool_calls":null}}],"created":1754039681,"model":"moonshotai/Kimi-K2-Instruct","object":"chat.completion","service_tier":null,"system_fingerprint":"","usage":{"completion_tokens":244,"prompt_tokens":483,"total_tokens":727,"completion_tokens_details":null,"prompt_tokens_details":null}}
+# person = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person"]
+# person_age = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person_age"]
+# person_name = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person_name"]
+# person_description = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["person_description"]
+# symptom_description = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["symptom_description"]
+# effect_description = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["effect_description"]
+# show_way = json.loads(json.loads(data.decode("utf-8"))["choices"][0]["message"]["content"])["show_way"]
+# print("人物描述:",person)
+# print("人物年龄:",person_age)
+# print("人物姓名:",person_name)
+# print("体验说明:",person_description)
+# print("症状描述:",symptom_description)
+# print("效果描述:",effect_description)
+# print("展示方式:",show_way)
+# # exit()
 
-# # 3.组装最终创建案例的提示词
-create_case_prompt = f"""
-{timestamp}
+# # # 3.组装最终创建案例的提示词
+# create_case_prompt = f"""
+# {timestamp}
 
-# 整体要求
-生成做完医美项目{product}的中国女性用户，{show_way}治疗前后对比图，在一张图内左右分布，极其普通的中国女性自拍 iPhone，增加一些瑕疵保证真实性，不要露出手机，对比效果真实自然，不夸张。不生成任何文字。
-side-by-side comparison, before ← | → after, 
+# # 整体要求
+# 生成做完医美项目{product}的中国女性用户，{show_way}治疗前后对比图，在一张图内左右分布，极其普通的中国女性自拍 iPhone，增加一些瑕疵保证真实性，不要露出手机，对比效果真实自然，不夸张。不生成任何文字。
+# side-by-side comparison, before ← | → after, 
 
-# 人物描述
-identical face structure and features, same pose, different clothing and jewelry, different hairstyles, maintain consistency in the neck,
-一定要严格遵循人物面部特性，避开常见面部种子：<{person}>,
+# # 人物描述
+# identical face structure and features, same pose, different clothing and jewelry, different hairstyles, maintain consistency in the neck,
+# 一定要严格遵循人物面部特性，避开常见面部种子：<{person}>,
 
 
-# 图像质量
-straight-on portrait, solid light grey background, high resolution 4k, ultra-detailed skin texture, film-like grain, pbr realistic,
-# 皮肤细节
-makeup-free::1.5, authentic bare-faced skin, visible pores, no exaggerated glow, no airbrush effect, no heavy makeup, no skin smoothing::1.5,
-# 对比要求
-LEFT side (Before): 不要有斑痕、痘印，<{symptom_description}>, subtle clinical lighting,
+# # 图像质量
+# straight-on portrait, solid light grey background, high resolution 4k, ultra-detailed skin texture, film-like grain, pbr realistic,
+# # 皮肤细节
+# makeup-free::1.5, authentic bare-faced skin, visible pores, no exaggerated glow, no airbrush effect, no heavy makeup, no skin smoothing::1.5,
+# # 对比要求
+# LEFT side (Before): 不要有斑痕、痘印，<{symptom_description}>, subtle clinical lighting,
 
-RIGHT side (After): 对比Before图中人物，<{effect_description}>, identical lighting, no changes in neck or eyes, subtle improvement only, minimal changes in skin structure,
-"""
+# RIGHT side (After): 对比Before图中人物，<{effect_description}>, identical lighting, no changes in neck or eyes, subtle improvement only, minimal changes in skin structure,
+# """
 
-print(create_case_prompt)
+# print(create_case_prompt)
 
-## 生成图像
-payload = json.dumps({
-   "prompt": create_case_prompt,
-   "n": 1,
-   "size": "1536x1024",
-   "model": "gpt-image-1",
-   "quality": "high",  # Options: "high", "medium", "low".Default: "auto".
-   "response_format": "url"  # Options: "url", "b64_json".Default: "url". gpt-image-1只支持 base64,url 为第三方自行保存，建议我方存储,后续修改为 b64_json
-})
-conn = http.client.HTTPSConnection("api.zoopcool.com")
-headers = {
-   'Authorization': '',
-   'Content-Type': 'application/json'
-}
-conn.request("POST", "/v1/images/generations", payload, headers)
-res = conn.getresponse()
-data = res.read()
-# url 返回结构
-# data = {"data":[{"url":"https://midjourney-plus.oss-us-west-1.aliyuncs.com/sora/8d4ab759-eab6-46db-9e2a-b05dc56e6666.png"}],"created":1754376288}
-# data = {"data":[{"url":"https://midjourney-plus.oss-us-west-1.aliyuncs.com/sora/6310dfc8-6e38-4062-aaa6-1cf6e1361d98.png"},{"url":"https://midjourney-plus.oss-us-west-1.aliyuncs.com/sora/7bf82556-1a31-481a-a664-a06d60de828b.png"}],"created":1754379298}
-## 下载图片到脚本同级目录，并修改名称为{timestamp}_{product}_{part}_{effect}.png
-try:
-    import urllib.request
+# ## 生成图像
+# payload = json.dumps({
+#    "prompt": create_case_prompt,
+#    "n": 1,
+#    "size": "1536x1024",
+#    "model": "gpt-image-1",
+#    "quality": "high",  # Options: "high", "medium", "low".Default: "auto".
+#    "response_format": "url"  # Options: "url", "b64_json".Default: "url". gpt-image-1只支持 base64,url 为第三方自行保存，建议我方存储,后续修改为 b64_json
+# })
+# conn = http.client.HTTPSConnection("api.zoopcool.com")
+# headers = {
+#    'Authorization': '',
+#    'Content-Type': 'application/json'
+# }
+# conn.request("POST", "/v1/images/generations", payload, headers)
+# res = conn.getresponse()
+# data = res.read()
+# # url 返回结构
+# # data = {"data":[{"url":"https://midjourney-plus.oss-us-west-1.aliyuncs.com/sora/8d4ab759-eab6-46db-9e2a-b05dc56e6666.png"}],"created":1754376288}
+# # data = {"data":[{"url":"https://midjourney-plus.oss-us-west-1.aliyuncs.com/sora/6310dfc8-6e38-4062-aaa6-1cf6e1361d98.png"},{"url":"https://midjourney-plus.oss-us-west-1.aliyuncs.com/sora/7bf82556-1a31-481a-a664-a06d60de828b.png"}],"created":1754379298}
+# ## 下载图片到脚本同级目录，并修改名称为{timestamp}_{product}_{part}_{effect}.png
+# try:
+#     import urllib.request
     
-    # 确保目录存在
-    os.makedirs("create_txt/business_case", exist_ok=True)
+#     # 确保目录存在
+#     os.makedirs("create_txt/business_case", exist_ok=True)
     
-    # 先解码bytes为字符串，再解析为JSON
-    try:
-        response_text = data.decode("utf-8")
-        response_data = json.loads(response_text)
-        print(f"API返回数据: {response_data}")
-    except json.JSONDecodeError as e:
-        print(f"JSON解析错误: {e}")
-        raise
-    except UnicodeDecodeError as e:
-        print(f"字符串解码错误: {e}")
-        raise
+#     # 先解码bytes为字符串，再解析为JSON
+#     try:
+#         response_text = data.decode("utf-8")
+#         response_data = json.loads(response_text)
+#         print(f"API返回数据: {response_data}")
+#     except json.JSONDecodeError as e:
+#         print(f"JSON解析错误: {e}")
+#         raise
+#     except UnicodeDecodeError as e:
+#         print(f"字符串解码错误: {e}")
+#         raise
     
-    # 从解析后的JSON中提取URL数组并批量下载
-    if 'data' in response_data and len(response_data['data']) > 0:
+#     # 从解析后的JSON中提取URL数组并批量下载
+#     if 'data' in response_data and len(response_data['data']) > 0:
         
-        for index, image_data in enumerate(response_data['data'], 1):
-            if 'url' in image_data:
-                image_url = image_data['url']
-                # 为多张图片添加序号后缀
-                if len(response_data['data']) > 1:
-                     # 只取第一张，第二张 break
-                     if index == 1:
-                        filename = f"create_txt/business_case/{timestamp}_{person_age}_{product}_{part}_{effect}.png"
-                     elif index > 1:
-                        break
-                else:
-                    filename = f"create_txt/business_case/{timestamp}_{person_age}_{product}_{part}_{effect}.png"
+#         for index, image_data in enumerate(response_data['data'], 1):
+#             if 'url' in image_data:
+#                 image_url = image_data['url']
+#                 # 为多张图片添加序号后缀
+#                 if len(response_data['data']) > 1:
+#                      # 只取第一张，第二张 break
+#                      if index == 1:
+#                         filename = f"create_txt/business_case/{timestamp}_{person_age}_{product}_{part}_{effect}.png"
+#                      elif index > 1:
+#                         break
+#                 else:
+#                     filename = f"create_txt/business_case/{timestamp}_{person_age}_{product}_{part}_{effect}.png"
                 
-                try:
-                    urllib.request.urlretrieve(image_url, filename)
-                    print(f"✅ 图片 {index} 已保存到: {filename}")
-                except Exception as download_error:
-                    print(f"❌ 下载第 {index} 张图片失败: {download_error}")
-            else:
-                print(f"❌ 第 {index} 个数据项缺少URL字段")
+#                 try:
+#                     urllib.request.urlretrieve(image_url, filename)
+#                     print(f"✅ 图片 {index} 已保存到: {filename}")
+#                 except Exception as download_error:
+#                     print(f"❌ 下载第 {index} 张图片失败: {download_error}")
+#             else:
+#                 print(f"❌ 第 {index} 个数据项缺少URL字段")
                 
-    else:
-        print(f"❌ 数据格式错误，无法找到图片URL: {response_data}")
+#     else:
+#         print(f"❌ 数据格式错误，无法找到图片URL: {response_data}")
         
-except Exception as e:
-    print(f"图片下载错误: {e}")
+# except Exception as e:
+#     print(f"图片下载错误: {e}")
 
 # # base64返回结构
 # # {
@@ -232,17 +232,17 @@ except Exception as e:
 # 768 像素处文字块：治疗效果，字体为黑体，字号为16px，颜色为半透明白色，透明度为50%
 # 使用python的Pillow库，添加文字块，并保存为png格式，名称为{timestamp}_{product}_{part}_{effect}_with_text.png
 timestamp = time.strftime("%S%M%H%Y%m%d", time.localtime())
-product = "冭活泡泡"
+product = "微滴10+黑金DPL超光子+半岛黄极光+氐殊1"
 part = "面部"
 effect = "美白,祛皱紧肤,补水,抗衰抗初老,面部抗衰"
-person_name = "林鹿"
+person_name = "叶雯"
 person_age = "28岁"
-symptom_description = "肤色暗沉 细纹干纹 轻度松弛"
-effect_description = "肤色略显通透 细纹稍浅 面部轻微紧致"
-person_description = "打完冭活泡泡的第五天，我终于敢素颜出门买咖啡了。第一次做医美，心里其实挺忐忑，敷麻药的时候脸木木的，针头扎进去像被小蚂蚁咬，做完后脸颊红红的，像刚跑完800米。医生让我连敷三天医用面膜，我老老实实照做，第二天起床照镜子，水肿消下去一半，脸摸起来滑得像剥了壳的鸡蛋。现在两周过去，最明显的变化是肤色亮了，之前熬夜留下的暗沉淡了不少，法令纹变浅了一点点，笑起来没那么“沟壑纵横”。最惊喜的是下巴那块干到起皮的地方终于不卡粉了。唯一的小插曲是第三天冒了两颗闭口，医生说正常代谢，果然三天后就自己平了。现在化妆省掉遮瑕这一步，感觉每天多睡十分钟，值了。"
+symptom_description = "菱形脸，咬肌鼓，痘印红，毛孔粗"
+effect_description = "下颌略显收窄，痘印稍淡，毛孔轻微隐形"
+person_description = "28岁把微滴10+黑金DPL+半岛黄极光+氐殊I整套做完第28天，来交作业。敷麻后用微滴的方式打面部点位，然后光子扫脸那几下热热的，像被皮筋轻弹，做完冰敷十分钟就退红。黄极光照完脸不烫，反而舒服得像晒了冬日太阳。氐殊I水光扎得稍密，三天后针眼才完全隐身。现在摸脸最明显是下巴两侧线条收进去，早起浮肿轻了；毛孔视觉上小一圈，粉底不再卡白芝麻；痘印红转粉，肉眼可见淡一个度；洗完脸不擦东西也不紧绷，像给脸加了一层锁水膜。效果没有换头那么夸张，但省钱修图步骤是真少了，值回票价。"
 
 ##4.1 获取下载的图片
-image_path = f"create_txt/business_case/29432220250901_28岁_润致格格针（华熙生物）+嗨体2.5_面部_水润度、紧致度、光泽度、弹性.png"
+image_path = f"create_txt/business_case/梅朵-衡力.png"
 # image_path = f"create_txt/business_case/{timestamp}_{person_age}_{product}_{part}_{effect}.png"
 
 ## 4.2 配置参数 - 可根据需求自定义

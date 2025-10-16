@@ -3,235 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>丝丽动能素532 产品介绍</title>
+    <title>全效肌肤焕新方案</title>
     
     <!-- TailwindCSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome CDN -->
+    <!-- Font Awesome CDN for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- Google Fonts for Source Han Sans SC (Noto Sans SC) -->
+    <!-- Source Han Sans SC Font CDN -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* 基础和背景设置 */
+        /* 字体和基础样式定义 */
         body {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
             background-image: url('https://picaso-static.oss-cn-beijing.aliyuncs.com/haibao/%E9%93%B6%E7%99%BD%E8%89%B2%E7%BA%AF%E7%A3%A8%E7%A0%82%E7%8E%BB%E7%92%83.jpg');
             background-size: cover;
-            background-repeat: no-repeat;
-            background-attachment: scroll;
             background-position: center center;
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
-            color: #1f2937; /* 深灰色，确保在银白背景上的可读性 */
+            background-attachment: scroll;
+            background-repeat: no-repeat;
+            color: #2d3748; /* 与银白磨砂背景形成清晰对比的深灰色 */
         }
 
-        /* 页面主容器 */
-        .main-container {
-            max-width: 550px;
-            margin: 0 auto;
-            padding: 100px 1rem 2rem 1rem; /* 顶部100px padding，左右1rem */
-        }
-
-        /* 字体和标题样式 (根据要求增加 !important) */
+        /* 标题字体样式，增加 !important 提升优先级 */
         h1 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
             font-weight: 700 !important;
-            font-size: 2.5rem !important; /* 40px */
-            line-height: 1.2 !important;
-            color: #111827 !important; /* 高饱和深色 */
-            text-align: center !important;
-            margin-bottom: 0.5rem !important;
+            font-size: 2.4rem !important;
+            line-height: 1.3 !important;
+            color: #1A237E !important; /* 高饱和度深海军蓝 */
         }
 
         h2 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif !important;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Medium-2', sans-serif;
             font-weight: 500 !important;
-            font-size: 1.25rem !important; /* 20px */
-            color: #1e3a8a !important; /* 高饱和深蓝色 */
-            text-align: center !important;
-            margin-bottom: 2.5rem !important;
+            font-size: 1.25rem !important;
+            color: #283593 !important; /* 高饱和度靛蓝色 */
+            text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
         }
 
         h3 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif;
             font-weight: 700 !important;
-            font-size: 1.5rem !important; /* 24px */
-            color: #374151 !important;
-            margin-bottom: 1rem !important;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid rgba(29, 78, 216, 0.3);
+            font-size: 1.1rem !important;
+            color: #333 !important;
+            margin-bottom: 0.75rem !important;
         }
-        
-        /* h4, h5, h6 备用，同样增加 !important */
-        h4, h5, h6 {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Bold-2', sans-serif !important;
-            font-weight: 700 !important;
+
+        /* 正文 */
+        p {
+            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
+            font-weight: 400;
+            line-height: 1.8;
         }
 
         /* 内容区块的毛玻璃质感背景 */
         .content-block {
-            background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景，模拟毛玻璃质感 */
+            background-color: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 16px;
             padding: 1.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
         }
-
-        /* 正文段落样式 */
-        .content-block p {
-            font-family: 'Noto Sans SC', 'SourceHanSansSC-Normal-2', sans-serif;
-            font-size: 1rem; /* 16px */
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            color: #374151; /* 确保可读性的深灰色 */
-        }
-        .content-block p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* 营销总结部分的文字阴影 */
-        .summary-text {
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
-            font-size: 1.1rem;
-            line-height: 1.8;
-            text-align: center;
-            color: #1f2937;
-            margin-bottom: 2.5rem;
-        }
-
-        /* 重点文字高亮标签 */
-        .highlight-tag {
+        
+        /* 高亮标签样式 */
+        .highlight-pink {
+            background-color: rgba(252, 228, 236, 0.9); /* 粉色 */
             padding: 0.1em 0.4em;
-            border-radius: 0.3em;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .highlight-yellow {
+            background-color: rgba(254, 249, 195, 0.9); /* 黄色 */
+            padding: 0.1em 0.4em;
+            border-radius: 6px;
             font-weight: 500;
         }
         .highlight-blue {
-            background-color: rgba(59, 130, 246, 0.15);
-            color: #1d4ed8;
-        }
-        .highlight-yellow {
-            background-color: rgba(245, 158, 11, 0.15);
-            color: #b45309;
-        }
-        .highlight-green {
-            background-color: rgba(16, 185, 129, 0.15);
-            color: #047857;
+            background-color: rgba(219, 234, 254, 0.9); /* 蓝色 */
+            padding: 0.1em 0.4em;
+            border-radius: 6px;
+            font-weight: 500;
         }
     </style>
 </head>
-<body>
+<body class="bg-gray-100">
 
-    <div class="main-container">
-        
-        <!-- 大标题和子标题 -->
-        <h1>丝丽动能素532</h1>
-        <h2>「高定抗氧水光」，焕活你的少女肌 ✨</h2>
+    <main class="max-w-[550px] mx-auto">
+        <div class="pt-[100px] px-4 pb-12">
 
-        <!-- 产品简要营销总结 -->
-        <div class="summary-text">
-            <p>
-                还在为皮肤干燥、暗沉无光而烦恼吗？🤔 告别瓶瓶罐罐的表面功夫，来体验真正的深层养护！
-                <br>
-                丝丽动能素532，将 <span class="highlight-tag highlight-blue">32mg高浓度透明质酸</span> 与 <span class="highlight-tag highlight-yellow">独家CT50复合活性配方</span> 完美融合。
-                <br>
-                它不是简单的补水，而是一场为肌肤定制的 <span class="highlight-tag highlight-green">“营养盛宴”</span>，一次解决补水、提亮、抗氧三大难题，让你的肌肤重返水润、透亮、紧致的巅峰状态！🚀
-            </p>
+            <!-- 1. 海报标题 -->
+            <h1 class="text-center mb-4">
+                微滴10+半岛黄极光+黑金DPL超光子+氐殊I
+            </h1>
+
+            <!-- 2. 一句话子标题 -->
+            <h2 class="text-center mb-10">
+                四重奏协同，一站式解锁「净·透·亮·紧」全维美肌！
+            </h2>
+
+            <!-- 3. 子产品介绍 -->
+            <div class="flex flex-row justify-between items-stretch gap-2 mb-10" style="flex-direction: row !important;">
+                <div class="flex-1 text-center text-xs p-2 bg-white/60 rounded-lg shadow-sm">
+                    <p class="font-bold mb-1">微滴10</p>
+                    <p>国产肉毒素被稀释成更低的浓度，以便更均匀地分布于皮肤表层，改善肤质</p>
+                </div>
+                <div class="flex-1 text-center text-xs p-2 bg-white/60 rounded-lg shadow-sm">
+                    <p class="font-bold mb-1">半岛黄极光</p>
+                    <p>敏感肌的“贴心小棉袄”。温和光能快速褪红舒敏，修复受损屏障。</p>
+                </div>
+                <div class="flex-1 text-center text-xs p-2 bg-white/60 rounded-lg shadow-sm">
+                    <p class="font-bold mb-1">黑金DPL超光子</p>
+                    <p>新一代“精准光”嫩肤利器。精准打击色素与红血丝，舒适提亮肤色。</p>
+                </div>
+                <div class="flex-1 text-center text-xs p-2 bg-white/60 rounded-lg shadow-sm">
+                    <p class="font-bold mb-1">氐殊I</p>
+                    <p>来自韩国的“细胞再生师”。核心成分直达真皮，深层补水修复，焕活新生。</p>
+                </div>
+            </div>
+
+            <!-- 4. 功效互补 -->
+            <div class="content-block">
+                <h3><i class="fas fa-layer-group fa-fw mr-2"></i>功效互补：1+1+1+1 > 4 的美肤魔法 ✨</h3>
+                <p>
+                    宝贝们，单打独斗的时代已经过去啦！这个王牌组合，就是一套<span class="highlight-yellow">覆盖全皮层的“海陆空”立体作战方案</span>，让你的美貌不留任何死角！
+                    <br><br>
+                    首先，<span class="highlight-pink">微滴10</span> 像一位精准的雕塑家，使用极细的针头在皮肤表层进行多点<span class="highlight-pink">微量注射</span>，每次注射的剂量非常小。改善细纹和毛孔粗大，同时还可以兼顾皮肤松弛、油性皮肤、痤疮、颈部细纹等问题
+                    <br><br>
+                    接着，<span class="highlight-blue">黑金DPL超光子</span> 作为先锋部队，在<span class="highlight-blue">表皮和真皮浅层</span>精准出击，快速扫除色素沉着、红血丝等瑕疵。
+                    <br><br>
+                    紧随其后的是<span class="highlight-yellow">半岛黄极光</span>，它是完美的“后勤维稳官”，温和地为肌肤<span class="highlight-yellow">消炎褪红、修复屏障</span>，让皮肤在接受治疗后能更快恢复到最佳状态。
+                    <br><br>
+                    最后，<span class="highlight-pink">氐殊I</span> 作为深层滋养的“王牌补给”，将营养直接注入<span class="highlight-pink">真皮层</span>，从根源上为细胞再生提供动力，让皮肤水润、饱满、充满健康光泽。从轮廓到肤质，层层击破，效果当然天下无敌！💪
+                </p>
+            </div>
+
+            <!-- 5. 产品体验 -->
+            <div class="content-block">
+                <h3><i class="fas fa-couch fa-fw mr-2"></i>产品体验：一场舒适的变美之旅 😴</h3>
+                <p>
+                    整个过程就像一次高端的皮肤SPA，超级享受！
+                    <br><br>
+                    操作<span class="highlight-pink">微滴10</span>和<span class="highlight-pink">氐殊I</span>时，就像被小蚂蚁轻轻叮了一下，几分钟就结束了，为了变美完全可以接受。
+                    <br><br>
+                    做光疗项目时就更舒服啦！<span class="highlight-yellow">半岛黄极光</span>照在脸上就像<span class="highlight-yellow">冬日暖阳</span>，温温热热的，舒服到想睡觉。而<span class="highlight-blue">黑金DPL超光子</span>是<span class="highlight-blue">滑动式治疗</span>，几乎感觉不到疼痛，简直是午休美容的首选项目！
+                </p>
+            </div>
+
+            <!-- 6. 技术原理 -->
+            <div class="content-block">
+                <h3><i class="fas fa-microscope fa-fw mr-2"></i>技术原理：硬核科技为你保驾护航 🔬</h3>
+                <p>
+                    别看它们效果神奇，背后可都是满满的黑科技哦！
+                    <br><br>
+                    💧 <strong>微滴10</strong>：核心是<span class="highlight-pink">国产A型肉毒毒素</span>，注射在皮肤的浅层，主要作用于表皮和真皮的交界处，减少细纹和改善皮肤质地。相比传统肉毒素注射，微滴注射主要作用于皮肤而非深层肌肉，减少面部僵硬感。😉
+                    <br><br>
+                    ⚡️ <strong>黑金DPL超光子</strong>：它采用了<span class="highlight-blue">100nm超窄带DPL精准光</span>技术，像狙击手一样精准锁定黑色素和红血丝，能量集中，所以效果又好又温和。
+                    <br><br>
+                    ☀️ <strong>半岛黄极光</strong>：利用<span class="highlight-yellow">590nm黄光</span>和830nm红外光的低能量光疗法(LLLT)，给皮肤细胞“充电”，加速修复，抑制炎症，是皮肤的“能量补给站”。
+                    <br><br>
+                    🧬 <strong>氐殊I</strong>：灵魂成分是<span class="highlight-pink">C-PDRN</span>，一种与人体DNA碱基组成非常相似的小分子，能深入肌底，激活细胞自我修复和再生，从根源上改善肤质。
+                </p>
+            </div>
+
+            <!-- 7. 适用人群 -->
+            <div class="content-block">
+                <h3><i class="fas fa-user-check fa-fw mr-2"></i>适用人群：快来看看你是不是天选之子 🎯</h3>
+                <p>
+                    如果你有以下烦恼，这个全效方案就是为你量身定制的！
+                    <br><br>
+                    🎨 <strong>肤色不均</strong>：有色斑、痘印、肤色暗沉等问题。
+                    <br>
+                    😳 <strong>敏感泛红</strong>：红血丝明显，皮肤屏障脆弱，动不动就“脸红”。
+                    <br>
+                    🌵 <strong>肤质粗糙</strong>：毛孔粗大，皮肤干燥缺水，摸起来不光滑。
+                    <br>
+                    ⏳ <strong>初老迹象</strong>：出现了细纹干纹，感觉皮肤缺乏弹性和光泽。
+                </p>
+            </div>
+
         </div>
-
-        <img src="https://picaso-static.oss-cn-beijing.aliyuncs.com/cases/images/0901ebc0-6264-427d-937c-b8be53c0a709.png" alt="" style="width:100%;display:block;margin-top: 1rem;margin-bottom: 1rem;" />
-
-        <!-- 功效说明 -->
-        <div class="content-block">
-            <h3><i class="fas fa-star-of-life fa-fw mr-2 text-blue-600"></i>功效说明</h3>
-            <p>
-                每一次治疗，都是对肌肤的一次全方位新生，让你亲眼见证肤质的惊人改善！
-            </p>
-            <p>
-                💧 <strong>深层保湿，水润Q弹</strong><br>
-                高浓度非交联透明质酸，像海绵一样为肌肤深层“喝”饱水，长效锁水，告别干燥起皮，让皮肤时刻水润饱满。
-            </p>
-            <p>
-                🌟 <strong>焕亮肤色，告别暗沉</strong><br>
-                复合维生素配方能有效抑制黑色素，改善肤色不均和暗黄，让肌肤由内而外透出健康光采，素颜也能自带高光！
-            </p>
-            <p>
-                ⏳ <strong>抚平细纹，重现平滑</strong><br>
-                通过补充营养和水分，有效淡化因干燥和初老产生的干纹、细纹，让面部、颈部和手背的肌肤恢复平滑细腻。
-            </p>
-            <p>
-                🛡️ <strong>强效抗氧，抵御初老</strong><br>
-                独特的 <span class="highlight-tag highlight-yellow">CT50抗氧化组合</span>，能中和自由基，保护细胞免受氧化损伤，从根源上延缓衰老进程。
-            </p>
-            <p>
-                <strong>维持时间：</strong>为了让肌肤持续“保鲜”，建议 <span class="highlight-tag highlight-blue">每3-4周进行一次</span> 巩固治疗，连续几次后，效果会更加稳定和持久哦！💖
-            </p>
-        </div>
-
-        <!-- 产品体验 -->
-        <div class="content-block">
-            <h3><i class="fas fa-hand-holding-heart fa-fw mr-2 text-pink-500"></i>产品体验</h3>
-            <p>
-                整个过程就像给皮肤做了一次奢华SPA，舒适又安心。😌
-            </p>
-            <p>
-                治疗时，会通过专业的水光或微针设备，将满满的营养精华精准、均匀地注入到你的表浅真皮层。过程很快，痛感非常轻微，就像被小蚂蚁轻轻叮了几下。
-            </p>
-            <p>
-                术后可能会有轻微的泛红，但通常几个小时内就会消退。你只需要在 <span class="highlight-tag highlight-green">48小时内</span> 做好基础的补水和严格的防晒，之后就可以正常护肤和化妆啦！非常适合快节奏生活的都市丽人。
-            </p>
-        </div>
-
-        <!-- 产品特性 -->
-        <div class="content-block">
-            <h3><i class="fas fa-flask-vial fa-fw mr-2 text-purple-600"></i>产品特性</h3>
-            <p>
-                1️⃣ <strong>王者级HA浓度</strong><br>
-                每支含有 <span class="highlight-tag highlight-blue">高达32mg的非交联透明质酸</span>，这个浓度在同类产品中堪称“天花板”级别，确保了卓越的补水和保湿效果。
-            </p>
-            <p>
-                2️⃣ <strong>独家CT50复合配方</strong><br>
-                这可不是简单的成分堆砌！CT50是Revitacare实验室的专利技术，包含多种维生素、氨基酸和抗氧化剂，经过科学配比，协同作用，效果1+1>2。
-            </p>
-        </div>
-
-        <!-- 技术原理 -->
-        <div class="content-block">
-            <h3><i class="fas fa-microscope fa-fw mr-2 text-teal-600"></i>技术原理</h3>
-            <p>
-                想知道丝丽532为什么这么神奇吗？它的秘密武器有两样：
-            </p>
-            <p>
-                首先是 <span class="highlight-tag highlight-blue">“非交联大分子HA保湿膜”技术</span>。它和用于填充塑形的玻尿酸不同，不会改变你的面部轮廓。这些大分子透明质酸进入皮肤后，会像一张隐形的锁水网，在真皮层形成保湿膜，持续不断地抓取水分，让肌肤时刻保持水润。
-            </p>
-            <p>
-                其次是 <span class="highlight-tag highlight-yellow">“维生素抗氧协同”技术</span>。CT50复合配方就像一个“细胞营养自助餐”，为皮肤细胞提供对抗氧化压力所需的一切“弹药”。维生素C、E等强效抗氧化剂协同作战，清除导致衰老的自由基，保护胶原蛋白不被破坏，从根本上维持肌肤的年轻态。
-            </p>
-        </div>
-
-        <!-- 适用人群 -->
-        <div class="content-block">
-            <h3><i class="fas fa-user-check fa-fw mr-2 text-orange-500"></i>适用人群</h3>
-            <p>
-                如果你有以下变美的愿望，丝丽532就是为你量身定制的“发光瓶”！💡
-            </p>
-            <p>
-                ✅ 皮肤感觉 <span class="highlight-tag highlight-blue">干燥紧绷</span>，上妆卡粉，渴望拥有水光肌的你。
-            </p>
-            <p>
-                ✅ 肤色 <span class="highlight-tag highlight-yellow">暗沉发黄</span>，缺乏光泽，想找回透亮感的你。
-            </p>
-            <p>
-                ✅ 脸上开始出现 <span class="highlight-tag highlight-green">恼人的小干纹、细纹</span>，希望延缓衰老、进行初抗老保养的你。
-            </p>
-            <p>
-                ✅ 经常熬夜、面对电脑，需要 <span class="highlight-tag highlight-blue">强效抗氧化</span> 来保护皮肤的你。
-            </p>
-        </div>
-
-    </div>
+    </main>
 
 </body>
 </html>

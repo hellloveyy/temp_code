@@ -1,4 +1,6 @@
 from itertools import count
+from math import prod
+import time
 import os 
 from volcenginesdkarkruntime import Ark 
 from volcenginesdkarkruntime.types.images.images import SequentialImageGenerationOptions
@@ -22,52 +24,17 @@ except ModuleNotFoundError:
 # 根据商品 Id 查询商品和百科内容
 core_db = PostgresDB(env_prefix="CORE")
 content_db = PostgresDB(env_prefix="CONTENT")
-goods_id = "157"
-
-query = f"SELECT * FROM tb_goods WHERE id = {goods_id}"
-goods_info = core_db.execute_query(query)
-goods_info = goods_info[0]
-sell_point = goods_info['sell_point']
-goods_name = goods_info['name']
-
-activity_goods_query = f"SELECT * FROM tb_activity_goods WHERE goods_id = {goods_id}"
-activity_goods_info = core_db.execute_query(activity_goods_query)
-activity_goods_info = activity_goods_info[0]
-price = activity_goods_info['price'] // 100
-
-corp_query = f"SELECT * FROM tb_corp_core WHERE id = {goods_info['corp_id']}"
-corp_info = core_db.execute_query(corp_query)
-corp_info = corp_info[0]
-corp_name = corp_info['corp_name']
-
-
-
-config_model = Config_model["volcengine"]["doubao-seedream-4-0-250828-public"]
-client = Ark( 
-    base_url=config_model['url'], 
-    api_key=config_model['api_key'], 
-) 
+# goods_ids = [3628,3639,3631,3632,3633,3634,3650,3636,3646]
+goods_ids = [3646]
+os.makedirs("create_txt/海报外宣", exist_ok=True)
 
 LAYOUT_OPTIONS = [
-    "左 40% 人像，右 60% 信息区",
-    "右人像，左信息区",
-    "人像上半区通栏，信息区下栅格排",
-    "人像置于大圆形或椭圆遮罩内，信息绕排",
+    "右人像，左信息区,人像占比2/3",
     "对角切分背景，信息区贴对角线",
-    "人像居中小比例，四周网格与信息环绕",
-    "左窄栏信息，右侧全高人像",
-    "黄金分割：左 38% 人像右 62% 信息",
-    "上下三栏卡片式信息，人像打破卡片边界",
-    "中轴对称布局，两侧等宽留白+细分割线",
-    "大幅贴边特写，人像越界，文字跨越人物",
-    "环形排版围绕面部区域",
-    "九宫格信息，人像跨2×2宫格打破栅格",
+    "左窄栏信息，右侧全高人像,人像占比2/3",
+    "左右黄金分割,人像占比2/3",
     "斜切双层信息卡，主副信息错层阴影",
     "负形留白勾出人像轮廓，信息填充空腔",
-    "纵向时间轴布局",
-    "抽屉式信息条自下而上伸出",
-    "拼色背景左右对分，人像跨界衔接",
-    "顶部横幅人像带，底部三列规格/价格区"
 ]
 
 COLORWAY_OPTIONS = [
@@ -90,11 +57,26 @@ COLORWAY_OPTIONS = [
     "色系为香槟金珠光 + 炭黑文字",
     "色系为云杉蓝 + 砂岩米",
     "色系为云母灰 + 柠檬黄标签",
-    "色系为陶土橙 + 骨白"
+    "色系为陶土橙 + 骨白",
+    "色系为胭脂红 + 骨白",
+    "色系为勃艮第酒红 + 暖米白",
+    "色系为朱砂红 + 石墨灰",
+    "色系为玉米黄 + 炭黑",
+    "色系为奶油黄 + 石墨蓝",
+    "色系为蒂芙尼青 + 珍珠白",
+    "色系为湖蓝青 + 骨白",
+    "色系为普鲁士蓝 + 象牙白",
+    "色系为藏青墨 + 冷灰",
+    "色系为摩卡棕 + 骨白",
+    "色系为沙岩褐 + 香槟金细线",
+    "色系为炭黑底 + 香槟金",
+    "色系为铂金银 + 云母灰",
+    "色系为紫罗兰→钴蓝渐变 + 骨白文字",
+    "色系为玫红品红 + 象牙白"
 ]
 
 PORTRAIT_STYLE_OPTIONS = [
-    "东方女性3/4侧脸，细腻皮肤，轻高光",
+    "东方女性侧脸，细腻皮肤，轻高光",
     "纯侧脸，发丝干净，耳后顺发，极简背景",
     "靠近颧骨的近景裁切，质感皮肤",
     "轻微发丝动感，增加活力",
@@ -106,7 +88,7 @@ PORTRAIT_STYLE_OPTIONS = [
     "发髻后梳露耳，五官干净，极简背景",
     "女模医生白袍半身",
     "模特 + 设备操作场景",
-    "下颌—锁骨“S”曲线，肩颈延展",
+    "下颌—锁骨S曲线，肩颈延展",
 ]
 
 TEXTURE_OPTIONS = [
@@ -150,77 +132,294 @@ LIGHTING_OPTIONS = [
     "背光微晕圈 + 皮肤低对比"
 ]
 
-ORNAMENT_OPTIONS = [
-    "12 列淡网格",
-    "大圆形遮罩或描边",
-    "微型矩形模块点缀",
-    "小色块标记与 CTA 同色",
-    "细虚线描边框与圆角卡片",
-    "半透明色卡标签,与 CTA 同色系",
-    "角标折页效果,翻折投影",
-    "细网点 Halftone 点阵",
-    "极细圆环 + 刻度标记,仪表感",
-    "纵向毫米刻度尺式标注",
-    "箭头/注解式说明线,医学感",
-    "斜角切角标签,工业切边",
-    "悬浮投影卡片,软阴影",
-    "等距小圆阵列作肌理带",
-    "超轻渐变扫光条",
-    "圆角矩形为主,亲和感",
-    "锐角斜切,科技专业感",
-    "大圆形/环形,聚焦与能量",
-    "细线+小圆点,仪表/医学",
-    "半圆+直角混搭,动静结合",
-    "菱形/六边形,结构稳定感",
-    "波浪线/等高线,修复/再生",
-    "扇形出光，高光隐喻",
-    "模块化 4×6 网格，跨格布局",
-    "黄金分割辅助线",
-    "对角线构图辅助，信息贴线排列",
-    "不对称栅格,左窄右宽",
-    "自由栅格,关键元素对齐但不等宽",
-    "柔和几何块,圆/矩形低不透明度",
-    "等距网格极淡导视",
-    "放大毛细孔抽象纹理,极淡",
-    "丝绸褶皱走向与排版平行",
-    "玻璃折射斑块衬底",
-    "微粒飘散",
-    "扩散圆环",
-    "线性条带向信息区指引"
-]
+LAYOUT_OPTIONS_TEXT = '","'.join(LAYOUT_OPTIONS)
+COLORWAY_OPTIONS_TEXT = '","'.join(COLORWAY_OPTIONS)
+PORTRAIT_STYLE_OPTIONS_TEXT = '","'.join(PORTRAIT_STYLE_OPTIONS)
+TEXTURE_OPTIONS_TEXT = '","'.join(TEXTURE_OPTIONS)
+LIGHTING_OPTIONS_TEXT = '","'.join(LIGHTING_OPTIONS)
+
+tag_config_model = Config_model["kimi"]["k2-turbo-public"]
+tag_client = OpenAI(
+    base_url=tag_config_model['url'],
+    api_key=tag_config_model['api_key'],
+)
+
+# 请求模型获取海报元素
+choose_config_model = Config_model["volcengine"]["thinking-public"]
+choose_client = Ark( 
+    base_url=choose_config_model['url'], 
+    api_key=choose_config_model['api_key'], 
+) 
+
+image_config_model = Config_model["volcengine"]["doubao-seedream-4-0-250828-public"]
+image_client = Ark( 
+    base_url=image_config_model['url'], 
+    api_key=image_config_model['api_key'], 
+) 
+for goods_id in goods_ids:
+    print(f"Processing goods_id: {goods_id}")
+    query = f"SELECT * FROM tb_goods WHERE id = {goods_id}"
+    goods_info_result = core_db.execute_query(query)
+    if not goods_info_result:
+        print(f"goods_id {goods_id} 未查询到商品信息，跳过。")
+        continue
+    goods_info = goods_info_result[0]
+    sell_point = goods_info['sell_point']
+    # 去掉逗号 变为空格
+    sell_point = sell_point.replace("，", " ")
+    goods_name = goods_info['name']
+
+    activity_goods_query = f"SELECT * FROM tb_activity_goods WHERE goods_id = {goods_id}"
+    activity_goods_info_result = core_db.execute_query(activity_goods_query)
+    if not activity_goods_info_result:
+        print(f"goods_id {goods_id} 未查询到活动商品信息，跳过。")
+        continue
+    activity_goods_info = activity_goods_info_result[0]
+    price = activity_goods_info['price'] // 100
+
+    corp_query = f"SELECT * FROM tb_corp_core WHERE id = {goods_info['corp_id']}"
+    corp_info_result = core_db.execute_query(corp_query)
+    if not corp_info_result:
+        print(f"goods_id {goods_id} 未查询到机构信息，跳过。")
+        continue
+    corp_info = corp_info_result[0]
+    corp_name = corp_info['corp_name']
+
+    if activity_goods_info['limit_quantity'] and activity_goods_info['limit_quantity'] > 0 :
+        limit_quantity = f"每人限购{activity_goods_info['limit_quantity']}单"
+    else:
+        limit_quantity = "不限购"
+
+    if activity_goods_info['stock'] and activity_goods_info['stock'] > 0:
+        stock = f"库存{activity_goods_info['stock']}单"
+    else:
+        stock = "不限库存"
+
+    if activity_goods_info['is_main'] == 1:
+        is_main = "是主推品"
+    else:
+        is_main = "非主推品"
+
+    sku_baike_ids = []
+    product_baike_info = []
+    # 拼接商品百科信息
+    if goods_info['goods_type'] == 1:
+        sku_baike_ids.append(goods_info['product_id'])
+    elif goods_info['goods_type'] == 2:
+        itemsubid = []
+        for itemsub in goods_info['sub_sku_ids']:
+            itemsubid.append(itemsub['sku_id'])
+        # 数组转为 ',' 间隔的字符串
+        itemsubid = ",".join(map(str, itemsubid))
+        query = f"SELECT * FROM tb_goods WHERE id in ({itemsubid})"
+        result_sub = core_db.execute_query(query)
+        for result_sub_sub in result_sub:
+            if result_sub_sub['product_id'] not in sku_baike_ids:
+                sku_baike_ids.append(result_sub_sub['product_id'])
+    elif goods_info['goods_type'] == 3:
+        itemsubid = []
+        for itemsub in goods_info['sub_sku_ids'][0]['goods_list']:
+            if 'id' in itemsub['data'] and itemsub['data']['id']:
+                itemsubid.append(itemsub['data']['id'])
+        itemsubid = ",".join(map(str, itemsubid))
+        query = f"SELECT * FROM tb_goods WHERE id in ({itemsubid})"
+        result_sub = core_db.execute_query(query)
+        for result_sub_sub in result_sub:
+            if result_sub_sub['product_id'] not in sku_baike_ids:
+                sku_baike_ids.append(result_sub_sub['product_id'])
+    elif goods_info['goods_type'] == 4:
+        itemsubid = []
+        for itemsub in goods_info['sub_sku_ids']:
+            itemsubid.append(itemsub['sku_id'])
+        itemsubid = ",".join(map(str, itemsubid))
+        query = f"SELECT * FROM tb_goods WHERE id in ({itemsubid})"
+        result_sub = core_db.execute_query(query)
+        for result_sub_sub in result_sub:
+            if result_sub_sub['product_id'] not in sku_baike_ids:
+                sku_baike_ids.append(result_sub_sub['product_id'])
+    # 去重并查询百科（按单个商品维度）
+    sku_baike_ids = list(set(sku_baike_ids))
+    sku_baike_ids_csv = ",".join(map(str, sku_baike_ids))
+    if sku_baike_ids_csv:
+        query = f"SELECT * FROM content_library_baike WHERE product_id in ({sku_baike_ids_csv})"
+        result_baike = content_db.execute_query(query)
+    else:
+        result_baike = []
+
+    for result_baike_sub in result_baike:
+        product_baike_info.append({
+            "id": result_baike_sub['id'],
+            "产品名称": result_baike_sub['product_name'],
+            "生产厂家": result_baike_sub['manufacturer'],
+            "产地": result_baike_sub['origin'],
+            "品牌商|代理商": result_baike_sub['brand'],
+            "上市时间": result_baike_sub['available_time'],
+            "认证情况": result_baike_sub['certification'],
+            "认证编号": result_baike_sub['cert_no'],
+            "价格区间": result_baike_sub['price_range'],
+            "产品成分": result_baike_sub['ingredients'],
+            "产品特点": result_baike_sub['features'],
+            "市场定位": result_baike_sub['market'],
+            "产品功效": result_baike_sub['effects'],
+            "使用部位": result_baike_sub['body_parts'],
+            "治疗方法": result_baike_sub['method'],
+            "技术要点": result_baike_sub['tech_points'],
+            "使用人群": result_baike_sub['group'],
+            "操作前注意事项": result_baike_sub['before_op'],
+            "操作后注意事项": result_baike_sub['after_op'],
+        })
+
+    # 使用模型总结 4 字tag
+    product_baike_info_text = json.dumps(product_baike_info, ensure_ascii=False, indent=2)
+    tag_prompt_text = f"""
+## 角色
+- 你非常擅长根据一段内容，我将给你提供商品的关联百科内容，你需要根据商品的关联百科内容总结出3个，功效4字短标签文字
+- 如果有多个百科内容，融合返回功效标签，最终只有 3 个短标签文字
+## 百科内容
+{product_baike_info_text}
+## 返回格式
+直接返回空格间隔的3个4字短标签文字
+"""
+    tag_response = tag_client.chat.completions.create(
+        model=tag_config_model['model_name'],
+        messages=[{"role": "user", "content": tag_prompt_text}],
+        response_format={"type": "text"}
+    )
+    tag = tag_response.choices[0].message.content
+
+    # 使用模型总结商品名称，去掉次数
+    goods_name_config_model = Config_model["kimi"]["k2-turbo-public"]
+    goods_name_client = OpenAI(
+        base_url=goods_name_config_model['url'],
+        api_key=goods_name_config_model['api_key'],
+    )
+    goods_name_prompt_text = f"""
+## 任务
+我将给你提供商品名称，如果商品名称中包含次数，你需要根据商品名称，去掉次数
+## 商品名称
+{goods_name}
+## 返回格式
+直接返回去掉次数的商品名称
+"""
+    goods_name_response = goods_name_client.chat.completions.create(
+        model=goods_name_config_model['model_name'],
+        messages=[{"role": "user", "content": goods_name_prompt_text}],
+        response_format={"type": "text"}
+    )
+    goods_name = goods_name_response.choices[0].message.content
+    # print(goods_name)
+    # exit()
 
 
-# 原始提示词
-origin_prompt_text = """
+    # 使用以上的数组元素，请求模型根据商品名称进行选择，选择出最适合的元素
+    choose_prompt_text = f"""
+## 角色
+你是一个专业的海报设计师，我将给你提供商品名称，你需要根据商品名称选择最适合的元素,并输出优化过的提示词
+
+## 元素
+版式选择：["{LAYOUT_OPTIONS_TEXT}"]
+色彩主题：["{COLORWAY_OPTIONS_TEXT}"]
+人像风格：["{PORTRAIT_STYLE_OPTIONS_TEXT}"]
+质感材质：["{TEXTURE_OPTIONS_TEXT}"]
+光线：["{LIGHTING_OPTIONS_TEXT}"]
+
+## 要求
+- 请根据商品名称【{goods_name}】，在每一个元素类型中，选择出最适合的一个
+    + 如果没有商品中提及的颜色，则随机选择一个色彩主题
+- 然后参照你选择的元素，生成适合文生图的提示词，提示词中不包含商品名
+
+## 输出
+- 直接输出你生成的中文提示词文本
+## 禁止
+- 不要输出原始元素信息，只输出你优化过的中文提示词文本
+"""
+    choose_response = choose_client.chat.completions.create(
+        model=choose_config_model['model_name'],
+        messages=[{"role": "user", "content": choose_prompt_text}],
+        response_format={"type": "text"}
+    )
+    options = choose_response.choices[0].message.content
+    # print(options)
+    # exit()
+
+    origin_prompt_text = f"""
 [角色/任务]
-高级编辑风医美海报，干净留白、强排版、杂志感、整体轻奢。使用适合海报的字体。
+高级编辑风医美海报,干净留白、强排版、杂志感、整体轻奢。使用适合海报的字体。图片比例2:3
 
 [品牌锚点]
 极简、理性、无廉价滤镜、边缘干净、低饱和中性色背景、圆点/细格网微装饰。
 
 [海报元素] 
-{options}，侧下方为二维码
+{options}侧下方包含小二维码
 
 [文字]
 “{corp_name}”
-“{goods_name}”
 “{sell_point}”
+“{goods_name}”
+“{tag}”
 “¥{price}”
 
-[整体风格关键词]
-editorial layout, magazine cover, clean vector edges, neat kerning, grid-based composition, soft neutral palette, premium cosmetic advertising, high-end skincare campaign, sharp typography shapes, minimal shadows, professional retouch
-
 【负面约束】
-海报上只出现双引号“”内的文字并且不要重复和错误,Duplicate Text,low quality, wrong text, misspelling, cheesy gradient, harsh shadow, oversaturated colors, warped letters, watermark
+海报上只出现双引号“”内的文字并且不要重复和错误,文字不要折行如果太大就缩小文字，cheesy gradient, harsh shadow, oversaturated colors, watermark
 """
+    print(origin_prompt_text)
 
-# 拼接 options，LAYOUT_OPTIONS随机一个，COLORWAY_OPTIONS随机一个，PORTRAIT_STYLE_OPTIONS随机一个，TEXTURE_OPTIONS随机一个，LIGHTING_OPTIONS随机一个，ORNAMENT_OPTIONS随机2个
-options = f"{random.choice(LAYOUT_OPTIONS)},{random.choice(COLORWAY_OPTIONS)},{random.choice(PORTRAIT_STYLE_OPTIONS)},{random.choice(TEXTURE_OPTIONS)},{random.choice(LIGHTING_OPTIONS)},{random.choice(ORNAMENT_OPTIONS)},{random.choice(ORNAMENT_OPTIONS)}"
+    #调用官方seedream4.0生成海报图片，并存储入海报外宣文件夹
+    images_response = image_client.images.generate( 
+        model=image_config_model["model_name"], 
+        prompt=origin_prompt_text,  
+        size="4K",
+        sequential_image_generation="auto",
+        sequential_image_generation_options=SequentialImageGenerationOptions(max_images=4),
+        response_format="url",
+        watermark=False
+    )
+    # print(images_response.data[0].url)
+    #遍历所有图片数据，增加数字后缀
+    for i, image in enumerate(images_response.data):
+        print(f"skuid: {goods_id}, title: {goods_name}, URL: {image.url}, Size: {image.size}")
+        # 时间戳
+        timestamp = int(time.time())
+        image_response = requests.get(image.url)
+        with open(f"create_txt/海报外宣/xc_{goods_id}_{i}_{timestamp}.jpeg", "wb") as f:
+            f.write(image_response.content)
+   
+    # url = "https://api.evolink.ai/v1/images/generations"
 
-origin_prompt_text = origin_prompt_text.replace("{options}", options)
-origin_prompt_text = origin_prompt_text.replace("{corp_name}", corp_name)
-origin_prompt_text = origin_prompt_text.replace("{goods_name}", goods_name)
-origin_prompt_text = origin_prompt_text.replace("{sell_point}", sell_point)
-origin_prompt_text = origin_prompt_text.replace("{price}", str(price))
+    # payload = {
+    #     "model": "doubao-seedream-4.0",
+    #     "prompt": origin_prompt_text,
+    #     "size": "4K",
+    # }
+    # headers = {
+    #     "Authorization": "",
+    #     "Content-Type": "application/json"
+    # }
 
-print(origin_prompt_text)
+    # response = requests.post(url, json=payload, headers=headers)
+
+    # print("----开始生成----\n",response.json())
+    # # task_id = "ta"
+    # task_id = response.json()['id']
+    # complete = False
+    # while not complete:
+    #     url = f"https://api.evolink.ai/v1/tasks/{task_id}"
+    #     headers = {"Authorization": ""}
+
+    #     response = requests.get(url, headers=headers)
+        
+    #     if response.json()['status'] == 'completed':
+    #         print("----生成完成----\n",response.json())
+    #         complete = True
+    #         break
+    #     time.sleep(1)
+    # print("----返回链接----\n",response.json()['results'])
+
+    # for i, image in enumerate(response.json()['results']):
+    #     print(f"skuid: {goods_id}, title: {goods_name}, URL: {image}")
+    #     image_response = requests.get(image)
+    #     timestamp = int(time.time())
+    #     with open(f"create_txt/海报外宣/xc_{goods_id}_{i}_{timestamp}.jpeg", "wb") as f:
+    #         f.write(image_response.content)
+
+# 根据提示词修改

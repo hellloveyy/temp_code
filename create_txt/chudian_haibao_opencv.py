@@ -1,4 +1,4 @@
-"""海报方块检测工具；提供可复用方法并支持命令行验证。"""
+"""海报方块检测工具；支持二维码或纯色标记的定位并提供命令行验证。"""
 from __future__ import annotations
 
 import argparse
@@ -9,7 +9,7 @@ from typing import Iterable, List, Optional, Tuple, Union
 import cv2
 import numpy as np
 
-DEFAULT_IMAGE = "create_txt/海报外宣/《嗨体熊猫针》.jpeg"
+DEFAULT_IMAGE = "create_txt/海报外宣/xc_3633_0_1760588418.jpeg"
 ImageInput = Union[str, Path, np.ndarray]
 
 
@@ -41,7 +41,7 @@ class Square:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="检测白色正方形标记并输出最靠左下的方块坐标"
+        description="检测海报中的正方形标记 (支持二维码或纯色块) 并输出最靠左下方块坐标"
     )
     parser.add_argument(
         "--image",
@@ -160,6 +160,72 @@ def find_square_contours(
     return squares
 
 
+def _order_points(points: np.ndarray) -> np.ndarray:
+    """按 top-left, top-right, bottom-right, bottom-left 的顺序返回四个顶点。"""
+
+    pts = np.asarray(points, dtype=float).reshape(-1, 2)
+    if pts.shape[0] < 4:
+        raise ValueError("检测点数量不足以组成方形")
+
+    summed = pts.sum(axis=1)
+    diff = np.diff(pts, axis=1).ravel()
+
+    ordered = np.empty((4, 2), dtype=int)
+    ordered[0] = np.round(pts[np.argmin(summed)]).astype(int)  # top-left
+    ordered[2] = np.round(pts[np.argmax(summed)]).astype(int)  # bottom-right
+    ordered[1] = np.round(pts[np.argmin(diff)]).astype(int)  # top-right
+    ordered[3] = np.round(pts[np.argmax(diff)]).astype(int)  # bottom-left
+    return ordered
+
+
+def detect_qr_squares(image: np.ndarray) -> List[Square]:
+    """尝试通过 OpenCV 的二维码检测器定位正方形二维码。"""
+
+    detector = cv2.QRCodeDetector()
+    squares: List[Square] = []
+
+    # detectMulti 可在较新版本中一次性获取多个二维码
+    detect_multi = getattr(detector, "detectMulti", None)
+    if callable(detect_multi):
+        try:
+            has_qr, points = detect_multi(image)
+        except TypeError:
+            # 部分 OpenCV 版本 detectMulti 签名不同，忽略异常并退回单个检测
+            has_qr = False
+            points = None
+        if has_qr and points is not None:
+            for quad in np.asarray(points):
+                ordered = _order_points(quad)
+                area = float(abs(cv2.contourArea(ordered.astype(np.float32))))
+                squares.append(
+                    Square(
+                        top_left=tuple(ordered[0]),
+                        top_right=tuple(ordered[1]),
+                        bottom_right=tuple(ordered[2]),
+                        bottom_left=tuple(ordered[3]),
+                        contour_area=area,
+                    )
+                )
+
+    if squares:
+        return squares
+
+    has_qr, points = detector.detect(image)
+    if not has_qr or points is None:
+        return []
+
+    ordered = _order_points(points)
+    area = float(abs(cv2.contourArea(ordered.astype(np.float32))))
+    square = Square(
+        top_left=tuple(ordered[0]),
+        top_right=tuple(ordered[1]),
+        bottom_right=tuple(ordered[2]),
+        bottom_left=tuple(ordered[3]),
+        contour_area=area,
+    )
+    return [square]
+
+
 def select_bottom_left_square(squares: Iterable[Square]) -> Square:
     return max(
         squares,
@@ -210,9 +276,16 @@ def detect_bottom_left_square(
     min_area: float = 200.0,
     square_tolerance: float = 0.1,
 ) -> Optional[Square]:
-    """对外公开的方法: 输入图片或路径, 返回最靠左下方块坐标。"""
+    """对外公开的方法: 输入图片或路径, 返回最靠左下方块坐标。
+
+    优先尝试二维码检测, 未命中时退回轮廓法。
+    """
 
     source = load_image(image)
+    qr_squares = detect_qr_squares(source)
+    if qr_squares:
+        return select_bottom_left_square(qr_squares)
+
     binary = preprocess(source, threshold, invert, blur_kernel)
     squares = find_square_contours(binary, min_area, square_tolerance)
     if not squares:
@@ -232,10 +305,15 @@ def cli_main() -> None:
     print(f"已加载图片: {args.image}")
     print(f"图片尺寸: {source.shape[1]}x{source.shape[0]}")
 
-    binary = preprocess(source, args.threshold, args.invert, args.blur_kernel)
-    squares = find_square_contours(binary, args.min_area, args.square_tolerance)
+    qr_squares = detect_qr_squares(source)
+
+    if qr_squares:
+        squares = qr_squares
+    else:
+        binary = preprocess(source, args.threshold, args.invert, args.blur_kernel)
+        squares = find_square_contours(binary, args.min_area, args.square_tolerance)
     if not squares:
-        print("未检测到正方形标记, 请调整阈值或容差.")
+        print("未检测到正方形标记, 请确认二维码是否清晰或调整阈值/容差.")
         return
 
     target = select_bottom_left_square(squares)
@@ -253,8 +331,8 @@ def cli_main() -> None:
         cv2.imwrite(str(args.save_overlay), annotated)
         print(f"已保存标注图片: {args.save_overlay}")
 
-    if args.show:
-        maybe_show(annotated, args.window_scale)
+    # if args.show:
+    maybe_show(annotated, args.window_scale)
 
 
 if __name__ == "__main__":

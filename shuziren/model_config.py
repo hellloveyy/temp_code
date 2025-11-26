@@ -152,5 +152,12 @@ Config_model = {
             "url": "https://api.evolink.ai/v1/images/generations",
             "api_key": "",
         }
-    }
+    },
+    "t8":{
+        "gemini-3-pro-image-preview":{
+            "model_name" : "gemini-3-pro-image-preview",
+            "url": "https://ai.t8star.cn/v1/chat/completions",
+            "api_key": "",
+        },
+    },
 }

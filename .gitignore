@@ -3,3 +3,6 @@
 path
 venv
 .env
+node_modules
+shuziren/output/
+3DDFA-V3/

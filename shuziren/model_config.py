@@ -160,4 +160,11 @@ Config_model = {
             "api_key": "",
         },
     },
+    "tuzi":{
+        "gpt-4o-image":{
+            "model_name" : "gpt-4o-image",
+            "url": "https://api.tuzi.ai/v1/images/generations",
+            "api_key": "",
+        },
+    },
 }

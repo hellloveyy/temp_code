@@ -6,8 +6,8 @@
 - 使用已安装 torch 的 Python（建议 3.10/3.11 + CPU 版 torch>=1.12）。
 
 运行示例：
-/Users/lizhihua/.venvs/py312/bin/python "shuziren/drew_face_3DDFA.py" \                                
-  --repo /Users/lizhihua/Downloads/temp_code/3DDFA-V3 \
+/Users/lizhihua/.venvs/py312/bin/python \"shuziren/drew_face_3DDFA.py\" \\                                
+ --repo /Users/lizhihua/Downloads/temp_code/3DDFA-V3 \
   --python-bin /Users/lizhihua/.venvs/py312/bin/python \
   --device cpu
 脚本会：
@@ -18,6 +18,7 @@
    - 用户1-2_3ddfa_landmarks.png      （侧面点位可视化）
    - 用户1_3d_face.obj                （提取纹理的 3D 面部模型）
    - 用户1.npy / 用户1-2.npy          （原始点位/分割等 numpy 数据）
+4) 如果检测到侧脸点位分布异常，会自动用备用检测器（默认 mtcnn）重跑一次，仅替换侧脸结果。
 """
 
 from __future__ import annotations
@@ -144,7 +145,8 @@ def landmark_quality(npy_path: Path, image_path: Path) -> float:
   if lm is None:
     return 0.0
 
-  width, height = Image.open(image_path).size
+  with Image.open(image_path) as img:
+    width, height = img.size
   xs, ys = lm[:, 0], lm[:, 1]
   inside_ratio = ((xs >= 0) & (xs <= width - 1) & (ys >= 0) & (ys <= height - 1)).mean()
 
@@ -183,15 +185,19 @@ def maybe_retry_profile(
       f"⚠️ 侧脸质量低于阈值 {args.profile_quality_threshold:.2f}，"
       f"使用 {args.profile_fallback_detector} 重跑…"
   )
-  run_3ddfa(
-      repo_dir=args.repo,
-      python_bin=args.python_bin,
-      input_dir=staging_dir,
-      save_dir=retry_root,
-      device=args.device,
-      backbone=args.backbone,
-      detector=args.profile_fallback_detector,
-  )
+  try:
+    run_3ddfa(
+        repo_dir=args.repo,
+        python_bin=args.python_bin,
+        input_dir=staging_dir,
+        save_dir=retry_root,
+        device=args.device,
+        backbone=args.backbone,
+        detector=args.profile_fallback_detector,
+    )
+  except subprocess.CalledProcessError as exc:
+    print(f"⚠️ 备用检测运行失败，保留初次结果：{exc}")
+    return raw_output
 
   retry_npy = retry_root / profile_stem / f"{profile_stem}.npy"
   retry_score = landmark_quality(retry_npy, args.profile_image)

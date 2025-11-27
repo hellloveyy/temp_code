@@ -33,7 +33,8 @@ payload = {
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/20251118-114523.jpg"] # 用户 2 侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/20251118-111936.jpg"] # 用户 1 侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B76-2.jpg"] # 用户 6 侧
-    "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B77-2.jpg"] # 用户 7 侧
+    # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B77-2.jpg"] # 用户 7 侧
+    "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B74-2.jpg"] # 用户 4 侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/20251113-193839.jpg"] # 卡西侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/20251113-193829.jpg"] # 卡西正
 }

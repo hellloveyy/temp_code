@@ -1,0 +1,55 @@
+from openai import OpenAI
+from pathlib import Path
+import base64
+client = OpenAI(
+  base_url="https://openrouter.ai/api/v1",
+  api_key="",
+)
+
+base_dir = Path(__file__).resolve().parent
+md_path = base_dir / "三阶光影美学.md"
+with md_path.open("r", encoding="utf-8") as file:
+   prompt_text = file.read()
+
+
+def encode_image(filename: str) -> str:
+    image_path = base_dir / filename
+    with image_path.open("rb") as img:
+        data = base64.b64encode(img.read()).decode("utf-8")
+    return f"data:image/jpeg;base64,{data}"
+
+# First API call with reasoning
+response = client.chat.completions.create(
+  model="openai/gpt-5.1",
+  messages=[
+            {
+                "role": "system",
+                "content": prompt_text
+            },
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "请根据正面与侧面90°照片做美学分析。"
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": encode_image("用户4.jpg")
+                        }
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": encode_image("用户4-2.jpg")
+                        }
+                    }
+                ]
+            }
+        ],
+  extra_body={"reasoning": {"enabled": True}}
+)
+
+# Extract and print the assistant message with reasoning details
+print(response.choices[0].message.content)

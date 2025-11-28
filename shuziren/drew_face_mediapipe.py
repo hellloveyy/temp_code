@@ -10,21 +10,21 @@ import numpy as np
 import matplotlib.pyplot as plt
 import cv2
 import math
-
+import time
 try:
   from PIL import Image, ImageOps
 except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户9.jpg"
+IMAGE_PATH = "shuziren/用户4.jpg"
 OUTPUT_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_annotated.jpg" # 全面部关键点图
 EYE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_eyes.jpg" # 眼部截图
 CROSS_LINES_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_cross_lines.jpg" # 对称十字线
 THREE_TING_FIVE_EYE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_three_ting_five_eye.jpg" # 三庭五眼
 NOSE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_nose.jpg" # 鼻部截图
 LIPS_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_lips.jpg" # 唇部截图
-LIGHT_SHADOW_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_light_shadow.jpg" # 光影美学
+LIGHT_SHADOW_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_" + time.strftime("%Y%m%d%H%M%S") +"_light_shadow.jpg" # 光影美学
 
 # 通过症状判断要绘制的线条，以动图的形式，显示-隐藏切换
 
@@ -83,6 +83,32 @@ def resolve_pixel_point(face_landmarks, point_spec, w, h):
   if lm is None:
     return None
   return (int(lm.x * w), int(lm.y * h))
+
+
+def smooth_polyline(points, iterations=2, closed=False):
+  """Chaikin 式平滑，支持开闭合折线，用于自定义点位的柔化。"""
+  pts = np.asarray(points, dtype=np.float32)
+  if len(pts) < 3 or iterations <= 0:
+    return pts.astype(np.int32)
+
+  for _ in range(iterations):
+    new_pts = []
+    n = len(pts)
+    if not closed:
+      new_pts.append(pts[0])
+      for i in range(n - 1):
+        p0, p1 = pts[i], pts[i + 1]
+        new_pts.append(0.75 * p0 + 0.25 * p1)
+        new_pts.append(0.25 * p0 + 0.75 * p1)
+      new_pts.append(pts[-1])
+    else:
+      for i in range(n):
+        p0, p1 = pts[i], pts[(i + 1) % n]
+        new_pts.append(0.75 * p0 + 0.25 * p1)
+        new_pts.append(0.25 * p0 + 0.75 * p1)
+    pts = np.array(new_pts, dtype=np.float32)
+
+  return pts.astype(np.int32)
 
 
 def crop_face_region(rgb_image, padding_ratio=0.25, top_extra_ratio=0.2, min_crop_size=256):
@@ -280,7 +306,7 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
   line_scale = max(1, int(max(annotated_image.shape[:2]) / 4000))
   print("line_scale: ", line_scale)
   point_spec = solutions.drawing_utils.DrawingSpec(color=(0, 255, 0), thickness=line_scale, circle_radius=line_scale)
-  # 网格
+  # 网格 RGB =》 BGR
   tessellation_spec = solutions.drawing_utils.DrawingSpec(color=(255, 255, 0), thickness=line_scale, circle_radius=line_scale)
   # 轮廓
   # contour_spec = solutions.drawing_utils.DrawingSpec(color=(255, 0, 255), thickness=line_scale, circle_radius=line_scale)
@@ -293,25 +319,30 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
         #     "name": "左侧法令纹",
         #     "indices": [49, 129, 203, 206, 216],
         #     "thickness": thick_line, 
-        #     "is_closed": False
+        #     "is_closed": False,
+        #     "smooth": True,      # 开启平滑
+        #     "smooth_iter": 2     # 平滑迭代次数，可选
         # },
         # {
         #     "name": "右侧法令纹",
         #     "indices": [331, 358, 423, 426, 436],
         #     "thickness": thick_line,
-        #     "is_closed": False
+        #     "is_closed": False,
+        #     "smooth": True
         # },
         # {
         #     "name": "左侧眼袋",
         #     "indices": [31, 228, 229, 119, 120, 121, 128, 245, 244, 243, 112, 26, 22, 23, 24, 110, 25, 130, 226, 35, 31],
         #     "thickness": thin_line,
-        #     "is_closed": True
+        #     "is_closed": True,
+        #     "smooth": True
         # },
         # {
         #     "name": "右侧眼袋",
         #     "indices": [464, 465, 357, 350, 349, 348, 449, 448, 261, 265, 446, 255, 339, 254, 253, 252, 256, 341, 463, 464],
         #     "thickness": thin_line,
-        #     "is_closed": True
+        #     "is_closed": True,
+        #     "smooth": True
         # }
   ]
 
@@ -338,15 +369,34 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
     for feature in custom_features:
         points = []
         for index in feature["indices"]:
-            pt = resolve_pixel_point(face_landmarks, index, w, h)
-            if pt is None:
-                continue
-            x, y = pt
-            points.append([x, y])
+          pt = resolve_pixel_point(face_landmarks, index, w, h)
+          if pt is None:
+            continue
+          points.append([pt[0], pt[1]])
+
         if len(points) >= 2:
-            points_np = np.array(points, dtype=np.int32)
-            # 使用红色 (0, 0, 255) 绘制自定义线条
-            cv2.polylines(annotated_image, [points_np], feature["is_closed"], (0, 0, 255), feature["thickness"])
+          # 去掉重复点，避免平滑时产生零长度片段。
+          compact_points = [points[0]]
+          for p in points[1:]:
+            if p != compact_points[-1]:
+              compact_points.append(p)
+
+          points_np = np.array(compact_points, dtype=np.int32)
+          if feature.get("smooth", False):
+            points_np = smooth_polyline(
+              points_np,
+              iterations=feature.get("smooth_iter", 2),
+              closed=feature.get("is_closed", False)
+            )
+
+          # 使用红色 (0, 0, 255) 绘制自定义线条
+          cv2.polylines(
+            annotated_image,
+            [points_np],
+            feature.get("is_closed", False),
+            (0, 0, 255),
+            feature["thickness"]
+          )
 
     # 绘制当前人脸的关键点。
     face_landmarks_proto = landmark_pb2.NormalizedLandmarkList()
@@ -501,10 +551,30 @@ def extract_light_shadow(rgb_image, detection_result, output_path):
       return None
     return np.array(pts, dtype=np.int32).reshape(-1, 1, 2)
 
+  def smooth_contour(pts, radius, sigma):
+    """Round sharp corners by blurring a binary mask and re-extracting the contour."""
+    mask = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(mask, [pts], 255)
+    k = max(1, radius * 2 + 1)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    mask = cv2.dilate(mask, kernel)
+    mask = cv2.erode(mask, kernel)
+    if sigma > 0:
+      mask = cv2.GaussianBlur(mask, (0, 0), sigma)
+    _, mask = cv2.threshold(mask, 32, 255, cv2.THRESH_BINARY)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+      return None
+    cnt = max(contours, key=cv2.contourArea)
+    return cnt.reshape(-1, 1, 2)
+
   def draw_region(indices, fill_color, edge_color, alpha):
     pts = to_points(indices)
     if pts is None:
       return
+    smoothed = smooth_contour(pts, radius=line_scale * 1, sigma=line_scale * 1)
+    if smoothed is not None:
+      pts = smoothed
     overlay = annotated_image.copy()
     cv2.fillPoly(overlay, [pts], fill_color)
     cv2.addWeighted(overlay, alpha, annotated_image, 1 - alpha, 0, annotated_image)
@@ -551,7 +621,7 @@ def extract_light_shadow(rgb_image, detection_result, output_path):
     "alpha": 0.12
   }
 
-  t_zone_indices = [105,66,55,193,122,196,3,51,45,1,275,281,248,419,351,417,285,296,334,299,10,69,105]
+  t_zone_indices = ["105-66-0.5",66,107,193,122,196,3,51,45,1,275,281,248,419,351,417,336,296,334,299,"10-151-0.3","109-108-0.5",69,"69-105-0.5"]
   cheek_left = [117,50,205,36,47,128,233,232,231,230,229,117]
   cheek_right = [346,280,425,266,277,357,453,452,451,450,449,346]
   upper_lip = [0,37,11,267,0]
@@ -673,7 +743,7 @@ image = mp_image or mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
 detection_result = detector.detect(image)
 
 # 步骤 5：处理检测结果（此处为将其可视化）。
-annotated_image = draw_landmarks_on_image(rgb_image, detection_result, True)
+annotated_image = draw_landmarks_on_image(rgb_image, detection_result, False)
 
 if cv2.imwrite(OUTPUT_IMAGE_PATH, annotated_image):
   print(f"处理后的图片已保存到: {OUTPUT_IMAGE_PATH}")
@@ -695,7 +765,7 @@ if draw_three_ting_five_eye_lines(rgb_image, detection_result, THREE_TING_FIVE_E
 else:
   print("⚠️ 三庭五眼提取失败：未检测到可用的三庭五眼区域")
 
-if extract_light_shadow(rgb_image, detection_result, LIGHT_SHADOW_IMAGE_PATH):
-  print(f"光影美学图已保存到: {LIGHT_SHADOW_IMAGE_PATH}")
-else:
-  print("⚠️ 光影美学提取失败：未检测到可用的光影美学区域")
+# if extract_light_shadow(rgb_image, detection_result, LIGHT_SHADOW_IMAGE_PATH):
+  # print(f"光影美学图已保存到: {LIGHT_SHADOW_IMAGE_PATH}")
+# else:
+  # print("⚠️ 光影美学提取失败：未检测到可用的光影美学区域")

@@ -1,230 +1,840 @@
+import os
+import re
+
 import cv2
 import mediapipe as mp
+from mediapipe.framework.formats import landmark_pb2
 import numpy as np
+import math
+from mediapipe.tasks import python
+from mediapipe.tasks.python import vision
 
-# 初始化：FaceMesh 主检测 + SelfieSegmentation 抠人体，FaceDetection 兜底
-mp_face_mesh = mp.solutions.face_mesh
-mp_selfie_segmentation = mp.solutions.selfie_segmentation
-mp_face_detection = mp.solutions.face_detection
-face_mesh = mp_face_mesh.FaceMesh(static_image_mode=True, max_num_faces=1, refine_landmarks=True)
-segmentation = mp_selfie_segmentation.SelfieSegmentation(model_selection=1)
-face_detection = mp_face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.3)
+try:
+  from PIL import Image, ImageOps
+except ImportError:
+  Image = None
+  ImageOps = None
 
-FACE_OVAL_INDICES = [
-    10, 338, 297, 332, 284, 251, 389, 356, 454, 323,
-    361, 288, 397, 365, 379, 378, 400, 377, 152, 148,
-    176, 149, 150, 136, 172, 58, 132, 93, 234, 127,
-    162, 21, 54, 103, 67, 109, 10,
+IMAGE_PATH = "shuziren/用户6.jpg"
+ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
+
+# 光区-T区闭合关键点 
+T_ZONE_INDICES = [66, 107, "55-9-0.5", "8-55-0.3", '45-220-0.3', 1, '275-440-0.3',"8-285-0.3","285-9-0.5", 336, 296, "334-296-0.25","334-299-0.25", "10-151-0.3", "105-69-0.25","105-66-0.25"]
+# 每个子项: [[起点, 终点], 弧度系数, 方向]。方向>0 沿起点->终点向右手法线偏移，<0 向左偏移。
+T_ZONE_INDICES_SPECIAL = [
+    [["10-151-0.3", "105-69-0.25"], 0.2, 1],
+    [["105-69-0.25","105-66-0.25"], 0.2, 1],
+    [['45-220-0.3',1],0.5,1],
+    [[1,'275-440-0.3'],0.5,1],
+    [["334-296-0.25","334-299-0.25"],0.2,1],
+    [["334-299-0.25", "10-151-0.3"],0.2,1],
+    [["8-55-0.3", '45-220-0.3'],0.06,-1],
+    [['275-440-0.3',"8-285-0.3"],0.06,-1],
+]
+ 
+# 光区-双颊闭合关键点1 [117,50,205,36,47,128,233,232,231,230,229,117] 
+# DOUBLE_CHEEK_LEFT_INDICES = [36,128,233,232,228,"31-111-0.3",50] # 旧版
+# DOUBLE_CHEEK_LEFT_INDICES_SPECIAL = [
+#     [[128,233],0.5,1],
+#     [[228,"31-111-0.3"],0.3,1],
+#     [["31-111-0.3",50],0.3,1],
+#     [[50,36],0.5,1],
+#     [[36,128],0.07,1],
+#     [[232,228],0.3,-1],
+# ]
+DOUBLE_CHEEK_LEFT_INDICES = [36,128,233,232,229,"228-117-0.4","50-101-0.2"]
+DOUBLE_CHEEK_LEFT_INDICES_SPECIAL = [
+    [[128,233],0.5,1],
+    [[229,"228-117-0.4"],0.2,1],
+    [["228-117-0.4","50-101-0.2"],0.3,1],
+    [["50-101-0.2",36],0.5,1],
+    [[36,128],0.07,1],
+    [[232,229],0.3,-1],
+    
+]
+# 光区-双颊闭合关键点2 [346,280,425,266,277,357,453,452,451,450,449,346]  
+# DOUBLE_CHEEK_RIGHT_INDICES = [266,357,453,452,448,"261-340-0.3",280]
+# DOUBLE_CHEEK_RIGHT_INDICES_SPECIAL = [
+#     [[357,453],0.5,-1],
+#     [[280,266],0.5,-1],
+#     [[266,357],0.07,-1],
+#     [[448,"261-340-0.3"],0.3,-1],
+#     [["261-340-0.3",280],0.3,-1],
+#     [[452,448],0.3,1],
+# ]
+DOUBLE_CHEEK_RIGHT_INDICES = [266,357,453,452,449,"448-346-0.4","280-330-0.2"]
+DOUBLE_CHEEK_RIGHT_INDICES_SPECIAL = [
+    [[357,453],0.5,-1],
+    [["280-330-0.2",266],0.5,-1],
+    [[266,357],0.07,-1],
+    [[449,"448-346-0.4"],0.2,-1],
+    [["448-346-0.4","280-330-0.2"],0.3,-1],
+    [[452,449],0.3,1],
+]
+# 光区-上唇闭合关键点 [0,37,11,267,0]
+UPPER_LIP_INDICES = [0,37,11,267]
+UPPER_LIP_INDICES_SPECIAL = [
+    [[11,37],0.2,-1],
+    [[11,267],0.2,1],
+    [[0,37],0.1,1],
+    [[0,267],0.1,-1],
+]
+# 光区-下唇闭合关键点 [179,180,85,16,315,404,403,316,15,86,179]
+LOWER_LIP_INDICES = [179,180,404,403,316,15,86]
+LOWER_LIP_INDICES_SPECIAL = [
+    [[179,180],0.6,1],
+    [[404,180],0.3,-1],
+    [[404,403],0.6,1],
+]
+# 光区-颏部闭合关键点 [32,201,200,421,262,175,32]
+CHIN_INDICES = ["32-208-0.4",201,421,"262-428-0.4","175-152-0.5"]
+CHIN_INDICES_SPECIAL = [
+    [["32-208-0.4",201],0.2,-1],
+    [[421,201],0.1,1],
+    [[421,"262-428-0.4"],0.2,-1],
+    [["175-152-0.5","262-428-0.4"],0.3,1],
+    [["175-152-0.5","32-208-0.4"],0.3,-1],
 ]
 
-def draw_face_outline_fallback(image, landmarks, w, h, nose_pt, chin_pt, bbox=None):
-    """当分割/点位失败时，至少给出可视化兜底（脸部轮廓或检测框）。"""
-    vis = image.copy()
-    if landmarks is not None:
-        oval_pts = []
-        for idx in FACE_OVAL_INDICES:
-            lm = landmarks[idx]
-            oval_pts.append([int(lm.x * w), int(lm.y * h)])
-        oval_arr = np.array(oval_pts, dtype=np.int32).reshape(-1, 1, 2)
-        cv2.polylines(vis, [oval_arr], True, (0, 0, 255), 3)
-    elif bbox is not None:
-        x1, y1, x2, y2 = bbox
-        cv2.rectangle(vis, (x1, y1), (x2, y2), (0, 0, 255), 3)
-    cv2.circle(vis, nose_pt, 5, (255, 0, 0), -1)
-    cv2.circle(vis, chin_pt, 5, (255, 0, 0), -1)
-    return vis
+# 内轮廓线 [69,105,63,46,124,35,31-111-0.4,118-117-0.3,50,207,212-214-0.5,202,204,32,208,152,428,262,424,422,432-434-0.5,427,280,347-346-0.3,346-261-0.4,265,353,276,293,334,299,338,10,109]
+INNER_CONTOUR_INDICES = ["10-151-0.28", "105-104-0.1",63,111,"187-205-0.4","212-214-0.5", 152 ,"434-432-0.5","411-425-0.4",340,293, "334-333-0.1"]
+INNER_CONTOUR_INDICES_SPECIAL = [
+    # 顶部左右
+    [["10-151-0.28","105-104-0.1"],0.22,1],
+    [["10-151-0.28","334-333-0.1"],0.22,-1],
 
-def get_profile_line(image):
-    h, w, _ = image.shape
-    rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    # 眼部左右大弧线
+    [[63,111],0.35,1],
+    [[340,293],0.35,1],
 
-    # 1) 获取关键点 (为了定上下界限)，优先 FaceMesh，其次 FaceDetection
-    mesh_results = face_mesh.process(rgb_image)
-    landmarks = None
-    nose_pt = chin_pt = None
-    bbox_px = None
-    if not mesh_results.multi_face_landmarks:
-        det_results = face_detection.process(rgb_image)
-        if det_results.detections:
-            print("FaceMesh 未检测到，使用 FaceDetection 兜底")
-            det = det_results.detections[0]
-            bbox = det.location_data.relative_bounding_box
-            bbox_px = (
-                int(bbox.xmin * w),
-                int(bbox.ymin * h),
-                int((bbox.xmin + bbox.width) * w),
-                int((bbox.ymin + bbox.height) * h),
-            )
-            # keypoints: 0右眼 1左眼 2鼻尖 3嘴中心 4右耳 5左耳
-            nose_kp = det.location_data.relative_keypoints[2]
-            nose_pt = (int(nose_kp.x * w), int(nose_kp.y * h))
-            # 用框底部近似下巴
-            chin_y = min(h - 1, int((bbox.ymin + bbox.height * 0.98) * h))
-            chin_x = int((bbox.xmin + bbox.width / 2) * w)
-            chin_pt = (chin_x, chin_y)
-        else:
-            print("FaceMesh 和 FaceDetection 均未检测到人脸，返回原图")
-            return image
+    # 脸部左右微弧线
+    [[111,"187-205-0.4"],0.08,-1],
+
+    [["434-432-0.5","411-425-0.4"],0.08,1],
+    [["411-425-0.4",340],0.09,-1],
+    
+    # 下巴左右弧线
+    [["212-214-0.5",152],0.3,1],
+    [[152,"434-432-0.5"],0.3,1],
+]
+
+# 内外轮廓交界线 [10-151-0.5,69,63,70,111,187,214,210,211,32,152,262,431,430,434,411,346,300,293,299,10-151-0.5]
+INNER_CONTOUR_EDGE_INDICES = []
+INNER_CONTOUR_EDGE_INDICES_SPECIAL = [
+  
+]
+
+# 外轮廓线 [10,104,71,116,147,213,135,169,152,431,430,416,352,372,300,333,10]
+OUTER_CONTOUR_INDICES = ["500-10-0.35","34-156-0.3","187-123-0.3","214-192-0.5",152,"434-416-0.5","411-352-0.3","264-383-0.3"]
+OUTER_CONTOUR_INDICES_SPECIAL = [
+    # 顶部-左眼
+    [["500-10-0.35","34-156-0.3"],0.4,1],
+    # 右眼-顶部
+    [["264-383-0.3","500-10-0.35"],0.4,1],
+
+    # 左眼角-左脸
+    [["34-156-0.3","187-123-0.3"],0.1,1],
+    # 有脸-右眼角
+    [["411-352-0.3","264-383-0.3"],0.05,1],
+
+    # 左脸-左嘴角
+    [["187-123-0.3","214-192-0.5"],0.05,-1],
+    # 右嘴角-右脸
+    [["434-416-0.5","411-352-0.3"],0.05,1],
+
+    # 左嘴角-下巴
+    [["214-192-0.5",152],0.32,1],
+    # 下巴-右嘴角
+    [[152,"434-416-0.5"],0.32,1],
+]
+
+# 最外阴影线
+OUTER_SHADOW_INDICES = [500,501,503,505,21,162]
+OUTER_SHADOW_INDICES_SPECIAL = [
+    
+]
+
+REGION_CONFIGS = {
+    "T_ZONE": {
+        "indices": T_ZONE_INDICES,
+        "special": T_ZONE_INDICES_SPECIAL,
+    },
+    "DOUBLE_CHEEK_LEFT": {
+        "indices": DOUBLE_CHEEK_LEFT_INDICES,
+        "special": DOUBLE_CHEEK_LEFT_INDICES_SPECIAL,
+    },
+    "DOUBLE_CHEEK_RIGHT": {
+        "indices": DOUBLE_CHEEK_RIGHT_INDICES,
+        "special": DOUBLE_CHEEK_RIGHT_INDICES_SPECIAL,
+    },
+    "UPPER_LIP": {
+        "indices": UPPER_LIP_INDICES,
+        "special": UPPER_LIP_INDICES_SPECIAL,
+    },
+    "LOWER_LIP": {
+        "indices": LOWER_LIP_INDICES,
+        "special": LOWER_LIP_INDICES_SPECIAL,
+    },
+    "CHIN": {
+        "indices": CHIN_INDICES,
+        "special": CHIN_INDICES_SPECIAL,
+    },
+    "INNER_CONTOUR": {
+        "indices": INNER_CONTOUR_INDICES,
+        "special": INNER_CONTOUR_INDICES_SPECIAL,
+        "color": (255, 255, 255),
+        "fill_alpha": 0.0,
+    },
+    "INNER_CONTOUR_EDGE": {
+        "indices": INNER_CONTOUR_EDGE_INDICES,
+        "special": INNER_CONTOUR_EDGE_INDICES_SPECIAL,
+        "color": (255, 255, 255),
+        "fill_alpha": 0.0,
+    },
+    "OUTER_CONTOUR": {
+        "indices": OUTER_CONTOUR_INDICES,
+        "special": OUTER_CONTOUR_INDICES_SPECIAL,
+        "color": (255, 255, 255),
+        "fill_alpha": 0.0,
+    }, 
+    "OUTER_SHADOW": {
+        "indices": OUTER_SHADOW_INDICES,
+        "special": OUTER_SHADOW_INDICES_SPECIAL,
+        "color": (0, 0, 0),
+        "fill_alpha": 0.5,
+    },
+}
+
+REGIONS_TO_DRAW = [
+    "T_ZONE",
+    "DOUBLE_CHEEK_LEFT",
+    "DOUBLE_CHEEK_RIGHT",
+    "UPPER_LIP",
+    "LOWER_LIP",
+    "CHIN",
+    "INNER_CONTOUR", 
+    "INNER_CONTOUR_EDGE",
+    "OUTER_CONTOUR",
+    "OUTER_SHADOW",
+]
+
+CUSTOM_POINT_PATTERN = re.compile(r"^(\d+)\s*-\s*(\d+)\s*-\s*([0-9]*\.?[0-9]+)\s*$")
+
+# 468 原始点位之外的派生点，规则：起点 -> 基准点，长度等于起点到基准点的距离。
+# 未提供方向点时，自动找“基准点下方最近”的原始点作为方向参考。
+EXTRA_LANDMARK_RULES = {
+    500: {"anchor": 10, "ref": 151},   # 示例：151 -> 10 的方向，距离等长
+    501: {"anchor": 109, "ref": 108},
+    502: {"anchor": 338, "ref": 337},
+    503: {"anchor": 67, "ref": 69},
+    504: {"anchor": 297, "ref": 299},
+    505: {"anchor": 103, "ref": 104},
+    506: {"anchor": 332, "ref": 333},
+}
+
+
+def _normalize_point_spec(point_spec):
+  """Normalize point spec to a comparable string key."""
+  if isinstance(point_spec, str):
+    return point_spec.strip()
+  if isinstance(point_spec, (int, np.integer)):
+    return str(int(point_spec))
+  return str(point_spec)
+
+
+def _find_nearest_lower_idx(face_landmarks, anchor_idx):
+  """Find the closest landmark below anchor_idx (y 更大视为下方）。"""
+  if face_landmarks is None or anchor_idx is None:
+    return None
+
+  try:
+    anchor = face_landmarks[int(anchor_idx)]
+  except (IndexError, TypeError, ValueError):
+    return None
+
+  best_idx = None
+  best_dist_sq = None
+  for idx, lm in enumerate(face_landmarks):
+    if idx == anchor_idx:
+      continue
+    dy = lm.y - anchor.y
+    if dy <= 0:
+      continue  # 只考虑 anchor 下方的点
+    dx = lm.x - anchor.x
+    dist_sq = dx * dx + dy * dy
+    if best_dist_sq is None or dist_sq < best_dist_sq:
+      best_dist_sq = dist_sq
+      best_idx = idx
+
+  # 若不存在下方点（极端情况），退回到最近点
+  if best_idx is None:
+    best_idx = min(
+        (i for i in range(len(face_landmarks)) if i != anchor_idx),
+        key=lambda i: (face_landmarks[i].x - anchor.x) ** 2 +
+        (face_landmarks[i].y - anchor.y) ** 2,
+        default=None)
+  return best_idx
+
+
+def _mirror_landmark(anchor_lm, ref_lm):
+  """沿 ref->anchor 的方向继续等长生成新点。"""
+  if anchor_lm is None or ref_lm is None:
+    return None
+  nlm = landmark_pb2.NormalizedLandmark()
+  nlm.x = anchor_lm.x + (anchor_lm.x - ref_lm.x)
+  nlm.y = anchor_lm.y + (anchor_lm.y - ref_lm.y)
+  nlm.z = anchor_lm.z + (anchor_lm.z - ref_lm.z)
+  return nlm
+
+
+def _compute_virtual_landmark(face_landmarks, virtual_idx, rules=None):
+  """Compute a derived landmark by mirroring anchor relative to reference."""
+  rules = rules or EXTRA_LANDMARK_RULES
+  rule = rules.get(virtual_idx)
+  if not rule:
+    return None
+
+  anchor_idx = rule.get("anchor")
+  if anchor_idx is None:
+    return None
+  try:
+    anchor_idx = int(anchor_idx)
+  except (TypeError, ValueError):
+    return None
+  if anchor_idx < 0 or anchor_idx >= len(face_landmarks):
+    return None
+
+  ref_idx = rule.get("ref")
+  if ref_idx is not None:
+    try:
+      ref_idx = int(ref_idx)
+    except (TypeError, ValueError):
+      ref_idx = None
+  if ref_idx is None or ref_idx < 0 or ref_idx >= len(face_landmarks):
+    ref_idx = _find_nearest_lower_idx(face_landmarks, anchor_idx)
+
+  if ref_idx is None or ref_idx == anchor_idx:
+    return None
+
+  anchor_lm = face_landmarks[anchor_idx]
+  ref_lm = face_landmarks[ref_idx]
+  return _mirror_landmark(anchor_lm, ref_lm)
+
+
+def build_virtual_landmarks(face_landmarks, rules=None):
+  """Batch-compute all configured virtual landmarks."""
+  virtual = {}
+  if face_landmarks is None:
+    return virtual
+
+  for vid in (rules or EXTRA_LANDMARK_RULES):
+    lm = _compute_virtual_landmark(face_landmarks, vid, rules)
+    if lm is not None:
+      virtual[vid] = lm
+  return virtual
+
+
+def _parse_pair_spec(pair_spec):
+  """Extract (start, end) specs from a pair definition."""
+  if isinstance(pair_spec, (list, tuple)) and len(pair_spec) >= 2:
+    return pair_spec[0], pair_spec[1]
+
+  if isinstance(pair_spec, str):
+    separators = ("->", "|", ",", "-")
+    for sep in separators:
+      if sep in pair_spec:
+        parts = [p.strip() for p in pair_spec.split(sep) if p.strip()]
+        if sep == "-" and len(parts) != 2:
+          continue
+        if len(parts) >= 2:
+          return parts[0], parts[1]
+  return None, None
+
+
+def _parse_direction(val):
+  """Map direction hints to -1/0/1 for perpendicular offset."""
+  if isinstance(val, str):
+    key = val.strip().lower()
+    if key in ("left", "inner", "inside", "ccw", "counterclockwise", "-", "negative", "in"):
+      return -1.0
+    if key in ("right", "outer", "outside", "cw", "clockwise", "+", "positive", "out"):
+      return 1.0
+  try:
+    num = float(val)
+    if num < 0:
+      return -1.0
+    if num == 0:
+      return 0.0
+    return 1.0
+  except (TypeError, ValueError):
+    return 1.0
+
+
+def _build_special_lookup(special_rules):
+  """Build lookup: (spec_a, spec_b) -> {'curvature': float, 'direction': float}."""
+  lookup = {}
+  for rule in special_rules:
+    if not isinstance(rule, (list, tuple)):
+      continue
+
+    start_spec = end_spec = None
+    curvature = None
+    direction = 1.0
+
+    if len(rule) >= 4:
+      start_spec, end_spec, curvature, direction = rule[0], rule[1], rule[2], rule[3]
+    elif len(rule) == 3:
+      pair_spec, curvature, direction = rule
+      start_spec, end_spec = _parse_pair_spec(pair_spec)
     else:
-        landmarks = mesh_results.multi_face_landmarks[0].landmark
-        # 获取鼻尖(1) 和 下巴(152) 的坐标
-        nose_tip = landmarks[1]
-        chin = landmarks[152]
-        nose_pt = (int(nose_tip.x * w), int(nose_tip.y * h))
-        chin_pt = (int(chin.x * w), int(chin.y * h))
-    y_min = min(nose_pt[1], chin_pt[1])
-    y_max = max(nose_pt[1], chin_pt[1])
-    
-    # 2) 获取分割 Mask：阈值+形态学去噪，保留主体轮廓
-    seg_results = segmentation.process(rgb_image)
-    mask = seg_results.segmentation_mask
-    binary_mask = ((mask > 0.2) * 255).astype(np.uint8)
-    kernel = np.ones((5, 5), np.uint8)
-    binary_mask = cv2.morphologyEx(binary_mask, cv2.MORPH_CLOSE, kernel)
-    binary_mask = cv2.morphologyEx(binary_mask, cv2.MORPH_OPEN, kernel)
+      continue
 
-    # 边缘图：帮助找到“皮肤-背景”的左侧交界（Canny 边缘比分割轮廓更贴实际）
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    gray = cv2.GaussianBlur(gray, (5, 5), 0)
-    edges = cv2.Canny(gray, 40, 120)
+    if start_spec is None or end_spec is None:
+      continue
 
-    # 3) 提取最大轮廓（假设为人体）
-    contours, _ = cv2.findContours(binary_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    
-    if not contours:
-        print("未检测到人体轮廓，使用脸部轮廓兜底")
-        return draw_face_outline_fallback(image, landmarks, w, h, nose_pt, chin_pt, bbox_px)
-        
-    cnt = max(contours, key=cv2.contourArea)
-    
-    # 4) 筛选轮廓点：仅保留鼻尖-下巴高度区间
-    profile_points = []
-    for point in cnt:
-        px, py = point[0]
-        if y_min <= py <= y_max:
-            profile_points.append([px, py])
+    try:
+      curvature_val = float(curvature)
+    except (TypeError, ValueError):
+      continue
 
-    if not profile_points:
-        print("轮廓未覆盖鼻尖-下巴区间，使用脸部轮廓兜底")
-        return draw_face_outline_fallback(image, landmarks, w, h, nose_pt, chin_pt, bbox_px)
+    lookup[(_normalize_point_spec(start_spec), _normalize_point_spec(end_spec))] = {
+        "curvature": curvature_val,
+        "direction": _parse_direction(direction)
+    }
+  return lookup
 
-    profile_points = np.array(profile_points, dtype=np.int32)
-    # 朝向判定：鼻尖在下巴左侧则视为朝左，否则朝右
-    face_side = "left" if nose_pt[0] < chin_pt[0] else "right"
 
-    # 5) 将同一高度(Y)下的点归组，取靠近鼻尖一侧的极值点
-    line_pts = []
-    for y in range(y_min, y_max + 1):
-        row = profile_points[profile_points[:, 1] == y][:, 0]
-        if row.size == 0:
-            continue
-        x_val = row.max() if face_side == "right" else row.min()
-        line_pts.append([int(x_val), int(y)])
+def draw_curved_segment(image, start_pt, end_pt, curvature, direction, color, thickness):
+  """Draw a quadratic Bézier arc between two points with controllable bend."""
+  curve_pts = sample_curved_segment(start_pt, end_pt, curvature, direction)
+  if not curve_pts:
+    cv2.line(image, tuple(start_pt), tuple(end_pt), color, thickness, lineType=cv2.LINE_AA)
+    return
 
-    if len(line_pts) < 10:
-        print("提取到的侧轮廓点太少，使用脸部轮廓兜底")
-        return draw_face_outline_fallback(image, landmarks, w, h, nose_pt, chin_pt, bbox_px)
+  cv2.polylines(
+      image,
+      [np.array(curve_pts, dtype=np.int32)],
+      False,
+      color,
+      thickness,
+      lineType=cv2.LINE_AA)
 
-    line_arr = np.array(line_pts, dtype=np.int32)
 
-    # 6) 端点选择：
-    #    先在鼻尖/下巴附近行内找同侧极值；若行存在，调 delta 无效（因为 delta 仅在找不到行时才生效）。
-    #    为了“更贴脸”，额外在 y 近邻中寻找距离鼻尖/下巴最近的轮廓点进行吸附。
-    def extreme_on_closest_row(target_y, direction, max_delta):
-        """在最靠近 target_y 的可用行上，取该行的极值点。"""
-        for delta in range(0, max_delta + 1):
-            for y in (target_y - delta, target_y + delta):
-                if y < y_min or y > y_max:
-                    continue
-                row = line_arr[line_arr[:, 1] == y][:, 0]
-                if row.size == 0:
-                    continue
-                x_val = row.max() if direction == "right" else row.min()
-                return (int(x_val), int(y))
+def sample_curved_segment(start_pt, end_pt, curvature, direction):
+  """Return sampled integer points of a quadratic Bézier arc."""
+  start = np.array(start_pt, dtype=np.float32)
+  end = np.array(end_pt, dtype=np.float32)
+  vec = end - start
+  dist = float(np.linalg.norm(vec))
+
+  if dist < 1e-3 or abs(curvature) < 1e-4 or abs(direction) < 1e-4:
+    return [list(map(int, start_pt)), list(map(int, end_pt))]
+
+  perp = np.array([-vec[1], vec[0]], dtype=np.float32)
+  norm = np.linalg.norm(perp)
+  if norm == 0:
+    return [list(map(int, start_pt)), list(map(int, end_pt))]
+
+  perp /= norm
+  ctrl = (start + end) * 0.5 + perp * (dist * curvature) * np.sign(direction)
+  steps = max(10, int(dist / 6))
+  ts = np.linspace(0.0, 1.0, steps)
+  curve_pts = []
+  for t in ts:
+    pt = ((1 - t) ** 2) * start + 2 * (1 - t) * t * ctrl + (t ** 2) * end
+    curve_pts.append([int(round(pt[0])), int(round(pt[1]))])
+
+  return curve_pts
+
+
+def resolve_landmark_point(face_landmarks, point_spec, virtual_landmarks=None):
+  """Support raw indices or custom specs like '31-111-0.3' (30% from 31 toward 111)."""
+  if point_spec is None or face_landmarks is None:
+    return None
+
+  if isinstance(point_spec, (int, np.integer)):
+    idx = int(point_spec)
+    if 0 <= idx < len(face_landmarks):
+      return face_landmarks[idx]
+    if virtual_landmarks and idx in virtual_landmarks:
+      return virtual_landmarks[idx]
+    return _compute_virtual_landmark(face_landmarks, idx)
+
+  if isinstance(point_spec, str):
+    text = point_spec.strip()
+    if not text:
+      return None
+
+    match = CUSTOM_POINT_PATTERN.match(text)
+    if match:
+      a_idx, b_idx, ratio_str = match.groups()
+      try:
+        a_idx = int(a_idx)
+        b_idx = int(b_idx)
+      except ValueError:
         return None
-
-    def snap_to_nearest(point, max_delta):
-        """在 y 近邻内，找距离 point 最近的轮廓点（比极值更贴实际轮廓）。"""
-        target = np.array(point)
-        candidates = []
-        for delta in range(0, max_delta + 1):
-            for y in (point[1] - delta, point[1] + delta):
-                if y < y_min or y > y_max:
-                    continue
-                row_pts = line_arr[line_arr[:, 1] == y]
-                if row_pts.size == 0:
-                    continue
-                candidates.append(row_pts)
-        if not candidates:
-            return None
-        all_pts = np.vstack(candidates)
-        d2 = np.sum((all_pts - target) ** 2, axis=1)
-        return tuple(all_pts[int(np.argmin(d2))])
-
-    # 可调窗口：统一控制鼻尖/下巴上下搜索高度，只取“最左”的皮肤交界处
-    nose_delta_y = 8    # 鼻尖上下扫描高度
-    chin_delta_y = 40   # 下巴上下扫描高度
-
-    def edge_anchor_by_canny(target_pt, max_delta, search_pad=60):
-        """在 Canny 边缘图上找靠近 target_pt 高度且偏左的边缘点。search_pad 越小越靠左。"""
-        tx, ty = target_pt
-        for d in range(0, max_delta + 1):
-            for y in (ty - d, ty + d):
-                if y < 0 or y >= h:
-                    continue
-                xs = np.flatnonzero(edges[y] > 0)
-                if xs.size == 0:
-                    continue
-                # 只取目标点左侧一定范围内的最小 x，避免拿到右脸边缘
-                mask_x = xs[xs <= tx + search_pad]
-                if mask_x.size == 0:
-                    continue
-                return (int(mask_x.min()), int(y))
+      ratio = max(0.0, min(1.0, float(ratio_str)))
+      a = resolve_landmark_point(face_landmarks, a_idx, virtual_landmarks)
+      b = resolve_landmark_point(face_landmarks, b_idx, virtual_landmarks)
+      if a is None or b is None:
         return None
+      interp = landmark_pb2.NormalizedLandmark()
+      interp.x = a.x + (b.x - a.x) * ratio
+      interp.y = a.y + (b.y - a.y) * ratio
+      interp.z = a.z + (b.z - a.z) * ratio
+      return interp
 
-    def extreme_at_y(target_y, delta, side):
-        """在 target_y 附近找到该行的最外侧点（left 取最小 x，right 取最大 x）。"""
-        for d in range(0, delta + 1):
-            for y in (target_y - d, target_y + d):
-                if y < y_min or y > y_max:
-                    continue
-                row = profile_points[profile_points[:, 1] == y][:, 0]
-                if row.size == 0:
-                    continue
-                x_val = row.min() if side == "left" else row.max()
-                return (int(x_val), int(y))
-        return None
+    try:
+      idx = int(text)
+    except ValueError:
+      return None
+    if 0 <= idx < len(face_landmarks):
+      return face_landmarks[idx]
+    if virtual_landmarks and idx in virtual_landmarks:
+      return virtual_landmarks[idx]
+    return _compute_virtual_landmark(face_landmarks, idx)
 
-    # 优先用 Canny 边缘贴皮肤最左侧，其次用分割轮廓，最后最近点兜底
-    nose_anchor = edge_anchor_by_canny(nose_pt, nose_delta_y)
-    chin_anchor = edge_anchor_by_canny(chin_pt, chin_delta_y)
+  return None
 
-    if nose_anchor is None:
-        nose_anchor = extreme_at_y(nose_pt[1], nose_delta_y, face_side)
-    if chin_anchor is None:
-        chin_anchor = extreme_at_y(chin_pt[1], chin_delta_y, face_side)
 
-    if nose_anchor is None:
-        d2 = np.sum((line_arr - np.array(nose_pt)) ** 2, axis=1)
-        nose_anchor = tuple(line_arr[int(np.argmin(d2))])
-    if chin_anchor is None:
-        d2 = np.sum((line_arr - np.array(chin_pt)) ** 2, axis=1)
-        chin_anchor = tuple(line_arr[int(np.argmin(d2))])
+def resolve_pixel_point(face_landmarks, point_spec, w, h, virtual_landmarks=None):
+  """Return pixel coords for point_spec; supports custom interpolation format."""
+  lm = resolve_landmark_point(face_landmarks, point_spec, virtual_landmarks)
+  if lm is None:
+    return None
+  return (int(lm.x * w), int(lm.y * h))
 
-    # 额外左移若干像素，强制贴到交界处（仅左脸时生效）
-    left_shift_px = 6
-    if face_side == "left":
-        nose_anchor = (max(0, nose_anchor[0] - left_shift_px), nose_anchor[1])
-        chin_anchor = (max(0, chin_anchor[0] - left_shift_px), chin_anchor[1])
 
-    vis = image.copy()
-    cv2.line(vis, nose_anchor, chin_anchor, (0, 0, 255), 3)
-    cv2.circle(vis, nose_pt, 5, (255, 0, 0), -1)
-    cv2.circle(vis, chin_pt, 5, (255, 0, 0), -1)
+def draw_dashed_path(image, points, color, thickness, dash_length, gap_length):
+  """Draw dashed polyline along given points; keeps dash pattern across segments."""
+  if image is None or points is None or len(points) < 2:
+    return
 
-    return vis
+  dash_length = max(1, int(dash_length))
+  gap_length = max(1, int(gap_length))
 
-# 读取并运行
-img = cv2.imread('shuziren/用户4-2.jpg')
-res = get_profile_line(img)
-cv2.imwrite('shuziren/用户4-2_profile_line.jpg', res)
+  pts = [tuple(map(int, p)) for p in points]
+  dash_on = True
+  remaining = dash_length
+  cur = pts[0]
+
+  for idx in range(len(pts) - 1):
+    start = cur
+    end = pts[idx + 1]
+    x1, y1 = start
+    x2, y2 = end
+    seg_len = math.hypot(x2 - x1, y2 - y1)
+    if seg_len == 0:
+      cur = end
+      continue
+
+    dx = (x2 - x1) / seg_len
+    dy = (y2 - y1) / seg_len
+    traveled = 0.0
+
+    while traveled < seg_len:
+      run = min(remaining, seg_len - traveled)
+      next_pt = (
+          int(round(x1 + dx * (traveled + run))),
+          int(round(y1 + dy * (traveled + run))),
+      )
+      if dash_on:
+        cv2.line(image, (int(round(x1 + dx * traveled)), int(round(y1 + dy * traveled))), next_pt, color, thickness, lineType=cv2.LINE_AA)
+
+      traveled += run
+      remaining -= run
+      if remaining <= 0:
+        dash_on = not dash_on
+        remaining = dash_length if dash_on else gap_length
+
+    cur = end
+
+
+def draw_region_polygon(annotated_image,
+                        face_landmarks,
+                        region_indices,
+                        special_rules,
+                        color,
+                        fill_color,
+                        fill_alpha,
+                        line_thickness,
+                        dash_length,
+                        gap_length,
+                        virtual_landmarks=None):
+  """Draw a closed region with optional curved edges derived from point specs."""
+  if annotated_image is None or face_landmarks is None or not region_indices:
+    return []
+
+  h, w, _ = annotated_image.shape
+  special_lookup = _build_special_lookup(special_rules or [])
+
+  points = []
+  specs = []
+  for spec in region_indices:
+    pt = resolve_pixel_point(face_landmarks, spec, w, h, virtual_landmarks)
+    if pt is not None:
+      points.append(pt)
+      specs.append(_normalize_point_spec(spec))
+
+  if len(points) >= 2 and points[0] == points[-1]:
+    points = points[:-1]
+    specs = specs[:-1]
+
+  n = len(points)
+  if n < 2:
+    return []
+
+  fill_path = []
+  for i in range(n):
+    start = points[i]
+    end = points[(i + 1) % n]
+
+    special = None
+    invert_dir = False
+    if special_lookup:
+      key = (specs[i], specs[(i + 1) % n])
+      special = special_lookup.get(key)
+      if special is None:
+        rev_key = (key[1], key[0])
+        special = special_lookup.get(rev_key)
+        invert_dir = special is not None
+
+    if special is not None:
+      dir_sign = -special["direction"] if invert_dir else special["direction"]
+      curve_pts = sample_curved_segment(
+          start,
+          end,
+          curvature=special["curvature"],
+          direction=dir_sign)
+      if curve_pts:
+        fill_path.extend(curve_pts[:-1])
+        draw_dashed_path(
+            annotated_image,
+            curve_pts,
+            color=color,
+            thickness=line_thickness,
+            dash_length=dash_length,
+            gap_length=gap_length)
+        continue
+
+    fill_path.append(start)
+    draw_dashed_path(
+        annotated_image,
+        [start, end],
+        color=color,
+        thickness=line_thickness,
+        dash_length=dash_length,
+        gap_length=gap_length)
+
+  fill_path.append(points[0])
+  if len(fill_path) >= 3:
+    overlay = annotated_image.copy()
+    pts_arr = np.array(fill_path, dtype=np.int32).reshape(-1, 1, 2)
+    cv2.fillPoly(overlay, [pts_arr], fill_color)
+    cv2.addWeighted(overlay, fill_alpha, annotated_image, 1 - fill_alpha, 0, annotated_image)
+  return fill_path
+
+
+def fill_between_paths(annotated_image, path_a, path_b, fill_color, fill_alpha):
+  """Fill the ring area between two closed paths (outer minus inner)."""
+  if (annotated_image is None or not path_a or not path_b or
+      fill_alpha is None or fill_alpha <= 0):
+    return
+
+  def _contour_area(path):
+    if not path:
+      return 0.0
+    cnt = np.array(path, dtype=np.float32).reshape(-1, 1, 2)
+    return abs(cv2.contourArea(cnt))
+
+  area_a = _contour_area(path_a)
+  area_b = _contour_area(path_b)
+  outer = path_a
+  inner = path_b
+  if area_b > area_a:
+    outer, inner = inner, outer
+
+  overlay = annotated_image.copy()
+  outer_pts = np.array(outer, dtype=np.int32).reshape(-1, 1, 2)
+  inner_pts = np.array(inner, dtype=np.int32).reshape(-1, 1, 2)
+  cv2.fillPoly(overlay, [outer_pts], fill_color)
+
+  mask = np.zeros(annotated_image.shape[:2], dtype=np.uint8)
+  cv2.fillPoly(mask, [outer_pts], 255)
+  cv2.fillPoly(mask, [inner_pts], 0)
+
+  blended = cv2.addWeighted(overlay, fill_alpha, annotated_image, 1 - fill_alpha, 0)
+  annotated_image[mask == 255] = blended[mask == 255]
+
+
+def crop_face_region(rgb_image, padding_ratio=0.25, top_extra_ratio=0.2, min_crop_size=256):
+  """Crop face area with optional padding to keep output tidy."""
+  if rgb_image.size == 0:
+    return rgb_image
+
+  h, w, _ = rgb_image.shape
+  with mp.solutions.face_detection.FaceDetection(
+      model_selection=1,
+      min_detection_confidence=0.4) as detector:
+    results = detector.process(rgb_image)
+
+  if not results or not results.detections:
+    return rgb_image
+
+  bbox = results.detections[0].location_data.relative_bounding_box
+  x_min = max(0.0, bbox.xmin)
+  y_min = max(0.0, bbox.ymin)
+  x_max = min(1.0, x_min + bbox.width)
+  y_max = min(1.0, y_min + bbox.height)
+
+  x_min_px = int(x_min * w)
+  y_min_px = int(y_min * h)
+  x_max_px = int(x_max * w)
+  y_max_px = int(y_max * h)
+
+  if x_max_px <= x_min_px or y_max_px <= y_min_px:
+    return rgb_image
+
+  pad_x = int((x_max_px - x_min_px) * padding_ratio)
+  pad_y = int((y_max_px - y_min_px) * padding_ratio)
+  x_min_px = max(0, x_min_px - pad_x)
+  y_min_px = max(0, y_min_px - pad_y)
+  x_max_px = min(w, x_max_px + pad_x)
+  y_max_px = min(h, y_max_px + pad_y)
+
+  if top_extra_ratio > 0:
+    extra_top = int((y_max_px - y_min_px) * top_extra_ratio)
+    if extra_top > 0:
+      y_min_px = max(0, y_min_px - extra_top)
+
+  def _ensure_min(cur_min, cur_max, limit, max_bound):
+    span = cur_max - cur_min
+    if span >= limit:
+      return cur_min, cur_max
+    deficit = limit - span
+    extend = deficit // 2 + (deficit % 2)
+    cur_min = max(0, cur_min - extend)
+    cur_max = min(max_bound, cur_max + extend)
+    return cur_min, cur_max
+
+  x_min_px, x_max_px = _ensure_min(x_min_px, x_max_px, min_crop_size, w)
+  y_min_px, y_max_px = _ensure_min(y_min_px, y_max_px, min_crop_size, h)
+
+  crop = rgb_image[y_min_px:y_max_px, x_min_px:x_max_px]
+  return crop if crop.size else rgb_image
+
+
+def load_image_rgb_upright(image_path: str,
+                           do_crop: bool = False,
+                           padding_ratio: float = 0.25,
+                           top_extra_ratio: float = 0.2,
+                           min_crop_size: int = 256):
+  """Load RGB image, fix EXIF rotation; optional face crop keeps composition tight."""
+  if Image is not None and ImageOps is not None:
+    with Image.open(image_path) as img:
+      img = ImageOps.exif_transpose(img)
+      rgb_image = np.array(img.convert("RGB"))
+  else:
+    mp_image_raw = mp.Image.create_from_file(image_path)
+    rgb_image = mp_image_raw.numpy_view().copy()
+
+  if do_crop:
+    rgb_image = crop_face_region(
+        rgb_image,
+        padding_ratio=padding_ratio,
+        top_extra_ratio=top_extra_ratio,
+        min_crop_size=min_crop_size)
+  mp_image = mp.Image(
+      image_format=mp.ImageFormat.SRGB,
+      data=np.ascontiguousarray(rgb_image))
+  return rgb_image, mp_image
+
+
+def draw_landmarks_on_image(rgb_image, detection_result, regions=None):
+  """Draw configured face regions (T 区与新增闭合区域，支持弧线规则）。"""
+  annotated_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+  if not detection_result.face_landmarks:
+    return annotated_image
+
+  regions_to_draw = REGIONS_TO_DRAW if regions is None else regions
+  if isinstance(regions_to_draw, (str, bytes)):
+    regions_to_draw = [regions_to_draw]
+
+  line_scale = max(1, int(max(annotated_image.shape[:2]) / 4000))
+  line_thickness = line_scale
+  dash_length = max(6, line_scale * 12)
+  gap_length = max(4, line_scale * 8)
+  default_color = (235, 235, 235)  # 淡白色虚线
+  default_fill_color = (255, 255, 255)
+  default_fill_alpha = 0.25
+  ring_fill_color = (240, 240, 240)
+  ring_fill_alpha = default_fill_alpha
+
+  face_landmarks = detection_result.face_landmarks[0]
+  virtual_landmarks = build_virtual_landmarks(face_landmarks)
+  regions_set = set(regions_to_draw)
+  inner_contour_path = []
+  inner_contour_edge_path = []
+
+  for region_name in regions_to_draw:
+    config = REGION_CONFIGS.get(region_name)
+    if not config:
+      continue
+
+    path = draw_region_polygon(
+        annotated_image,
+        face_landmarks,
+        config.get("indices", []),
+        config.get("special", []),
+        color=config.get("color", default_color),
+        fill_color=config.get("fill_color", default_fill_color),
+        fill_alpha=config.get("fill_alpha", default_fill_alpha),
+        line_thickness=line_thickness,
+        dash_length=config.get("dash_length", dash_length),
+        gap_length=config.get("gap_length", gap_length),
+        virtual_landmarks=virtual_landmarks)
+
+    if region_name == "INNER_CONTOUR":
+      inner_contour_path = path
+    elif region_name == "INNER_CONTOUR_EDGE":
+      inner_contour_edge_path = path
+
+  if (inner_contour_path and inner_contour_edge_path and
+      {"INNER_CONTOUR", "INNER_CONTOUR_EDGE"}.issubset(regions_set)):
+    fill_between_paths(
+        annotated_image,
+        inner_contour_edge_path,
+        inner_contour_path,
+        fill_color=ring_fill_color,
+        fill_alpha=ring_fill_alpha)
+
+  return annotated_image
+
+
+def create_face_landmarker():
+  base_options = python.BaseOptions(model_asset_path="shuziren/face_landmarker.task")
+  options = vision.FaceLandmarkerOptions(
+      base_options=base_options,
+      output_face_blendshapes=True,
+      output_facial_transformation_matrixes=True,
+      num_faces=1)
+  return vision.FaceLandmarker.create_from_options(options)
+
+
+def main():
+  rgb_image, mp_image = load_image_rgb_upright(
+      IMAGE_PATH,
+      do_crop=False)
+
+  detector = create_face_landmarker()
+  detection_result = detector.detect(mp_image)
+
+  annotated_image = draw_landmarks_on_image(rgb_image, detection_result)
+  if cv2.imwrite(ANNOTATED_IMAGE_PATH, annotated_image):
+    print(f"关键点连接图已保存到: {ANNOTATED_IMAGE_PATH}")
+  else:
+    raise RuntimeError(f"处理后的图片写入失败: {ANNOTATED_IMAGE_PATH}")
+
+
+if __name__ == "__main__":
+  main()

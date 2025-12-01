@@ -20,8 +20,8 @@ def encode_image(filename: str) -> str:
 
 # First API call with reasoning
 response = client.chat.completions.create(
-  model="openai/gpt-5.1",
-  messages=[
+    model="openai/gpt-5.1",
+    messages=[
             {
                 "role": "system",
                 "content": prompt_text
@@ -48,7 +48,7 @@ response = client.chat.completions.create(
                 ]
             }
         ],
-  extra_body={"reasoning": {"enabled": True}}
+    extra_body={"reasoning": {"enabled": True}}
 )
 
 # Extract and print the assistant message with reasoning details

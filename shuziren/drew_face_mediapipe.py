@@ -17,14 +17,13 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户4.jpg"
+IMAGE_PATH = "shuziren/用户3-4.jpg"
 OUTPUT_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_annotated.jpg" # 全面部关键点图
 EYE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_eyes.jpg" # 眼部截图
 CROSS_LINES_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_cross_lines.jpg" # 对称十字线
 THREE_TING_FIVE_EYE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_three_ting_five_eye.jpg" # 三庭五眼
 NOSE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_nose.jpg" # 鼻部截图
 LIPS_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_lips.jpg" # 唇部截图
-LIGHT_SHADOW_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_" + time.strftime("%Y%m%d%H%M%S") +"_light_shadow.jpg" # 光影美学
 
 # 通过症状判断要绘制的线条，以动图的形式，显示-隐藏切换
 
@@ -519,138 +518,6 @@ def extract_eye_region(rgb_image, detection_result, output_path, padding_ratio=0
   crop_bgr = cv2.cvtColor(crop, cv2.COLOR_RGB2BGR)
   return cv2.imwrite(output_path, crop_bgr)
 
-def extract_light_shadow(rgb_image, detection_result, output_path):
-  # 以下区域绘制线条需要柔和一些，不要过于生硬，闭合区域内部填充淡白色，边缘为虚线
-  # 光区-T区闭合关键点 [105,66,55,193,122,196,3,51,45,1,275,281,248,419,351,417,285,296,334,299,10,69,105]
-  # 光区-双颊闭合关键点1 [117,50,205,36,47,128,233,232,231,230,229,117]
-  # 光区-双颊闭合关键点2 [346,280,425,266,277,357,453,452,451,450,449,346]
-  # 光区-上唇闭合关键点 [0,37,11,267,0]
-  # 光区-下唇闭合关键点 [179,180,85,16,315,404,403,316,15,86,179]
-  # 光区-颏部闭合关键点 [32,201,200,421,262,175,32]
-  # 灰区-转折闭合轮廓 []
-  # 影区-闭合轮廓就是所有外部轮廓 
-  if not detection_result.face_landmarks:
-    return False
-
-  face_landmarks = detection_result.face_landmarks[0]
-  annotated_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR).copy()
-  h, w, _ = annotated_image.shape
-  line_scale = max(1, int(max(h, w) / 4000))
-  border_thickness = max(1, line_scale * 2)
-  dash_length = max(6, line_scale * 20)
-  gap_length = max(3, line_scale * 8)
-
-  def to_points(indices):
-    pts = []
-    for idx in indices:
-      pt = resolve_pixel_point(face_landmarks, idx, w, h)
-      if pt is None:
-        continue
-      pts.append([pt[0], pt[1]])
-    if len(pts) < 3:
-      return None
-    return np.array(pts, dtype=np.int32).reshape(-1, 1, 2)
-
-  def smooth_contour(pts, radius, sigma):
-    """Round sharp corners by blurring a binary mask and re-extracting the contour."""
-    mask = np.zeros((h, w), np.uint8)
-    cv2.fillPoly(mask, [pts], 255)
-    k = max(1, radius * 2 + 1)
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    mask = cv2.dilate(mask, kernel)
-    mask = cv2.erode(mask, kernel)
-    if sigma > 0:
-      mask = cv2.GaussianBlur(mask, (0, 0), sigma)
-    _, mask = cv2.threshold(mask, 32, 255, cv2.THRESH_BINARY)
-    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    if not contours:
-      return None
-    cnt = max(contours, key=cv2.contourArea)
-    return cnt.reshape(-1, 1, 2)
-
-  def draw_region(indices, fill_color, edge_color, alpha):
-    pts = to_points(indices)
-    if pts is None:
-      return
-    smoothed = smooth_contour(pts, radius=line_scale * 1, sigma=line_scale * 1)
-    if smoothed is not None:
-      pts = smoothed
-    overlay = annotated_image.copy()
-    cv2.fillPoly(overlay, [pts], fill_color)
-    cv2.addWeighted(overlay, alpha, annotated_image, 1 - alpha, 0, annotated_image)
-    cv2.polylines(
-      annotated_image,
-      [pts],
-      True,
-      edge_color,
-      1,
-      lineType=cv2.LINE_AA
-    )
-    flat = pts.reshape(-1, 2)
-    for i in range(len(flat)):
-      start = tuple(flat[i])
-      end = tuple(flat[(i + 1) % len(flat)])
-      draw_dashed_line(
-        annotated_image,
-        start,
-        end,
-        edge_color,
-        border_thickness,
-        dash_length,
-        gap_length
-      )
-
-  soft_light = {
-    "fill": (255, 250, 240),
-    "edge": (255, 255, 255),
-    "alpha": 0.25
-  }
-  lip_light = {
-    "fill": (245, 230, 230),
-    "edge": (255, 240, 240),
-    "alpha": 0.3
-  }
-  chin_light = {
-    "fill": (240, 245, 255),
-    "edge": (255, 255, 255),
-    "alpha": 0.2
-  }
-  shadow_conf = {
-    "fill": (40, 40, 60),
-    "edge": (80, 80, 110),
-    "alpha": 0.12
-  }
-
-  t_zone_indices = ["105-66-0.5",66,107,193,122,196,3,51,45,1,275,281,248,419,351,417,336,296,334,299,"10-151-0.3","109-108-0.5",69,"69-105-0.5"]
-  cheek_left = [117,50,205,36,47,128,233,232,231,230,229,117]
-  cheek_right = [346,280,425,266,277,357,453,452,451,450,449,346]
-  upper_lip = [0,37,11,267,0]
-  lower_lip = [179,180,85,16,315,404,403,316,15,86,179]
-  chin_region = [32,201,200,421,262,175,32]
-
-  for indices in (t_zone_indices, cheek_left, cheek_right):
-    draw_region(indices, soft_light["fill"], soft_light["edge"], soft_light["alpha"])
-
-  draw_region(upper_lip, lip_light["fill"], lip_light["edge"], lip_light["alpha"])
-  draw_region(lower_lip, lip_light["fill"], lip_light["edge"], lip_light["alpha"])
-  draw_region(chin_region, chin_light["fill"], chin_light["edge"], chin_light["alpha"])
-
-  # face_shadow = to_points(FACE_OVAL_INDICES)
-  # if face_shadow is not None:
-  #   overlay = annotated_image.copy()
-  #   cv2.fillPoly(overlay, [face_shadow], shadow_conf["fill"])
-  #   cv2.addWeighted(overlay, shadow_conf["alpha"], annotated_image, 1 - shadow_conf["alpha"], 0, annotated_image)
-  #   cv2.polylines(
-  #     annotated_image,
-  #     [face_shadow],
-  #     True,
-  #     shadow_conf["edge"],
-  #     border_thickness,
-  #     lineType=cv2.LINE_AA
-  #   )
-
-  return cv2.imwrite(output_path, annotated_image)
-
 def extract_cross_lines(rgb_image, detection_result, output_path):
   if not detection_result.face_landmarks:
     return False
@@ -743,7 +610,7 @@ image = mp_image or mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
 detection_result = detector.detect(image)
 
 # 步骤 5：处理检测结果（此处为将其可视化）。
-annotated_image = draw_landmarks_on_image(rgb_image, detection_result, False)
+annotated_image = draw_landmarks_on_image(rgb_image, detection_result, True)
 
 if cv2.imwrite(OUTPUT_IMAGE_PATH, annotated_image):
   print(f"处理后的图片已保存到: {OUTPUT_IMAGE_PATH}")
@@ -764,8 +631,3 @@ if draw_three_ting_five_eye_lines(rgb_image, detection_result, THREE_TING_FIVE_E
   print(f"三庭五眼图已保存到: {THREE_TING_FIVE_EYE_IMAGE_PATH}")
 else:
   print("⚠️ 三庭五眼提取失败：未检测到可用的三庭五眼区域")
-
-# if extract_light_shadow(rgb_image, detection_result, LIGHT_SHADOW_IMAGE_PATH):
-  # print(f"光影美学图已保存到: {LIGHT_SHADOW_IMAGE_PATH}")
-# else:
-  # print("⚠️ 光影美学提取失败：未检测到可用的光影美学区域")

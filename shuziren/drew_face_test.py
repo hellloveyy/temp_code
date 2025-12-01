@@ -17,6 +17,12 @@ except ImportError:
 
 IMAGE_PATH = "shuziren/用户6.jpg"
 ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
+ANNOTATED_ANIM_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.webp"
+
+# 动图相关配置
+ANIM_CROSSFADE_STEPS = 6      # 渐变帧更少，前段更快
+ANIM_FRAME_DURATION_MS = 40   # 单帧更短，过渡更快
+ANIM_HOLD_END_FRAMES = 20     # 末帧停留更久
 
 # 光区-T区闭合关键点 
 T_ZONE_INDICES = [66, 107, "55-9-0.5", "8-55-0.3", '45-220-0.3', 1, '275-440-0.3',"8-285-0.3","285-9-0.5", 336, 296, "334-296-0.25","334-299-0.25", "10-151-0.3", "105-69-0.25","105-66-0.25"]
@@ -25,7 +31,7 @@ T_ZONE_INDICES_SPECIAL = [
     [["10-151-0.3", "105-69-0.25"], 0.2, 1],
     [["105-69-0.25","105-66-0.25"], 0.2, 1],
     [['45-220-0.3',1],0.5,1],
-    [[1,'275-440-0.3'],0.5,1],
+    [[1,'275-440-0.3'],0.5,1], 
     [["334-296-0.25","334-299-0.25"],0.2,1],
     [["334-299-0.25", "10-151-0.3"],0.2,1],
     [["8-55-0.3", '45-220-0.3'],0.06,-1],
@@ -149,59 +155,95 @@ OUTER_CONTOUR_INDICES_SPECIAL = [
 ]
 
 # 最外阴影线
-OUTER_SHADOW_INDICES = [500,501,503,505,21,162]
+OUTER_SHADOW_INDICES = [500,501,503,"505-103-0.2",21,162,127,227,137,177,215,172,136,150,149,176,148,152,377,400,378,379,365,397,435,401,366,447,356,389,251,"506-332-0.2",504,502]
 OUTER_SHADOW_INDICES_SPECIAL = [
-    
+    [[500,501],0.05,1],
+    [[500,502],0.05,-1],
+
+    [[501,503],0.1,1],
+    [[502,504],0.1,-1],
+
+    [[503,"505-103-0.2"],0.1,1],
+    [["506-332-0.2",504],0.1,1],
+
+    [["505-103-0.2",21],0.1,1],
+    [[251,"506-332-0.2"],0.1,1],
 ]
+
+# 每个区域的填充透明度，方便独立调整
+T_ZONE_FILL_ALPHA = 0.7
+DOUBLE_CHEEK_LEFT_FILL_ALPHA = 0.7
+DOUBLE_CHEEK_RIGHT_FILL_ALPHA = 0.7
+UPPER_LIP_FILL_ALPHA = 0.7
+LOWER_LIP_FILL_ALPHA = 0.7
+CHIN_FILL_ALPHA = 0.7
+INNER_CONTOUR_FILL_ALPHA = 0.0
+INNER_CONTOUR_EDGE_FILL_ALPHA = 0.0
+OUTER_CONTOUR_FILL_ALPHA = 0.0
+OUTER_SHADOW_FILL_ALPHA = 0.0
+
+# 内外轮廓之间环形填充的透明度与颜色
+INNER_OUTER_RING_FILL_ALPHA = 0.25
+INNER_OUTER_RING_FILL_COLOR = (240, 240, 240)
+
+# 外轮廓与最外阴影之间环形填充的透明度与颜色
+OUTER_SHADOW_RING_FILL_ALPHA = 0.1
+OUTER_SHADOW_RING_FILL_COLOR = (42, 32, 26)
 
 REGION_CONFIGS = {
     "T_ZONE": {
         "indices": T_ZONE_INDICES,
         "special": T_ZONE_INDICES_SPECIAL,
+        "fill_alpha": T_ZONE_FILL_ALPHA,
     },
     "DOUBLE_CHEEK_LEFT": {
         "indices": DOUBLE_CHEEK_LEFT_INDICES,
         "special": DOUBLE_CHEEK_LEFT_INDICES_SPECIAL,
+        "fill_alpha": DOUBLE_CHEEK_LEFT_FILL_ALPHA,
     },
     "DOUBLE_CHEEK_RIGHT": {
         "indices": DOUBLE_CHEEK_RIGHT_INDICES,
         "special": DOUBLE_CHEEK_RIGHT_INDICES_SPECIAL,
+        "fill_alpha": DOUBLE_CHEEK_RIGHT_FILL_ALPHA,
     },
     "UPPER_LIP": {
         "indices": UPPER_LIP_INDICES,
         "special": UPPER_LIP_INDICES_SPECIAL,
+        "fill_alpha": UPPER_LIP_FILL_ALPHA,
     },
     "LOWER_LIP": {
         "indices": LOWER_LIP_INDICES,
         "special": LOWER_LIP_INDICES_SPECIAL,
+        "fill_alpha": LOWER_LIP_FILL_ALPHA,
     },
     "CHIN": {
         "indices": CHIN_INDICES,
         "special": CHIN_INDICES_SPECIAL,
+        "fill_alpha": CHIN_FILL_ALPHA,
     },
     "INNER_CONTOUR": {
         "indices": INNER_CONTOUR_INDICES,
         "special": INNER_CONTOUR_INDICES_SPECIAL,
         "color": (255, 255, 255),
-        "fill_alpha": 0.0,
+        "fill_alpha": INNER_CONTOUR_FILL_ALPHA,
     },
     "INNER_CONTOUR_EDGE": {
         "indices": INNER_CONTOUR_EDGE_INDICES,
         "special": INNER_CONTOUR_EDGE_INDICES_SPECIAL,
         "color": (255, 255, 255),
-        "fill_alpha": 0.0,
+        "fill_alpha": INNER_CONTOUR_EDGE_FILL_ALPHA,
     },
     "OUTER_CONTOUR": {
         "indices": OUTER_CONTOUR_INDICES,
         "special": OUTER_CONTOUR_INDICES_SPECIAL,
         "color": (255, 255, 255),
-        "fill_alpha": 0.0,
+        "fill_alpha": OUTER_CONTOUR_FILL_ALPHA,
     }, 
     "OUTER_SHADOW": {
         "indices": OUTER_SHADOW_INDICES,
         "special": OUTER_SHADOW_INDICES_SPECIAL,
         "color": (0, 0, 0),
-        "fill_alpha": 0.5,
+        "fill_alpha": OUTER_SHADOW_FILL_ALPHA,
     },
 }
 
@@ -767,14 +809,17 @@ def draw_landmarks_on_image(rgb_image, detection_result, regions=None):
   default_color = (235, 235, 235)  # 淡白色虚线
   default_fill_color = (255, 255, 255)
   default_fill_alpha = 0.25
-  ring_fill_color = (240, 240, 240)
-  ring_fill_alpha = default_fill_alpha
+  ring_fill_color = INNER_OUTER_RING_FILL_COLOR
+  ring_fill_alpha = INNER_OUTER_RING_FILL_ALPHA
+  outer_ring_fill_color = OUTER_SHADOW_RING_FILL_COLOR
+  outer_ring_fill_alpha = OUTER_SHADOW_RING_FILL_ALPHA
 
   face_landmarks = detection_result.face_landmarks[0]
   virtual_landmarks = build_virtual_landmarks(face_landmarks)
   regions_set = set(regions_to_draw)
   inner_contour_path = []
-  inner_contour_edge_path = []
+  outer_contour_path = []
+  outer_shadow_path = []
 
   for region_name in regions_to_draw:
     config = REGION_CONFIGS.get(region_name)
@@ -796,17 +841,28 @@ def draw_landmarks_on_image(rgb_image, detection_result, regions=None):
 
     if region_name == "INNER_CONTOUR":
       inner_contour_path = path
-    elif region_name == "INNER_CONTOUR_EDGE":
-      inner_contour_edge_path = path
+    elif region_name == "OUTER_CONTOUR":
+      outer_contour_path = path
+    elif region_name == "OUTER_SHADOW":
+      outer_shadow_path = path
 
-  if (inner_contour_path and inner_contour_edge_path and
-      {"INNER_CONTOUR", "INNER_CONTOUR_EDGE"}.issubset(regions_set)):
+  if (inner_contour_path and outer_contour_path and
+      {"INNER_CONTOUR", "OUTER_CONTOUR"}.issubset(regions_set)):
     fill_between_paths(
         annotated_image,
-        inner_contour_edge_path,
+        outer_contour_path,
         inner_contour_path,
         fill_color=ring_fill_color,
         fill_alpha=ring_fill_alpha)
+
+  if (outer_shadow_path and outer_contour_path and
+      {"OUTER_SHADOW", "OUTER_CONTOUR"}.issubset(regions_set)):
+    fill_between_paths(
+        annotated_image,
+        outer_shadow_path,
+        outer_contour_path,
+        fill_color=outer_ring_fill_color,
+        fill_alpha=outer_ring_fill_alpha)
 
   return annotated_image
 
@@ -821,6 +877,44 @@ def create_face_landmarker():
   return vision.FaceLandmarker.create_from_options(options)
 
 
+def build_crossfade_frames(start_rgb, end_rgb, steps=10, hold_end=0):
+  """Generate cross-fade frames from start to end."""
+  if not isinstance(start_rgb, np.ndarray) or not isinstance(end_rgb, np.ndarray):
+    return []
+  if start_rgb.shape != end_rgb.shape:
+    return []
+
+  steps = max(2, int(steps))
+  alphas = np.linspace(0.0, 1.0, steps)
+  frames = []
+  for a in alphas:
+    blended = ((1.0 - a) * start_rgb + a * end_rgb).clip(0, 255).astype(np.uint8)
+    frames.append(blended)
+  for _ in range(max(0, int(hold_end))):
+    frames.append(end_rgb.copy())
+  return frames
+
+
+def save_animated_webp(frames_rgb, save_path, duration_ms=600):
+  """Save a simple animated webp; frames_rgb: list of RGB ndarray."""
+  if Image is None:
+    print("Pillow 未安装，跳过 WebP 动图输出。")
+    return
+  valid_frames = [Image.fromarray(f) for f in frames_rgb if isinstance(f, np.ndarray) and f.size > 0]
+  if len(valid_frames) < 2:
+    print("可用帧不足，跳过 WebP 动图输出。")
+    return
+  valid_frames[0].save(
+      save_path,
+      format="WEBP",
+      save_all=True,
+      append_images=valid_frames[1:],
+      duration=duration_ms,
+      loop=0,
+      optimize=True)
+  print(f"动图已保存到: {save_path}")
+
+
 def main():
   rgb_image, mp_image = load_image_rgb_upright(
       IMAGE_PATH,
@@ -830,10 +924,18 @@ def main():
   detection_result = detector.detect(mp_image)
 
   annotated_image = draw_landmarks_on_image(rgb_image, detection_result)
-  if cv2.imwrite(ANNOTATED_IMAGE_PATH, annotated_image):
-    print(f"关键点连接图已保存到: {ANNOTATED_IMAGE_PATH}")
-  else:
+  if not cv2.imwrite(ANNOTATED_IMAGE_PATH, annotated_image):
     raise RuntimeError(f"处理后的图片写入失败: {ANNOTATED_IMAGE_PATH}")
+  print(f"关键点连接图已保存到: {ANNOTATED_IMAGE_PATH}")
+
+  # 动图：原图与标注图之间的渐变
+  annotated_rgb = cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB)
+  frames_rgb = build_crossfade_frames(
+      rgb_image,
+      annotated_rgb,
+      steps=ANIM_CROSSFADE_STEPS,
+      hold_end=ANIM_HOLD_END_FRAMES)
+  save_animated_webp(frames_rgb, ANNOTATED_ANIM_PATH, duration_ms=ANIM_FRAME_DURATION_MS)
 
 
 if __name__ == "__main__":

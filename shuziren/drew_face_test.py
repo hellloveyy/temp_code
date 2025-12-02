@@ -19,6 +19,7 @@ IMAGE_PATH = "shuziren/用户4.jpg"
 ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
 ANNOTATED_ANIM_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.webp"
 ANGLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_angle.jpg"
+SEVEN_LINE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_7line.jpg"
 
 # 动图相关配置
 ANIM_CROSSFADE_STEPS = 10      # 渐变帧更少，前段更快
@@ -46,9 +47,28 @@ ANGLE_ARC_THICKNESS_OFFSET = -1  # 折角小弧粗细相对线宽的偏移；负
 GRADIENT_ARROW_START_COLOR = (245, 245, 245)   # 顶端颜色（BGR，偏青）
 GRADIENT_ARROW_END_COLOR = (6, 140, 183)    # 底端颜色（BGR，偏粉）
 GRADIENT_ARROW_EXT_RATIO = 0.06               # 箭头尖端超出两点的比例
-GRADIENT_ARROW_TIP_LENGTH = 0.3              # 箭头尖长度占整段长度的比例
+GRADIENT_ARROW_TIP_LENGTH = 0.6            # 箭头尖长度占整段长度的比例
 GRADIENT_ARROW_THICKNESS_DIVISOR = 450        # 线宽缩放基准
 GRADIENT_ARROW_THICKNESS_MIN = 3              # 线宽下限
+
+# 七线图用的曲线双箭头，每项: [[起点, 终点], 弧度系数, 方向]
+SEVEN_LINE_CURVED_DOUBLE_ARROWS = [
+    [[117, 501], 0.18, -1],
+    [[117, 176], 0.17, 1],
+    [[116, 503], 0.17, -1],
+    [[116, 150], 0.15, 1],
+    [[227, 505], 0.12, -1],
+    [[227, 136], 0.12, 1],
+
+    [[346, 502], 0.18, 1],
+    [[346, 400], 0.17, -1],
+    [[345, 504], 0.17, 1],
+    [[345, 379], 0.15, -1],
+    [[447, 506], 0.12, 1],
+    [[447, 365], 0.12, -1],
+]
+# 七线图基点：仅作为起始点，不绘制箭头
+SEVEN_LINE_ANCHOR_POINTS = {"117", "116", "227", "346", "345", "447"}
 
 # 光区-T区闭合关键点 
 T_ZONE_INDICES = [66, 107, "55-9-0.5", "8-55-0.3", '45-220-0.3', 1, '275-440-0.3',"8-285-0.3","285-9-0.5", 336, 296, "334-296-0.25","334-299-0.25", "10-151-0.3", "105-69-0.25","105-66-0.25"]
@@ -692,12 +712,105 @@ def draw_gradient_double_arrow(image,
         tuple(np.round(arrow_end).astype(int)),
         tuple(int(c) for c in end_color),
         thickness_px,
-        cv2.LINE_AA,
-        0,
-        tip_length)
+        line_type=cv2.LINE_AA,
+        tipLength=tip_length)
 
   _draw_one_leg(pt_a)
   _draw_one_leg(pt_b)
+
+
+def draw_gradient_curved_double_arrow_line(image,
+                                           start_pt,
+                                           end_pt,
+                                           curvature,
+                                           direction,
+                                           start_color=GRADIENT_ARROW_START_COLOR,
+                                           end_color=GRADIENT_ARROW_END_COLOR,
+                                           thickness=1,
+                                           extend_ratio=GRADIENT_ARROW_EXT_RATIO,
+                                           tip_length=GRADIENT_ARROW_TIP_LENGTH,
+                                           show_start_arrow=True,
+                                           show_end_arrow=True):
+  """在两点间绘制渐变色曲线双箭头，可按需隐藏任一端箭头。"""
+  if image is None or start_pt is None or end_pt is None:
+    return
+
+  curve_pts = sample_curved_segment(start_pt, end_pt, curvature, direction)
+  if len(curve_pts) < 2:
+    curve_pts = [start_pt, end_pt]
+
+  pts = [np.array(p, dtype=np.float32) for p in curve_pts]
+  seg_lens = []
+  total_len = 0.0
+  for i in range(len(pts) - 1):
+    l = float(np.linalg.norm(pts[i + 1] - pts[i]))
+    seg_lens.append(l)
+    total_len += l
+
+  start_c = np.array(start_color, dtype=np.float32)
+  end_c = np.array(end_color, dtype=np.float32)
+  thickness_px = max(1, int(thickness))
+
+  if total_len < 1e-3:
+    if show_start_arrow:
+      cv2.arrowedLine(
+          image,
+          tuple(np.round(pts[0]).astype(int)),
+          tuple(np.round(pts[-1]).astype(int)),
+          tuple(int(c) for c in start_color),
+          thickness_px,
+          line_type=cv2.LINE_AA,
+          tipLength=tip_length)
+    if show_end_arrow:
+      cv2.arrowedLine(
+          image,
+          tuple(np.round(pts[-1]).astype(int)),
+          tuple(np.round(pts[0]).astype(int)),
+          tuple(int(c) for c in end_color),
+          thickness_px,
+          line_type=cv2.LINE_AA,
+          tipLength=tip_length)
+    return
+
+  acc = 0.0
+  for i, seg_len in enumerate(seg_lens):
+    if seg_len <= 0:
+      continue
+    p0 = pts[i]
+    p1 = pts[i + 1]
+    mid_t = (acc + seg_len * 0.5) / total_len
+    color_vec = start_c * (1.0 - mid_t) + end_c * mid_t
+    color = tuple(int(round(c)) for c in np.clip(color_vec, 0, 255))
+    cv2.line(
+        image,
+        tuple(np.round(p0).astype(int)),
+        tuple(np.round(p1).astype(int)),
+        color,
+        thickness_px,
+        lineType=cv2.LINE_AA)
+    acc += seg_len
+
+  arrow_len = max(int(total_len * extend_ratio), thickness_px * 4)
+
+  def _draw_tip(anchor, direction_vec, color):
+    norm = float(np.linalg.norm(direction_vec))
+    if norm < 1e-3 or arrow_len <= 0:
+      return
+    unit = direction_vec / norm
+    tail = anchor + unit * arrow_len
+    cv2.arrowedLine(
+        image,
+        tuple(np.round(tail).astype(int)),
+        tuple(np.round(anchor).astype(int)),
+        tuple(int(c) for c in color),
+        thickness_px,
+        line_type=cv2.LINE_AA,
+        tipLength=tip_length)
+
+  if show_start_arrow:
+    _draw_tip(pts[0], pts[1] - pts[0], start_c)
+  if show_end_arrow:
+    _draw_tip(pts[-1], pts[-2] - pts[-1], end_c)
 
 
 def draw_corner_arc(image, center, pt_a, pt_b, radius, color, thickness):
@@ -1132,6 +1245,65 @@ def save_animated_webp(frames_rgb, save_path, duration_ms=600):
       optimize=True)
   print(f"动图已保存到: {save_path}")
 
+def draw_seven_line_image(rgb_image, detection_result):
+  """绘制七线图。"""
+  bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+  if not detection_result or not detection_result.face_landmarks:
+    return bgr_image
+
+  h, w, _ = bgr_image.shape
+  face_landmarks = detection_result.face_landmarks[0]
+  virtual_landmarks = build_virtual_landmarks(face_landmarks)
+  line_thickness = max(
+      GRADIENT_ARROW_THICKNESS_MIN,
+      int(max(h, w) / GRADIENT_ARROW_THICKNESS_DIVISOR))
+
+  for rule in SEVEN_LINE_CURVED_DOUBLE_ARROWS:
+    if not isinstance(rule, (list, tuple)) or len(rule) < 3:
+      continue
+    pair_spec, curvature, direction = rule[0], rule[1], rule[2]
+    start_spec, end_spec = _parse_pair_spec(pair_spec)
+    if start_spec is None or end_spec is None:
+      continue
+    try:
+      curvature_val = float(curvature)
+      direction_val = float(direction)
+    except (TypeError, ValueError):
+      continue
+
+    start_pt = resolve_pixel_point(
+        face_landmarks,
+        start_spec,
+        w,
+        h,
+        virtual_landmarks)
+    end_pt = resolve_pixel_point(
+        face_landmarks,
+        end_spec,
+        w,
+        h,
+        virtual_landmarks)
+    if start_pt is None or end_pt is None:
+      continue
+
+    start_has_arrow = _normalize_point_spec(start_spec) not in SEVEN_LINE_ANCHOR_POINTS
+    end_has_arrow = _normalize_point_spec(end_spec) not in SEVEN_LINE_ANCHOR_POINTS
+
+    draw_gradient_curved_double_arrow_line(
+        bgr_image,
+        start_pt,
+        end_pt,
+        curvature=curvature_val,
+        direction=direction_val,
+        start_color=GRADIENT_ARROW_START_COLOR,
+        end_color=GRADIENT_ARROW_END_COLOR,
+        thickness=line_thickness,
+        extend_ratio=GRADIENT_ARROW_EXT_RATIO,
+        tip_length=GRADIENT_ARROW_TIP_LENGTH,
+        show_start_arrow=start_has_arrow,
+        show_end_arrow=end_has_arrow)
+
+  return bgr_image
 
 def main():
   """示例入口：检测人脸并输出角度比图与关键点连线图。"""
@@ -1152,6 +1324,20 @@ def main():
   if not cv2.imwrite(ANGLE_IMAGE_PATH, angle_image):
     raise RuntimeError(f"角度比图写入失败: {ANGLE_IMAGE_PATH}")
   print(f"角度比图已保存到: {ANGLE_IMAGE_PATH}")
+
+  seven_line_image = draw_seven_line_image(rgb_image, detection_result)
+  if face_landmarks is not None:
+    draw_gradient_double_arrow(
+        seven_line_image,
+        face_landmarks,
+        start_spec=500,
+        end_spec=152,
+        anchor_spec=197,
+        virtual_landmarks=virtual_landmarks)
+  if not cv2.imwrite(SEVEN_LINE_IMAGE_PATH, seven_line_image):
+    raise RuntimeError(f"七线图写入失败: {SEVEN_LINE_IMAGE_PATH}")
+  print(f"七线图已保存到: {SEVEN_LINE_IMAGE_PATH}")
+
 
   annotated_image = draw_landmarks_on_image(rgb_image, detection_result)
   if face_landmarks is not None:

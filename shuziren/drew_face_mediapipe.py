@@ -17,7 +17,7 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户4.jpg"
+IMAGE_PATH = "shuziren/用户8.jpg"
 OUTPUT_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_annotated.jpg" # 全面部关键点图
 EYE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_eyes.jpg" # 眼部截图
 CROSS_LINES_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_cross_lines.jpg" # 对称十字线
@@ -662,7 +662,7 @@ image = mp_image or mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
 detection_result = detector.detect(image)
 
 # 步骤 5：处理检测结果（此处为将其可视化）。
-annotated_image = draw_landmarks_on_image(rgb_image, detection_result, True)
+annotated_image = draw_landmarks_on_image(rgb_image, detection_result, False)
 
 if cv2.imwrite(OUTPUT_IMAGE_PATH, annotated_image):
   print(f"处理后的图片已保存到: {OUTPUT_IMAGE_PATH}")

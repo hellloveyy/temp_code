@@ -7,7 +7,7 @@ client = OpenAI(
 )
 
 base_dir = Path(__file__).resolve().parent
-md_path = base_dir / "三阶光影美学.md"
+md_path = base_dir / "三庭五眼看脸.md"
 with md_path.open("r", encoding="utf-8") as file:
    prompt_text = file.read()
 
@@ -36,13 +36,13 @@ response = client.chat.completions.create(
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("用户4.jpg")
+                            "url": encode_image("用户8.jpg")
                         }
                     },
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("用户4-2.jpg")
+                            "url": encode_image("用户8-2.jpg")
                         }
                     }
                 ]

@@ -17,7 +17,7 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户3-4.jpg"
+IMAGE_PATH = "shuziren/用户4.jpg"
 OUTPUT_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_annotated.jpg" # 全面部关键点图
 EYE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_eyes.jpg" # 眼部截图
 CROSS_LINES_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_cross_lines.jpg" # 对称十字线
@@ -470,6 +470,59 @@ def draw_dashed_line(image, start_point, end_point, color, thickness, dash_lengt
     dist += dash_length + gap_length
 
 
+def line_box_endpoints(p1, p2, x_min, x_max, y_min, y_max):
+  """Extend the line through p1/p2 until it hits the bounding box."""
+  x0, y0 = p1
+  x1, y1 = p2
+  dx = x1 - x0
+  dy = y1 - y0
+  if dx == 0 and dy == 0:
+    return None
+
+  candidates = []
+  if dx != 0:
+    t = (x_min - x0) / dx
+    y = y0 + t * dy
+    if y_min <= y <= y_max:
+      candidates.append((x_min, y))
+    t = (x_max - x0) / dx
+    y = y0 + t * dy
+    if y_min <= y <= y_max:
+      candidates.append((x_max, y))
+  if dy != 0:
+    t = (y_min - y0) / dy
+    x = x0 + t * dx
+    if x_min <= x <= x_max:
+      candidates.append((x, y_min))
+    t = (y_max - y0) / dy
+    x = x0 + t * dx
+    if x_min <= x <= x_max:
+      candidates.append((x, y_max))
+
+  unique_pts = []
+  for pt in candidates:
+    ipt = (int(round(pt[0])), int(round(pt[1])))
+    if ipt not in unique_pts:
+      unique_pts.append(ipt)
+
+  if len(unique_pts) >= 2:
+    max_pair = (unique_pts[0], unique_pts[1])
+    max_dist = (unique_pts[0][0] - unique_pts[1][0]) ** 2 + (unique_pts[0][1] - unique_pts[1][1]) ** 2
+    for i in range(len(unique_pts)):
+      for j in range(i + 1, len(unique_pts)):
+        d = (unique_pts[i][0] - unique_pts[j][0]) ** 2 + (unique_pts[i][1] - unique_pts[j][1]) ** 2
+        if d > max_dist:
+          max_dist = d
+          max_pair = (unique_pts[i], unique_pts[j])
+    return max_pair
+
+  p1_clamped = (int(min(max(x_min, x0), x_max)), int(min(max(y_min, y0), y_max)))
+  p2_clamped = (int(min(max(x_min, x1), x_max)), int(min(max(y_min, y1), y_max)))
+  if p1_clamped == p2_clamped:
+    return None
+  return p1_clamped, p2_clamped
+
+
 def extract_eye_region(rgb_image, detection_result, output_path, padding_ratio=0.15):
   if not detection_result.face_landmarks:
     return False
@@ -536,11 +589,12 @@ def extract_cross_lines(rgb_image, detection_result, output_path):
   max_face_x = min(w - 1, max(xs))
   min_face_y = max(0, min(ys))
   max_face_y = min(h - 1, max(ys))
+  bbox = (min_face_x, max_face_x, min_face_y, max_face_y)
 
   cross_lines = [
         {
             "horizontal_indices": (105, 334),
-            "vertical_indices": (151, 8),
+            "vertical_indices": (151, 4),
             "color": (255, 255, 255),
             "thickness": max(2, line_scale * 3)
         }
@@ -550,39 +604,37 @@ def extract_cross_lines(rgb_image, detection_result, output_path):
     h_idx_left, h_idx_right = cross["horizontal_indices"]
     v_idx_top, v_idx_bottom = cross["vertical_indices"]
 
-    lm_left = resolve_landmark_point(face_landmarks, h_idx_left)
-    lm_right = resolve_landmark_point(face_landmarks, h_idx_right)
-    if lm_left is None or lm_right is None:
+    pt_left = resolve_pixel_point(face_landmarks, h_idx_left, w, h)
+    pt_right = resolve_pixel_point(face_landmarks, h_idx_right, w, h)
+    if pt_left is None or pt_right is None or pt_left == pt_right:
       continue
-    y_cross = int(((lm_left.y + lm_right.y) / 2.0) * h)
-    y_cross = max(0, min(h - 1, y_cross))
+    h_line = line_box_endpoints(pt_left, pt_right, *bbox)
+    if h_line:
+      draw_dashed_line(
+          annotated_image,
+          h_line[0],
+          h_line[1],
+          cross["color"],
+          cross["thickness"],
+          dash_length,
+          gap_length
+      )
 
-    draw_dashed_line(
-        annotated_image,
-        (min_face_x, y_cross),
-        (max_face_x, y_cross),
-        cross["color"],
-        cross["thickness"],
-        dash_length,
-        gap_length
-    )
-
-    lm_top = resolve_landmark_point(face_landmarks, v_idx_top)
-    lm_bottom = resolve_landmark_point(face_landmarks, v_idx_bottom)
-    if lm_top is None or lm_bottom is None:
+    pt_top = resolve_pixel_point(face_landmarks, v_idx_top, w, h)
+    pt_bottom = resolve_pixel_point(face_landmarks, v_idx_bottom, w, h)
+    if pt_top is None or pt_bottom is None or pt_top == pt_bottom:
       continue
-    x_cross = int(((lm_top.x + lm_bottom.x) / 2.0) * w)
-    x_cross = max(min_face_x, min(max_face_x, x_cross))
-
-    draw_dashed_line(
-        annotated_image,
-        (x_cross, min_face_y),
-        (x_cross, max_face_y),
-        cross["color"],
-        cross["thickness"],
-        dash_length,
-        gap_length
-    )
+    v_line = line_box_endpoints(pt_top, pt_bottom, *bbox)
+    if v_line:
+      draw_dashed_line(
+          annotated_image,
+          v_line[0],
+          v_line[1],
+          cross["color"],
+          cross["thickness"],
+          dash_length,
+          gap_length
+      )
 
   return cv2.imwrite(output_path, annotated_image)
     

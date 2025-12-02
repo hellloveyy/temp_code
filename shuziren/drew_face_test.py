@@ -15,14 +15,40 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户6.jpg"
+IMAGE_PATH = "shuziren/用户4.jpg"
 ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
 ANNOTATED_ANIM_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.webp"
+ANGLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_angle.jpg"
 
 # 动图相关配置
-ANIM_CROSSFADE_STEPS = 6      # 渐变帧更少，前段更快
+ANIM_CROSSFADE_STEPS = 10      # 渐变帧更少，前段更快
 ANIM_FRAME_DURATION_MS = 40   # 单帧更短，过渡更快
 ANIM_HOLD_END_FRAMES = 20     # 末帧停留更久
+
+# 角度比图参数（虚线、粗点与折角小弧均可独立调节）
+ANGLE_INDICES_DEFAULT = (349, 346, 264)  # 角度三点顺序：起点->折点->终点
+ANGLE_LINE_COLOR = (255, 255, 255)  # 主线/弧线/圆点统一颜色（BGR）
+ANGLE_LINE_MIN_THICKNESS = 4  # 线条最小粗细，保证低分辨率下也有足够宽度
+ANGLE_LINE_BASE_DIVISOR = 250   # 线宽缩放系数；线宽 = max_dim / 此值，越小越粗
+ANGLE_DASH_MIN = 12  # 虚线最小实线段长度
+ANGLE_GAP_MIN = 8    # 虚线最小空隙长度
+ANGLE_DASH_MULT = 4  # 实线段随线宽的倍数增长系数
+ANGLE_GAP_MULT = 2   # 空隙段随线宽的倍数增长系数
+ANGLE_DOT_RADIUS_MULT = 2       # 折点圆半径相对线宽的倍数
+ANGLE_DOT_RADIUS_MIN_EXTRA = 4  # 折点圆附加半径（确保在细线时也清晰）
+ANGLE_ARC_RADIUS_MULT = 3       # 折角小弧半径相对线宽的倍数
+ANGLE_ARC_RADIUS_EXTRA = 2      # 折角小弧附加半径（避免与折点圆重叠）
+ANGLE_ARC_RADIUS_CLAMP_RATIO = 0.12  # 折角小弧半径上限占长边比例，防止大图半径过大
+ANGLE_ARC_THICKNESS_MIN = 1     # 折角小弧最小粗细
+ANGLE_ARC_THICKNESS_OFFSET = -1  # 折角小弧粗细相对线宽的偏移；负数使弧略细
+
+# 渐变双箭头配置
+GRADIENT_ARROW_START_COLOR = (245, 245, 245)   # 顶端颜色（BGR，偏青）
+GRADIENT_ARROW_END_COLOR = (6, 140, 183)    # 底端颜色（BGR，偏粉）
+GRADIENT_ARROW_EXT_RATIO = 0.06               # 箭头尖端超出两点的比例
+GRADIENT_ARROW_TIP_LENGTH = 0.3              # 箭头尖长度占整段长度的比例
+GRADIENT_ARROW_THICKNESS_DIVISOR = 450        # 线宽缩放基准
+GRADIENT_ARROW_THICKNESS_MIN = 3              # 线宽下限
 
 # 光区-T区闭合关键点 
 T_ZONE_INDICES = [66, 107, "55-9-0.5", "8-55-0.3", '45-220-0.3', 1, '275-440-0.3',"8-285-0.3","285-9-0.5", 336, 296, "334-296-0.25","334-299-0.25", "10-151-0.3", "105-69-0.25","105-66-0.25"]
@@ -592,6 +618,127 @@ def draw_dashed_path(image, points, color, thickness, dash_length, gap_length):
     cur = end
 
 
+def draw_gradient_double_arrow(image,
+                               face_landmarks,
+                               start_spec,
+                               end_spec,
+                               anchor_spec=None,
+                               anchor_color=None,
+                               virtual_landmarks=None,
+                               start_color=GRADIENT_ARROW_START_COLOR,
+                               end_color=GRADIENT_ARROW_END_COLOR,
+                               thickness=None,
+                               extend_ratio=GRADIENT_ARROW_EXT_RATIO,
+                               tip_length=GRADIENT_ARROW_TIP_LENGTH):
+  """Draw two outward arrows from anchor到两端，渐变起于 anchor。"""
+  if image is None or face_landmarks is None:
+    return
+
+  h, w, _ = image.shape
+  pt_a = resolve_pixel_point(face_landmarks, start_spec, w, h, virtual_landmarks)
+  pt_b = resolve_pixel_point(face_landmarks, end_spec, w, h, virtual_landmarks)
+  anchor_pt = resolve_pixel_point(face_landmarks,
+                                  anchor_spec if anchor_spec is not None else start_spec,
+                                  w,
+                                  h,
+                                  virtual_landmarks)
+  if anchor_pt is None or pt_a is None or pt_b is None:
+    return
+
+  max_dim = max(h, w)
+  if thickness is None:
+    thickness_px = max(
+        GRADIENT_ARROW_THICKNESS_MIN,
+        int(max_dim / GRADIENT_ARROW_THICKNESS_DIVISOR))
+  else:
+    thickness_px = max(1, int(thickness))
+
+  anchor_c = np.array(anchor_color if anchor_color is not None else start_color,
+                      dtype=np.float32)
+  end_c = np.array(end_color, dtype=np.float32)
+
+  def _draw_one_leg(target_pt):
+    anchor = np.array(anchor_pt, dtype=np.float32)
+    target = np.array(target_pt, dtype=np.float32)
+    vec = target - anchor
+    dist = float(np.linalg.norm(vec))
+    if dist < 1.0:
+      return
+    dir_vec = vec / dist
+    steps = max(10, int(dist / 5))
+    for i in range(steps):
+      t0 = i / steps
+      t1 = (i + 1) / steps
+      seg_start = anchor + vec * t0
+      seg_end = anchor + vec * t1
+      mix = (t0 + t1) * 0.5
+      color_vec = anchor_c * (1.0 - mix) + end_c * mix
+      color = tuple(int(round(c)) for c in np.clip(color_vec, 0, 255))
+      cv2.line(
+          image,
+          tuple(np.round(seg_start).astype(int)),
+          tuple(np.round(seg_end).astype(int)),
+          color,
+          thickness_px,
+          lineType=cv2.LINE_AA)
+
+    extend_len = max(dist * extend_ratio, thickness_px * 4.0)
+    arrow_start = target - dir_vec * min(dist * 0.2, thickness_px * 3.0)
+    arrow_end = target + dir_vec * extend_len
+    cv2.arrowedLine(
+        image,
+        tuple(np.round(arrow_start).astype(int)),
+        tuple(np.round(arrow_end).astype(int)),
+        tuple(int(c) for c in end_color),
+        thickness_px,
+        cv2.LINE_AA,
+        0,
+        tip_length)
+
+  _draw_one_leg(pt_a)
+  _draw_one_leg(pt_b)
+
+
+def draw_corner_arc(image, center, pt_a, pt_b, radius, color, thickness):
+  """Draw a small arc at the angle formed by pt_a-center-pt_b."""
+  if image is None or center is None or pt_a is None or pt_b is None:
+    return
+  if radius is None or radius <= 0 or thickness is None or thickness <= 0:
+    return
+
+  c = np.array(center, dtype=np.float32)
+  a_vec = np.array(pt_a, dtype=np.float32) - c
+  b_vec = np.array(pt_b, dtype=np.float32) - c
+  if np.linalg.norm(a_vec) < 1e-3 or np.linalg.norm(b_vec) < 1e-3:
+    return
+
+  ang_a = math.atan2(a_vec[1], a_vec[0])
+  ang_b = math.atan2(b_vec[1], b_vec[0])
+  sweep = ang_b - ang_a
+  while sweep <= -math.pi:
+    sweep += 2 * math.pi
+  while sweep > math.pi:
+    sweep -= 2 * math.pi
+
+  steps = max(6, int(abs(sweep) / (math.pi / 36)))  # ~5° per segment
+  angles = np.linspace(ang_a, ang_a + sweep, num=steps)
+  arc_pts = []
+  for ang in angles:
+    arc_pts.append((
+        int(round(c[0] + radius * math.cos(ang))),
+        int(round(c[1] + radius * math.sin(ang))),
+    ))
+
+  if len(arc_pts) >= 2:
+    cv2.polylines(
+        image,
+        [np.array(arc_pts, dtype=np.int32)],
+        False,
+        color,
+        thickness,
+        lineType=cv2.LINE_AA)
+
+
 def draw_region_polygon(annotated_image,
                         face_landmarks,
                         region_indices,
@@ -867,6 +1014,62 @@ def draw_landmarks_on_image(rgb_image, detection_result, regions=None):
   return annotated_image
 
 
+def draw_angle_compare_image(rgb_image, detection_result, angle_indices=ANGLE_INDICES_DEFAULT):
+  """Draw a thick white dashed path for the angle compare view."""
+  bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+  if not detection_result or not detection_result.face_landmarks:
+    return bgr_image
+
+  h, w, _ = bgr_image.shape
+  face_landmarks = detection_result.face_landmarks[0]
+  angle_points = []
+  for spec in angle_indices:
+    pt = resolve_pixel_point(face_landmarks, spec, w, h)
+    if pt is not None:
+      angle_points.append(pt)
+
+  if len(angle_points) < 3:
+    return bgr_image
+
+  base = max(h, w)
+  line_thickness = max(ANGLE_LINE_MIN_THICKNESS, int(base / ANGLE_LINE_BASE_DIVISOR))
+  dash_length = max(ANGLE_DASH_MIN, line_thickness * ANGLE_DASH_MULT)
+  gap_length = max(ANGLE_GAP_MIN, line_thickness * ANGLE_GAP_MULT)
+
+  draw_dashed_path(
+      bgr_image,
+      angle_points,
+      color=ANGLE_LINE_COLOR,
+      thickness=line_thickness,
+      dash_length=dash_length,
+      gap_length=gap_length)
+
+  corner_pt = angle_points[1]
+  dot_radius = max(line_thickness * ANGLE_DOT_RADIUS_MULT,
+                   line_thickness + ANGLE_DOT_RADIUS_MIN_EXTRA)
+  cv2.circle(
+      bgr_image,
+      corner_pt,
+      dot_radius,
+      ANGLE_LINE_COLOR,
+      thickness=-1,
+      lineType=cv2.LINE_AA)
+
+  arc_radius = max(line_thickness * ANGLE_ARC_RADIUS_MULT,
+                   dot_radius + ANGLE_ARC_RADIUS_EXTRA)
+  arc_radius = min(arc_radius, int(base * ANGLE_ARC_RADIUS_CLAMP_RATIO))  # clamp to keep arc subtle on large images
+  draw_corner_arc(
+      bgr_image,
+      corner_pt,
+      angle_points[0],
+      angle_points[2],
+      arc_radius,
+      ANGLE_LINE_COLOR,
+      max(ANGLE_ARC_THICKNESS_MIN, line_thickness + ANGLE_ARC_THICKNESS_OFFSET))
+
+  return bgr_image
+
+
 def create_face_landmarker():
   base_options = python.BaseOptions(model_asset_path="shuziren/face_landmarker.task")
   options = vision.FaceLandmarkerOptions(
@@ -893,6 +1096,17 @@ def build_crossfade_frames(start_rgb, end_rgb, steps=10, hold_end=0):
   for _ in range(max(0, int(hold_end))):
     frames.append(end_rgb.copy())
   return frames
+
+
+def append_crossfade_sequence(frames, start_rgb, end_rgb, steps, hold_end=0):
+  """Append crossfade frames to existing list, avoiding duplicate first frame."""
+  seq = build_crossfade_frames(start_rgb, end_rgb, steps=steps, hold_end=hold_end)
+  if not seq:
+    return
+  if frames:
+    frames.extend(seq[1:])  # skip duplicate start frame
+  else:
+    frames.extend(seq)
 
 
 def save_animated_webp(frames_rgb, save_path, duration_ms=600):
@@ -922,19 +1136,67 @@ def main():
 
   detector = create_face_landmarker()
   detection_result = detector.detect(mp_image)
+  face_landmarks = (detection_result.face_landmarks[0]
+                    if detection_result and detection_result.face_landmarks else None)
+  virtual_landmarks = build_virtual_landmarks(face_landmarks)
+
+  angle_image = draw_angle_compare_image(
+      rgb_image,
+      detection_result,
+      angle_indices=(349, 346, 264))
+  if not cv2.imwrite(ANGLE_IMAGE_PATH, angle_image):
+    raise RuntimeError(f"角度比图写入失败: {ANGLE_IMAGE_PATH}")
+  print(f"角度比图已保存到: {ANGLE_IMAGE_PATH}")
 
   annotated_image = draw_landmarks_on_image(rgb_image, detection_result)
+  if face_landmarks is not None:
+    draw_gradient_double_arrow(
+        annotated_image,
+        face_landmarks,
+        start_spec=500,
+        end_spec=152,
+        anchor_spec=197,
+        virtual_landmarks=virtual_landmarks)
   if not cv2.imwrite(ANNOTATED_IMAGE_PATH, annotated_image):
     raise RuntimeError(f"处理后的图片写入失败: {ANNOTATED_IMAGE_PATH}")
   print(f"关键点连接图已保存到: {ANNOTATED_IMAGE_PATH}")
 
-  # 动图：原图与标注图之间的渐变
+  exit()
+  # 动图阶段：1) 外轮廓+最外阴影环 2) 内外轮廓环 3) 全部区域
   annotated_rgb = cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB)
-  frames_rgb = build_crossfade_frames(
+  outer_stage_rgb = cv2.cvtColor(
+      draw_landmarks_on_image(
+          rgb_image,
+          detection_result,
+          regions=["OUTER_CONTOUR", "OUTER_SHADOW"]),
+      cv2.COLOR_BGR2RGB)
+  inner_ring_stage_rgb = cv2.cvtColor(
+      draw_landmarks_on_image(
+          rgb_image,
+          detection_result,
+          regions=["OUTER_CONTOUR", "OUTER_SHADOW", "INNER_CONTOUR"]),
+      cv2.COLOR_BGR2RGB)
+
+  frames_rgb = []
+  append_crossfade_sequence(
+      frames_rgb,
       rgb_image,
+      outer_stage_rgb,
+      steps=ANIM_CROSSFADE_STEPS,
+      hold_end=0)
+  append_crossfade_sequence(
+      frames_rgb,
+      outer_stage_rgb,
+      inner_ring_stage_rgb,
+      steps=ANIM_CROSSFADE_STEPS,
+      hold_end=0)
+  append_crossfade_sequence(
+      frames_rgb,
+      inner_ring_stage_rgb,
       annotated_rgb,
       steps=ANIM_CROSSFADE_STEPS,
       hold_end=ANIM_HOLD_END_FRAMES)
+
   save_animated_webp(frames_rgb, ANNOTATED_ANIM_PATH, duration_ms=ANIM_FRAME_DURATION_MS)
 
 

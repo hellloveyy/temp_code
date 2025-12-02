@@ -6,3 +6,4 @@ venv
 node_modules
 shuziren/output/
 3DDFA-V3/
+.venv_mp

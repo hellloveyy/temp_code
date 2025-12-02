@@ -302,7 +302,7 @@ EXTRA_LANDMARK_RULES = {
 
 
 def _normalize_point_spec(point_spec):
-  """Normalize point spec to a comparable string key."""
+  """将点位定义规范化为便于比较的字符串键。"""
   if isinstance(point_spec, str):
     return point_spec.strip()
   if isinstance(point_spec, (int, np.integer)):
@@ -311,7 +311,7 @@ def _normalize_point_spec(point_spec):
 
 
 def _find_nearest_lower_idx(face_landmarks, anchor_idx):
-  """Find the closest landmark below anchor_idx (y 更大视为下方）。"""
+  """查找 anchor_idx 下方最近的关键点（y 更大视为更低）。"""
   if face_landmarks is None or anchor_idx is None:
     return None
 
@@ -345,7 +345,7 @@ def _find_nearest_lower_idx(face_landmarks, anchor_idx):
 
 
 def _mirror_landmark(anchor_lm, ref_lm):
-  """沿 ref->anchor 的方向继续等长生成新点。"""
+  """沿 ref->anchor 的方向对称生成一个等长的新点。"""
   if anchor_lm is None or ref_lm is None:
     return None
   nlm = landmark_pb2.NormalizedLandmark()
@@ -356,7 +356,7 @@ def _mirror_landmark(anchor_lm, ref_lm):
 
 
 def _compute_virtual_landmark(face_landmarks, virtual_idx, rules=None):
-  """Compute a derived landmark by mirroring anchor relative to reference."""
+  """依据规则对关键点做镜像计算，生成派生点。"""
   rules = rules or EXTRA_LANDMARK_RULES
   rule = rules.get(virtual_idx)
   if not rule:
@@ -390,7 +390,7 @@ def _compute_virtual_landmark(face_landmarks, virtual_idx, rules=None):
 
 
 def build_virtual_landmarks(face_landmarks, rules=None):
-  """Batch-compute all configured virtual landmarks."""
+  """批量计算配置好的所有虚拟关键点。"""
   virtual = {}
   if face_landmarks is None:
     return virtual
@@ -403,7 +403,7 @@ def build_virtual_landmarks(face_landmarks, rules=None):
 
 
 def _parse_pair_spec(pair_spec):
-  """Extract (start, end) specs from a pair definition."""
+  """从成对定义中解析起点与终点的描述。"""
   if isinstance(pair_spec, (list, tuple)) and len(pair_spec) >= 2:
     return pair_spec[0], pair_spec[1]
 
@@ -420,7 +420,7 @@ def _parse_pair_spec(pair_spec):
 
 
 def _parse_direction(val):
-  """Map direction hints to -1/0/1 for perpendicular offset."""
+  """将方向提示映射成 -1/0/1，控制垂直偏移方向。"""
   if isinstance(val, str):
     key = val.strip().lower()
     if key in ("left", "inner", "inside", "ccw", "counterclockwise", "-", "negative", "in"):
@@ -439,7 +439,7 @@ def _parse_direction(val):
 
 
 def _build_special_lookup(special_rules):
-  """Build lookup: (spec_a, spec_b) -> {'curvature': float, 'direction': float}."""
+  """构建特殊规则查询表：(起点,终点) -> {'curvature':..., 'direction':...}。"""
   lookup = {}
   for rule in special_rules:
     if not isinstance(rule, (list, tuple)):
@@ -473,7 +473,7 @@ def _build_special_lookup(special_rules):
 
 
 def draw_curved_segment(image, start_pt, end_pt, curvature, direction, color, thickness):
-  """Draw a quadratic Bézier arc between two points with controllable bend."""
+  """在两点间绘制可调弯曲度的二次贝塞尔弧线。"""
   curve_pts = sample_curved_segment(start_pt, end_pt, curvature, direction)
   if not curve_pts:
     cv2.line(image, tuple(start_pt), tuple(end_pt), color, thickness, lineType=cv2.LINE_AA)
@@ -489,7 +489,7 @@ def draw_curved_segment(image, start_pt, end_pt, curvature, direction, color, th
 
 
 def sample_curved_segment(start_pt, end_pt, curvature, direction):
-  """Return sampled integer points of a quadratic Bézier arc."""
+  """返回二次贝塞尔弧线的离散整数采样点。"""
   start = np.array(start_pt, dtype=np.float32)
   end = np.array(end_pt, dtype=np.float32)
   vec = end - start
@@ -516,7 +516,7 @@ def sample_curved_segment(start_pt, end_pt, curvature, direction):
 
 
 def resolve_landmark_point(face_landmarks, point_spec, virtual_landmarks=None):
-  """Support raw indices or custom specs like '31-111-0.3' (30% from 31 toward 111)."""
+  """解析点位描述，支持原始索引或'31-111-0.3'这类插值格式。"""
   if point_spec is None or face_landmarks is None:
     return None
 
@@ -566,7 +566,7 @@ def resolve_landmark_point(face_landmarks, point_spec, virtual_landmarks=None):
 
 
 def resolve_pixel_point(face_landmarks, point_spec, w, h, virtual_landmarks=None):
-  """Return pixel coords for point_spec; supports custom interpolation format."""
+  """将点位描述转换为像素坐标，支持插值点格式。"""
   lm = resolve_landmark_point(face_landmarks, point_spec, virtual_landmarks)
   if lm is None:
     return None
@@ -574,7 +574,7 @@ def resolve_pixel_point(face_landmarks, point_spec, w, h, virtual_landmarks=None
 
 
 def draw_dashed_path(image, points, color, thickness, dash_length, gap_length):
-  """Draw dashed polyline along given points; keeps dash pattern across segments."""
+  """沿给定点集绘制虚线路径，跨线段保持统一的虚线节奏。"""
   if image is None or points is None or len(points) < 2:
     return
 
@@ -630,7 +630,7 @@ def draw_gradient_double_arrow(image,
                                thickness=None,
                                extend_ratio=GRADIENT_ARROW_EXT_RATIO,
                                tip_length=GRADIENT_ARROW_TIP_LENGTH):
-  """Draw two outward arrows from anchor到两端，渐变起于 anchor。"""
+  """从锚点向两端绘制渐变双箭头，颜色由锚点向外过渡。"""
   if image is None or face_landmarks is None:
     return
 
@@ -658,6 +658,7 @@ def draw_gradient_double_arrow(image,
   end_c = np.array(end_color, dtype=np.float32)
 
   def _draw_one_leg(target_pt):
+    """绘制从锚点到单个目标点的渐变箭头。"""
     anchor = np.array(anchor_pt, dtype=np.float32)
     target = np.array(target_pt, dtype=np.float32)
     vec = target - anchor
@@ -700,7 +701,7 @@ def draw_gradient_double_arrow(image,
 
 
 def draw_corner_arc(image, center, pt_a, pt_b, radius, color, thickness):
-  """Draw a small arc at the angle formed by pt_a-center-pt_b."""
+  """在 pt_a-center-pt_b 形成的夹角处绘制小弧线标记。"""
   if image is None or center is None or pt_a is None or pt_b is None:
     return
   if radius is None or radius <= 0 or thickness is None or thickness <= 0:
@@ -750,7 +751,7 @@ def draw_region_polygon(annotated_image,
                         dash_length,
                         gap_length,
                         virtual_landmarks=None):
-  """Draw a closed region with optional curved edges derived from point specs."""
+  """按点位描述绘制闭合区域，可应用弧线规则，并返回实际路径。"""
   if annotated_image is None or face_landmarks is None or not region_indices:
     return []
 
@@ -825,12 +826,13 @@ def draw_region_polygon(annotated_image,
 
 
 def fill_between_paths(annotated_image, path_a, path_b, fill_color, fill_alpha):
-  """Fill the ring area between two closed paths (outer minus inner)."""
+  """填充两个闭合路径之间的环形区域（外减内）。"""
   if (annotated_image is None or not path_a or not path_b or
       fill_alpha is None or fill_alpha <= 0):
     return
 
   def _contour_area(path):
+    """计算单个路径的轮廓面积，返回绝对值。"""
     if not path:
       return 0.0
     cnt = np.array(path, dtype=np.float32).reshape(-1, 1, 2)
@@ -857,7 +859,7 @@ def fill_between_paths(annotated_image, path_a, path_b, fill_color, fill_alpha):
 
 
 def crop_face_region(rgb_image, padding_ratio=0.25, top_extra_ratio=0.2, min_crop_size=256):
-  """Crop face area with optional padding to keep output tidy."""
+  """裁剪人脸区域并添加可选留白，使输出构图更规整。"""
   if rgb_image.size == 0:
     return rgb_image
 
@@ -897,6 +899,7 @@ def crop_face_region(rgb_image, padding_ratio=0.25, top_extra_ratio=0.2, min_cro
       y_min_px = max(0, y_min_px - extra_top)
 
   def _ensure_min(cur_min, cur_max, limit, max_bound):
+    """确保裁剪区域达到最小尺寸，不足时按需扩展。"""
     span = cur_max - cur_min
     if span >= limit:
       return cur_min, cur_max
@@ -918,7 +921,7 @@ def load_image_rgb_upright(image_path: str,
                            padding_ratio: float = 0.25,
                            top_extra_ratio: float = 0.2,
                            min_crop_size: int = 256):
-  """Load RGB image, fix EXIF rotation; optional face crop keeps composition tight."""
+  """加载 RGB 图像并修正 EXIF 旋转，可选自动裁脸保持构图紧凑。"""
   if Image is not None and ImageOps is not None:
     with Image.open(image_path) as img:
       img = ImageOps.exif_transpose(img)
@@ -940,7 +943,7 @@ def load_image_rgb_upright(image_path: str,
 
 
 def draw_landmarks_on_image(rgb_image, detection_result, regions=None):
-  """Draw configured face regions (T 区与新增闭合区域，支持弧线规则）。"""
+  """按配置绘制面部区域（含 T 区与闭合区域，支持弧线规则）。"""
   annotated_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
   if not detection_result.face_landmarks:
     return annotated_image
@@ -1015,7 +1018,7 @@ def draw_landmarks_on_image(rgb_image, detection_result, regions=None):
 
 
 def draw_angle_compare_image(rgb_image, detection_result, angle_indices=ANGLE_INDICES_DEFAULT):
-  """Draw a thick white dashed path for the angle compare view."""
+  """生成用于角度比对的粗白色虚线路径图。"""
   bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
   if not detection_result or not detection_result.face_landmarks:
     return bgr_image
@@ -1071,6 +1074,7 @@ def draw_angle_compare_image(rgb_image, detection_result, angle_indices=ANGLE_IN
 
 
 def create_face_landmarker():
+  """创建并返回 MediaPipe 人脸关键点检测器。"""
   base_options = python.BaseOptions(model_asset_path="shuziren/face_landmarker.task")
   options = vision.FaceLandmarkerOptions(
       base_options=base_options,
@@ -1081,7 +1085,7 @@ def create_face_landmarker():
 
 
 def build_crossfade_frames(start_rgb, end_rgb, steps=10, hold_end=0):
-  """Generate cross-fade frames from start to end."""
+  """生成从起始帧到结束帧的渐变过渡序列。"""
   if not isinstance(start_rgb, np.ndarray) or not isinstance(end_rgb, np.ndarray):
     return []
   if start_rgb.shape != end_rgb.shape:
@@ -1099,7 +1103,7 @@ def build_crossfade_frames(start_rgb, end_rgb, steps=10, hold_end=0):
 
 
 def append_crossfade_sequence(frames, start_rgb, end_rgb, steps, hold_end=0):
-  """Append crossfade frames to existing list, avoiding duplicate first frame."""
+  """在现有帧列表后追加淡入淡出序列，自动去重首帧。"""
   seq = build_crossfade_frames(start_rgb, end_rgb, steps=steps, hold_end=hold_end)
   if not seq:
     return
@@ -1110,7 +1114,7 @@ def append_crossfade_sequence(frames, start_rgb, end_rgb, steps, hold_end=0):
 
 
 def save_animated_webp(frames_rgb, save_path, duration_ms=600):
-  """Save a simple animated webp; frames_rgb: list of RGB ndarray."""
+  """将 RGB 帧序列保存为 WebP 动图。"""
   if Image is None:
     print("Pillow 未安装，跳过 WebP 动图输出。")
     return
@@ -1130,6 +1134,7 @@ def save_animated_webp(frames_rgb, save_path, duration_ms=600):
 
 
 def main():
+  """示例入口：检测人脸并输出角度比图与关键点连线图。"""
   rgb_image, mp_image = load_image_rgb_upright(
       IMAGE_PATH,
       do_crop=False)

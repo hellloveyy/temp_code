@@ -20,6 +20,8 @@ ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
 ANNOTATED_ANIM_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.webp"
 ANGLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_angle.jpg"
 SEVEN_LINE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_7line.jpg"
+CIRCLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_circle.jpg"
+NOSE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_nose.jpg"
 
 # 动图相关配置
 ANIM_CROSSFADE_STEPS = 10      # 渐变帧更少，前段更快
@@ -70,6 +72,44 @@ SEVEN_LINE_CURVED_DOUBLE_ARROWS = [
 # 七线图基点：仅作为起始点，不绘制箭头
 SEVEN_LINE_ANCHOR_POINTS = {"117", "116", "227", "346", "345", "447"}
 
+# 环形图用的曲线双箭头，每项: [[起点, 终点], 弧度系数, 方向]
+CIRCLE_LINE_CURVED_DOUBLE_ARROWS = [
+    [[10, 501], 0.3, -1],
+    [[10, 502], 0.3, 1],
+    [[151, "505-503-0.5"], 0.2, -1],
+    [[151, "506-504-0.5"], 0.2, 1],
+    [[9, "505-21-0.4"], 0.15, -1],
+    [[9, "506-251-0.4"], 0.15, 1],
+    [[197, 162], 0.2, -1],
+    [[197, 389], 0.2, 1],
+    [[1, 227], 0.2, -1],
+    [[1, 447], 0.2, 1],
+    [[13, 177], 0.2, -1],
+    [[13, 401], 0.2, 1],
+    [[199, 172], 0.2, -1],
+    [[199, 397], 0.2, 1],
+]
+CIRCLE_LINE_ANCHOR_POINTS = {"10", "151", "9","197","1","13","199"}
+
+## 环形图附加点
+CIRCLE_LINE_EXTRA_LEFT_POINTS = [116,136,148,84,61,50]
+CIRCLE_LINE_EXTRA_RIGHT_POINTS = [345,365,377,314,291,280]
+CIRCLE_LINE_EXTRA_LEFT_POINTS_SPECIAL = [
+  [[116,136],0.1,1],
+  [[136,148],0.1,1],
+  [[148,84],0.8,-1],
+  [[84,61],0.1,-1],
+  [[61,50],0.1,-1],
+  [[50,116],0.1,1],
+]
+CIRCLE_LINE_EXTRA_RIGHT_POINTS_SPECIAL = [
+  [[345,365],0.1,-1],
+  [[365,377],0.1,-1],
+  [[377,314],0.8,1],
+  [[314,291],0.1,1],
+  [[291,280],0.1,1],
+  [[280,345],0.1,-1],
+]
 # 光区-T区闭合关键点 
 T_ZONE_INDICES = [66, 107, "55-9-0.5", "8-55-0.3", '45-220-0.3', 1, '275-440-0.3',"8-285-0.3","285-9-0.5", 336, 296, "334-296-0.25","334-299-0.25", "10-151-0.3", "105-69-0.25","105-66-0.25"]
 # 每个子项: [[起点, 终点], 弧度系数, 方向]。方向>0 沿起点->终点向右手法线偏移，<0 向左偏移。
@@ -1245,7 +1285,7 @@ def save_animated_webp(frames_rgb, save_path, duration_ms=600):
       optimize=True)
   print(f"动图已保存到: {save_path}")
 
-def draw_seven_line_image(rgb_image, detection_result):
+def draw_seven_line_image(rgb_image, detection_result, rules=SEVEN_LINE_CURVED_DOUBLE_ARROWS, anchor_points=SEVEN_LINE_ANCHOR_POINTS):
   """绘制七线图。"""
   bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
   if not detection_result or not detection_result.face_landmarks:
@@ -1258,7 +1298,7 @@ def draw_seven_line_image(rgb_image, detection_result):
       GRADIENT_ARROW_THICKNESS_MIN,
       int(max(h, w) / GRADIENT_ARROW_THICKNESS_DIVISOR))
 
-  for rule in SEVEN_LINE_CURVED_DOUBLE_ARROWS:
+  for rule in rules:
     if not isinstance(rule, (list, tuple)) or len(rule) < 3:
       continue
     pair_spec, curvature, direction = rule[0], rule[1], rule[2]
@@ -1286,8 +1326,8 @@ def draw_seven_line_image(rgb_image, detection_result):
     if start_pt is None or end_pt is None:
       continue
 
-    start_has_arrow = _normalize_point_spec(start_spec) not in SEVEN_LINE_ANCHOR_POINTS
-    end_has_arrow = _normalize_point_spec(end_spec) not in SEVEN_LINE_ANCHOR_POINTS
+    start_has_arrow = _normalize_point_spec(start_spec) not in anchor_points
+    end_has_arrow = _normalize_point_spec(end_spec) not in anchor_points
 
     draw_gradient_curved_double_arrow_line(
         bgr_image,
@@ -1302,6 +1342,101 @@ def draw_seven_line_image(rgb_image, detection_result):
         tip_length=GRADIENT_ARROW_TIP_LENGTH,
         show_start_arrow=start_has_arrow,
         show_end_arrow=end_has_arrow)
+
+  return bgr_image
+
+def draw_circle_line_extra_sides(rgb_image,
+                                 detection_result,
+                                 left_points=None,
+                                 right_points=None,
+                                 left_special=None,
+                                 right_special=None,
+                                 color=(136, 40, 110),
+                                 base_bgr_image=None):
+  """按左右各一条闭合虚线绘制环形图附加点，不区分内外圈。
+
+  - 点位格式支持索引或“a-b-ratio”插值。
+  - special 规则同其他区域，形如 [[start, end], curvature, direction]。
+  - 默认读取文件顶部的 CIRCLE_LINE_EXTRA_* 配置。
+  """
+  if base_bgr_image is not None:
+    bgr_image = base_bgr_image
+  else:
+    bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+
+  if not detection_result or not detection_result.face_landmarks:
+    return bgr_image
+
+  h, w, _ = bgr_image.shape
+  face_landmarks = detection_result.face_landmarks[0]
+  virtual_landmarks = build_virtual_landmarks(face_landmarks)
+
+  max_dim = max(h, w)
+  line_scale = max(2, int(max_dim / 4000))
+  line_thickness = line_scale
+  dash_length = max(6, line_scale * 12)
+  gap_length = max(4, line_scale * 8)
+
+  def _draw_side(point_specs, special_rules):
+    specs = point_specs or []
+    pts = []
+    spec_keys = []
+    for spec in specs:
+      pt = resolve_pixel_point(face_landmarks, spec, w, h, virtual_landmarks)
+      if pt is not None:
+        pts.append(pt)
+        spec_keys.append(_normalize_point_spec(spec))
+
+    if len(pts) < 2:
+      return
+    if pts[0] != pts[-1]:
+      pts.append(pts[0])
+      spec_keys.append(spec_keys[0])
+
+    special_lookup = _build_special_lookup(special_rules or [])
+    seg_count = len(pts) - 1
+    for i in range(seg_count):
+      start = pts[i]
+      end = pts[i + 1]
+      key = (spec_keys[i], spec_keys[i + 1])
+      special = special_lookup.get(key)
+      invert = False
+      if special is None:
+        rev_key = (key[1], key[0])
+        special = special_lookup.get(rev_key)
+        invert = special is not None
+
+      if special is not None:
+        dir_sign = special["direction"]
+        if invert:
+          dir_sign = -dir_sign
+        curve_pts = sample_curved_segment(
+            start,
+            end,
+            curvature=special["curvature"],
+            direction=dir_sign)
+        if curve_pts:
+          draw_dashed_path(
+              bgr_image,
+              curve_pts,
+              color=color,
+              thickness=line_thickness,
+              dash_length=dash_length,
+              gap_length=gap_length)
+          continue
+
+      draw_dashed_path(
+          bgr_image,
+          [start, end],
+          color=color,
+          thickness=line_thickness,
+          dash_length=dash_length,
+          gap_length=gap_length)
+
+  _draw_side(left_points if left_points is not None else CIRCLE_LINE_EXTRA_LEFT_POINTS,
+             left_special if left_special is not None else CIRCLE_LINE_EXTRA_LEFT_POINTS_SPECIAL)
+  _draw_side(right_points if right_points is not None else CIRCLE_LINE_EXTRA_RIGHT_POINTS,
+             right_special if right_special is not None else CIRCLE_LINE_EXTRA_RIGHT_POINTS_SPECIAL)
 
   return bgr_image
 
@@ -1325,7 +1460,7 @@ def main():
     raise RuntimeError(f"角度比图写入失败: {ANGLE_IMAGE_PATH}")
   print(f"角度比图已保存到: {ANGLE_IMAGE_PATH}")
 
-  seven_line_image = draw_seven_line_image(rgb_image, detection_result)
+  seven_line_image = draw_seven_line_image(rgb_image, detection_result, rules=SEVEN_LINE_CURVED_DOUBLE_ARROWS, anchor_points=SEVEN_LINE_ANCHOR_POINTS)
   if face_landmarks is not None:
     draw_gradient_double_arrow(
         seven_line_image,
@@ -1337,6 +1472,15 @@ def main():
   if not cv2.imwrite(SEVEN_LINE_IMAGE_PATH, seven_line_image):
     raise RuntimeError(f"七线图写入失败: {SEVEN_LINE_IMAGE_PATH}")
   print(f"七线图已保存到: {SEVEN_LINE_IMAGE_PATH}")
+
+  circle_line_image = draw_seven_line_image(rgb_image, detection_result, rules=CIRCLE_LINE_CURVED_DOUBLE_ARROWS, anchor_points=CIRCLE_LINE_ANCHOR_POINTS)
+  circle_line_image = draw_circle_line_extra_sides(
+      rgb_image,
+      detection_result,
+      base_bgr_image=circle_line_image)
+  if not cv2.imwrite(CIRCLE_IMAGE_PATH, circle_line_image):
+    raise RuntimeError(f"环形图写入失败: {CIRCLE_IMAGE_PATH}")
+  print(f"环形图已保存到: {CIRCLE_IMAGE_PATH}")
 
 
   annotated_image = draw_landmarks_on_image(rgb_image, detection_result)

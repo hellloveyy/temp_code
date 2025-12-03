@@ -36,13 +36,13 @@ response = client.chat.completions.create(
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("用户8.jpg")
+                            "url": encode_image("张菡1.jpg")
                         }
                     },
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("用户8-2.jpg")
+                            "url": encode_image("张菡1-2.jpg")
                         }
                     }
                 ]

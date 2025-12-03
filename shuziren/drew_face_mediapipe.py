@@ -17,7 +17,7 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户8.jpg"
+IMAGE_PATH = "shuziren/用户1-2.jpg"
 OUTPUT_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_annotated.jpg" # 全面部关键点图
 EYE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_eyes.jpg" # 眼部截图
 CROSS_LINES_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_cross_lines.jpg" # 对称十字线
@@ -25,16 +25,9 @@ THREE_TING_FIVE_EYE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_three_ting_
 NOSE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_nose.jpg" # 鼻部截图
 LIPS_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_lips.jpg" # 唇部截图
 
-# 通过症状判断要绘制的线条，以动图的形式，显示-隐藏切换
 
 EYE_BOUNDARY_INDICES = [54, 234, 454, 284]
-# 面部最外轮廓
-# FACE_OVAL_INDICES = [
-#   10, 338, 297, 332, 284, 251, 389, 356, 454, 323,
-#   361, 288, 397, 365, 379, 378, 400, 377, 152, 148,
-#   176, 149, 150, 136, 172, 58, 132, 93, 234, 127,
-#   162, 21, 54, 103, 67, 109, 10
-# ]
+
 
 CUSTOM_POINT_PATTERN = re.compile(r"^(\d+)\s*-\s*(\d+)\s*-\s*([0-9]*\.?[0-9]+)\s*$")
 
@@ -303,7 +296,7 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
 
   # 关键点
   line_scale = max(1, int(max(annotated_image.shape[:2]) / 4000))
-  print("line_scale: ", line_scale)
+  # print("line_scale: ", line_scale)
   point_spec = solutions.drawing_utils.DrawingSpec(color=(0, 255, 0), thickness=line_scale, circle_radius=line_scale)
   # 网格 RGB =》 BGR
   tessellation_spec = solutions.drawing_utils.DrawingSpec(color=(255, 255, 0), thickness=line_scale, circle_radius=line_scale)
@@ -315,8 +308,8 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
   
   custom_features = [
         # {
-        #     "name": "左侧法令纹",
-        #     "indices": [49, 129, 203, 206, 216],
+        #     "name": "四高三低",
+        #     "indices": [],
         #     "thickness": thick_line, 
         #     "is_closed": False,
         #     "smooth": True,      # 开启平滑
@@ -354,9 +347,9 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
     h, w, _ = annotated_image.shape
     long_side = max(h, w)
     font_scale = long_side / 10000.0
-    print("font_scale: ", font_scale)
+    # print("font_scale: ", font_scale)
     label_thickness = max(1, int(long_side / 10000.0))
-    print("label_thickness: ", label_thickness)
+    # print("label_thickness: ", label_thickness)
     xs = [int(lm.x * w) for lm in face_landmarks]
     ys = [int(lm.y * h) for lm in face_landmarks]
     min_face_x = max(0, min(xs))
@@ -662,7 +655,7 @@ image = mp_image or mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
 detection_result = detector.detect(image)
 
 # 步骤 5：处理检测结果（此处为将其可视化）。
-annotated_image = draw_landmarks_on_image(rgb_image, detection_result, False)
+annotated_image = draw_landmarks_on_image(rgb_image, detection_result, True)
 
 if cv2.imwrite(OUTPUT_IMAGE_PATH, annotated_image):
   print(f"处理后的图片已保存到: {OUTPUT_IMAGE_PATH}")

@@ -110,6 +110,34 @@ CIRCLE_LINE_EXTRA_RIGHT_POINTS_SPECIAL = [
   [[291,280],0.1,1],
   [[280,345],0.1,-1],
 ]
+
+# 鼻部三段关键点
+NOSE_UPPER_POINT_SETS = [343,"346-347-0.5","425-280-0.3",343]
+NOSE_UPPER_POINT_SETS_SPECIAL = [
+  [[343,"346-347-0.5"],0.2,1],
+  [["346-347-0.5","425-280-0.3"],0.1,1],
+  [["425-280-0.3",343],0.3,-1],
+]
+NOSE_MIDDLE_POINT_SETS = ["355-429-0.2","425-280-0.2","436-425-0.1","355-429-0.2"]
+NOSE_MIDDLE_POINT_SETS_SPECIAL = [
+  [["355-429-0.2","425-280-0.2"],0.2,1],
+  [["425-280-0.2","436-425-0.1"],0.2,-1],
+  [["436-425-0.1","355-429-0.2"],0.15,-1],
+]
+NOSE_LOWER_POINT_SETS = [429,436,"410-273-0.5",327,429]
+NOSE_LOWER_POINT_SETS_SPECIAL = [
+  [[429,436],0.1,1],
+  [["436","410-273-0.5"],0.1,-1],
+  [["410-273-0.5",327],0.4,1],
+  [[327,429],0.3,1],
+]
+NOSE_SECTION_COLOR = (255, 255, 255)  # 统一白色
+NOSE_SECTION_ALPHAS = {
+    "upper": 0.45,   # 上段更透
+    "middle": 0.85,  # 中段适中
+    "lower": 0.55,   # 下段最实
+}
+
 # 光区-T区闭合关键点 
 T_ZONE_INDICES = [66, 107, "55-9-0.5", "8-55-0.3", '45-220-0.3', 1, '275-440-0.3',"8-285-0.3","285-9-0.5", 336, 296, "334-296-0.25","334-299-0.25", "10-151-0.3", "105-69-0.25","105-66-0.25"]
 # 每个子项: [[起点, 终点], 弧度系数, 方向]。方向>0 沿起点->终点向右手法线偏移，<0 向左偏移。
@@ -1345,6 +1373,167 @@ def draw_seven_line_image(rgb_image, detection_result, rules=SEVEN_LINE_CURVED_D
 
   return bgr_image
 
+
+def draw_nose_line_image(rgb_image,
+                         detection_result,
+                         upper_points=None,
+                         middle_points=None,
+                         lower_points=None,
+                         colors=None,
+                         alphas=None,
+                         close_path=False,
+                         base_bgr_image=None):
+  """绘制鼻部三段线条图，分上/中/下三组关键点。"""
+  if base_bgr_image is not None:
+    bgr_image = base_bgr_image
+  else:
+    bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+
+  if not detection_result or not detection_result.face_landmarks:
+    return bgr_image
+
+  h, w, _ = bgr_image.shape
+  face_landmarks = detection_result.face_landmarks[0]
+  virtual_landmarks = build_virtual_landmarks(face_landmarks)
+
+  max_dim = max(h, w)
+  line_scale = max(2, int(max_dim / 4000))
+  line_thickness = line_scale
+  dash_length = max(6, line_scale * 12)
+  gap_length = max(4, line_scale * 8)
+
+  default_color = NOSE_SECTION_COLOR
+  section_colors = colors if colors is not None else {
+      "upper": default_color,
+      "middle": default_color,
+      "lower": default_color,
+  }
+  section_alphas = alphas if alphas is not None else NOSE_SECTION_ALPHAS
+
+  def _normalize_sets(raw_sets):
+    """将传入的点集统一为列表的列表结构。"""
+    if not raw_sets:
+      return []
+    if isinstance(raw_sets, (str, bytes)):
+      return [[raw_sets]]
+    if any(isinstance(item, (list, tuple)) for item in raw_sets):
+      return [list(item) if isinstance(item, (list, tuple)) else [item] for item in raw_sets]
+    return [list(raw_sets)]
+
+  def _get_alpha(name):
+    if isinstance(section_alphas, dict):
+      val = section_alphas.get(name, 1.0)
+    else:
+      val = section_alphas
+    try:
+      return max(0.0, min(1.0, float(val)))
+    except (TypeError, ValueError):
+      return 1.0
+
+  def _get_color(name):
+    if isinstance(section_colors, dict):
+      return section_colors.get(name, default_color)
+    return section_colors
+
+  def _build_path(point_specs, special_lookup):
+    """根据点位与特殊规则生成折线/曲线路径。"""
+    pts = []
+    spec_keys = []
+    for spec in point_specs or []:
+      pt = resolve_pixel_point(face_landmarks, spec, w, h, virtual_landmarks)
+      if pt is not None:
+        pts.append(pt)
+        spec_keys.append(_normalize_point_spec(spec))
+
+    if len(pts) < 2:
+      return []
+
+    is_closed = close_path
+    if pts[0] == pts[-1]:
+      pts = pts[:-1]
+      spec_keys = spec_keys[:-1]
+      is_closed = True
+
+    n = len(pts)
+    if n < 2:
+      return []
+
+    seg_count = n if is_closed else n - 1
+    path = []
+
+    for i in range(seg_count):
+      start = pts[i]
+      end = pts[(i + 1) % n]
+      key = (spec_keys[i], spec_keys[(i + 1) % n])
+      special = special_lookup.get(key) if special_lookup else None
+      invert = False
+      if special is None and special_lookup:
+        rev_key = (key[1], key[0])
+        special = special_lookup.get(rev_key)
+        invert = special is not None
+
+      if special is not None:
+        dir_sign = -special["direction"] if invert else special["direction"]
+        seg_pts = sample_curved_segment(
+            start,
+            end,
+            curvature=special["curvature"],
+            direction=dir_sign)
+      else:
+        seg_pts = [start, end]
+
+      seg_pts = [tuple(p) for p in seg_pts or []]
+      if not seg_pts:
+        continue
+      if path and path[-1] == seg_pts[0]:
+        path.extend(seg_pts[1:])
+      else:
+        path.extend(seg_pts)
+
+    return path
+
+  section_defs = [
+      ("upper",
+       upper_points if upper_points is not None else NOSE_UPPER_POINT_SETS,
+       NOSE_UPPER_POINT_SETS_SPECIAL),
+      ("middle",
+       middle_points if middle_points is not None else NOSE_MIDDLE_POINT_SETS,
+       NOSE_MIDDLE_POINT_SETS_SPECIAL),
+      ("lower",
+       lower_points if lower_points is not None else NOSE_LOWER_POINT_SETS,
+       NOSE_LOWER_POINT_SETS_SPECIAL),
+  ]
+
+  for name, point_sets, special_rules in section_defs:
+    color = _get_color(name)
+    alpha = _get_alpha(name)
+    if alpha <= 0:
+      continue
+    special_lookup = _build_special_lookup(special_rules or [])
+    for path_specs in _normalize_sets(point_sets):
+      path = _build_path(path_specs, special_lookup)
+      if len(path) < 2:
+        continue
+      overlay = bgr_image.copy()
+      draw_dashed_path(
+          overlay,
+          path,
+          color=color,
+          thickness=line_thickness,
+          dash_length=dash_length,
+          gap_length=gap_length)
+      if alpha >= 1.0:
+        bgr_image = overlay
+      else:
+        bgr_image = cv2.addWeighted(
+            overlay,
+            alpha,
+            bgr_image,
+            1.0 - alpha,
+            0.0)
+
+  return bgr_image
+
 def draw_circle_line_extra_sides(rgb_image,
                                  detection_result,
                                  left_points=None,
@@ -1472,6 +1661,16 @@ def main():
   if not cv2.imwrite(SEVEN_LINE_IMAGE_PATH, seven_line_image):
     raise RuntimeError(f"七线图写入失败: {SEVEN_LINE_IMAGE_PATH}")
   print(f"七线图已保存到: {SEVEN_LINE_IMAGE_PATH}")
+
+  nose_line_image = draw_nose_line_image(
+      rgb_image,
+      detection_result,
+      upper_points=NOSE_UPPER_POINT_SETS,
+      middle_points=NOSE_MIDDLE_POINT_SETS,
+      lower_points=NOSE_LOWER_POINT_SETS)
+  if not cv2.imwrite(NOSE_IMAGE_PATH, nose_line_image):
+    raise RuntimeError(f"鼻部线条图写入失败: {NOSE_IMAGE_PATH}")
+  print(f"鼻部线条图已保存到: {NOSE_IMAGE_PATH}")
 
   circle_line_image = draw_seven_line_image(rgb_image, detection_result, rules=CIRCLE_LINE_CURVED_DOUBLE_ARROWS, anchor_points=CIRCLE_LINE_ANCHOR_POINTS)
   circle_line_image = draw_circle_line_extra_sides(

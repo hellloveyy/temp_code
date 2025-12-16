@@ -1,0 +1,910 @@
+<!-- 
+cd temp_code
+
+/Users/lizhihua/.venvs/py312/bin/python -m http.server 8000
+/Users/lizhihua/.venvs/py312/bin/python /Users/lizhihua/Downloads/temp_code/shuziren/api_server.py
+访问：`http://localhost:8000/shuziren/report_renderer.html?id=1` 
+-->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>面部分析报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        /* 顶部照片区域 */
+        .photo-section {
+            padding: 20px;
+            background: #fff;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .photo-item {
+            text-align: center;
+        }
+
+        .photo-item img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .photo-item img:hover {
+            transform: scale(1.02);
+        }
+
+        .photo-label {
+            font-size: 13px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* 分区标题 */
+        .section {
+            padding: 20px;
+            background: #fff;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .subsection-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 20px 0 12px;
+        }
+
+        .sub-subsection-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #555;
+            margin: 15px 0 10px;
+        }
+
+        /* 列表项 */
+        .item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #fafafa;
+            border-radius: 6px;
+        }
+
+        .item-prefix {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .item-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* 图片列表 */
+        .image-list {
+            display: grid;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .image-list.horizontal {
+            grid-template-columns: 1fr;
+        }
+
+        .image-list.vertical {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .image-list img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .image-list img:hover {
+            transform: scale(1.02);
+        }
+
+        /* 分隔符 */
+        .splitter {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            margin: 10px 0;
+        }
+
+        .splitter-text {
+            display: inline-block;
+            font-size: 14px;
+            color: #999;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .splitter-text::before,
+        .splitter-text::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .splitter-text::before {
+            right: 100%;
+            margin-right: 10px;
+        }
+
+        .splitter-text::after {
+            left: 100%;
+            margin-left: 10px;
+        }
+
+        /* 嵌套层级 */
+        .nested-1 {
+            padding-left: 0;
+        }
+
+        .nested-2 {
+            padding-left: 15px;
+        }
+
+        .nested-3 {
+            padding-left: 30px;
+        }
+
+        /* SKU商品 */
+        .sku-list {
+            display: grid;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .sku-item {
+            padding: 10px;
+            background: #f0f9ff;
+            border-radius: 6px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        /* 固定侧边栏 - 左右各一张 */
+        .floating-photo {
+            position: fixed;
+            top: 60px;
+            width: 550px;
+            height: calc(100vh - 120px);
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+            padding: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 80;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .floating-photo.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .floating-photo.left {
+            left: 12px;
+        }
+
+        .floating-photo.right {
+            right: 12px;
+        }
+
+        .floating-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .floating-photo img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+        }
+
+        .floating-photo .sidebar-label {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 图片预览模态框 */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-modal.show {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-modal .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .image-modal .close-btn:hover {
+            color: #ff6b6b;
+        }
+
+        .image-modal .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .image-modal .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .image-modal .prev-btn {
+            left: 30px;
+        }
+
+        .image-modal .next-btn {
+            right: 30px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1850px) {
+            .floating-photo {
+                display: none;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .photo-grid {
+                gap: 10px;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+
+            .image-modal .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 30px;
+            }
+
+            .image-modal .prev-btn {
+                left: 10px;
+            }
+
+            .image-modal .next-btn {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 固定侧边栏：左（正面照）右（侧面照） -->
+    <div class="floating-photo left" id="floatingFront">
+        <img id="sidebarFront" alt="正面照">
+        <div class="sidebar-label">正面照</div>
+    </div>
+    <div class="floating-photo right" id="floatingSide">
+        <img id="sidebarSide" alt="侧面照">
+        <div class="sidebar-label">侧面照</div>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div class="image-modal" id="imageModal">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <span class="nav-btn prev-btn" id="prevImage">&lt;</span>
+        <img id="modalImage" src="" alt="预览">
+        <span class="nav-btn next-btn" id="nextImage">&gt;</span>
+    </div>
+
+    <div class="container" id="app"></div>
+
+    <script>
+        // 渲染函数
+        function renderReport(data) {
+            const app = document.getElementById('app');
+            let html = '';
+
+            // 渲染顶部照片
+            if (data.front_photo_url || data.side_photo_url) {
+                html += `
+                    <div class="photo-section">
+                        <div class="photo-grid">
+                            ${data.front_photo_url ? `
+                                <div class="photo-item">
+                                    <img src="${data.front_photo_url}" alt="正面照">
+                                    <div class="photo-label">正面照</div>
+                                </div>
+                            ` : ''}
+                            ${data.side_photo_url ? `
+                                <div class="photo-item">
+                                    <img src="${data.side_photo_url}" alt="侧面照">
+                                    <div class="photo-label">侧面照</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 渲染sections
+            if (data.sections && data.sections.length > 0) {
+                data.sections.forEach(section => {
+                    html += renderSection(section);
+                });
+            }
+
+            app.innerHTML = html;
+        }
+
+        function renderSection(section, level = 0) {
+            // 处理分隔符
+            if (section.splitter) {
+                return `
+                    <div class="splitter">
+                        <span class="splitter-text">${section.splitter}</span>
+                    </div>
+                `;
+            }
+
+            let html = '';
+            const nestClass = `nested-${level}`;
+
+            // 开始section容器
+            html += `<div class="section ${nestClass}">`;
+
+            // section标题
+            if (section.data && section.data.section_title) {
+                const titleClass = level === 0 ? 'section-title' : level === 1 ? 'subsection-title' : 'sub-subsection-title';
+                html += `<div class="${titleClass}">${section.data.section_title}</div>`;
+            } else if (section.section_title) {
+                const titleClass = level === 0 ? 'section-title' : level === 1 ? 'subsection-title' : 'sub-subsection-title';
+                html += `<div class="${titleClass}">${section.section_title}</div>`;
+            }
+
+            // 渲染图片列表（section级别）
+            if (section.data && section.data.image_list && section.data.image_list.length > 0) {
+                const horizontal = section.data.image_display_horizontal ? 'horizontal' : 'vertical';
+                html += `<div class="image-list ${horizontal}">`;
+                section.data.image_list.forEach(img => {
+                    html += `<img src="${img}" alt="分析图">`;
+                });
+                html += `</div>`;
+            }
+
+            // 处理data中的内容
+            if (section.data) {
+                // 处理items数组
+                if (section.data.items && Array.isArray(section.data.items)) {
+                    section.data.items.forEach(item => {
+                        html += renderItem(item, level + 1);
+                    });
+                }
+
+                // 处理特殊的嵌套结构 (如 three_court_five_eye)
+                for (let key in section.data) {
+                    if (key !== 'items' && key !== 'section_title' && key !== 'image_list' && key !== 'image_display_horizontal' && typeof section.data[key] === 'object') {
+                        html += renderNestedData(section.data[key], level + 1);
+                    }
+                }
+            }
+
+            // 渲染items（非data包裹的）
+            if (section.items && Array.isArray(section.items)) {
+                section.items.forEach(item => {
+                    html += renderItem(item, level + 1);
+                });
+            }
+
+            // 渲染image_list（section级别的）
+            if (section.image_list && section.image_list.length > 0) {
+                const horizontal = section.image_display_horizontal ? 'horizontal' : 'vertical';
+                html += `<div class="image-list ${horizontal}">`;
+                section.image_list.forEach(img => {
+                    html += `<img src="${img}" alt="分析图">`;
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderNestedData(data, level = 0) {
+            let html = '';
+
+            if (data.section_title) {
+                const titleClass = level === 1 ? 'subsection-title' : 'sub-subsection-title';
+                html += `<div class="${titleClass}">${data.section_title}</div>`;
+            }
+
+            // 图片列表
+            if (data.image_list && data.image_list.length > 0) {
+                const horizontal = data.image_display_horizontal ? 'horizontal' : 'vertical';
+                html += `<div class="image-list ${horizontal}">`;
+                data.image_list.forEach(img => {
+                    html += `<img src="${img}" alt="分析图">`;
+                });
+                html += `</div>`;
+            }
+
+            // items
+            if (data.items) {
+                if (Array.isArray(data.items)) {
+                    data.items.forEach(item => {
+                        html += renderItem(item, level + 1);
+                    });
+                } else if (typeof data.items === 'object') {
+                    // items是对象（如facial_lines中的情况）
+                    html += renderItem(data.items, level + 1);
+                }
+            }
+
+            return html;
+        }
+
+        function renderItem(item, level = 0) {
+            let html = '';
+
+            // 如果item有target，说明是treatment plan（新格式）
+            if (item.target) {
+                html += `<div class="nested-${level}">`;
+                const titleClass = level <= 1 ? 'subsection-title' : 'sub-subsection-title';
+                html += `<div class="${titleClass}">${item.target}</div>`;
+
+                // 症状
+                if (item.symptoms) {
+                    html += `<div class="item">`;
+                    html += `<div class="item-prefix">症状</div>`;
+                    html += `<div class="item-description">${item.symptoms}</div>`;
+                    html += `</div>`;
+                }
+
+                // 成因
+                if (item.cause) {
+                    html += `<div class="item">`;
+                    html += `<div class="item-prefix">成因</div>`;
+                    html += `<div class="item-description">${item.cause}</div>`;
+                    html += `</div>`;
+                }
+
+                // 方案图片（在方案前）
+                if (item.image_list && item.image_list.length > 0) {
+                    const horizontal = item.image_display_horizontal ? 'horizontal' : 'vertical';
+                    html += `<div class="image-list ${horizontal}">`;
+                    item.image_list.forEach(img => {
+                        html += `<img src="${img}" alt="方案对比图">`;
+                    });
+                    html += `</div>`;
+                }
+
+                // 具体方案items
+                if (item.items && Array.isArray(item.items)) {
+                    item.items.forEach(subItem => {
+                        html += renderItem(subItem, level + 1);
+                    });
+                }
+
+                html += `</div>`;
+            }
+            // 如果item有section_title，说明是嵌套的section
+            else if (item.section_title) {
+                html += `<div class="nested-${level}">`;
+                const titleClass = level <= 1 ? 'subsection-title' : 'sub-subsection-title';
+                html += `<div class="${titleClass}">${item.section_title}</div>`;
+
+                // 图片
+                if (item.image_list && item.image_list.length > 0) {
+                    const horizontal = item.image_display_horizontal ? 'horizontal' : 'vertical';
+                    html += `<div class="image-list ${horizontal}">`;
+                    item.image_list.forEach(img => {
+                        html += `<img src="${img}" alt="分析图">`;
+                    });
+                    html += `</div>`;
+                }
+
+                // 描述文字
+                if (item.description) {
+                    html += `<div class="item">`;
+                    html += `<div class="item-description">${item.description}</div>`;
+                    html += `</div>`;
+                }
+
+                // 递归处理items
+                if (item.items) {
+                    if (Array.isArray(item.items)) {
+                        item.items.forEach(subItem => {
+                            html += renderItem(subItem, level + 1);
+                        });
+                    } else if (typeof item.items === 'object') {
+                        html += renderItem(item.items, level + 1);
+                    }
+                }
+
+                html += `</div>`;
+            } else {
+                // 普通item
+                html += `<div class="item">`;
+                
+                if (item.prefix) {
+                    html += `<div class="item-prefix">${item.prefix}</div>`;
+                }
+                
+                if (item.description) {
+                    html += `<div class="item-description">${item.description}</div>`;
+                }
+
+                // SKU
+                if (item.sku_ids && item.sku_ids.length > 0) {
+                    html += `<div class="sku-list">`;
+                    item.sku_ids.forEach(sku => {
+                        html += `<div class="sku-item">SKU: ${sku}</div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                // 图片
+                if (item.image_list && item.image_list.length > 0) {
+                    const horizontal = item.image_display_horizontal ? 'horizontal' : 'vertical';
+                    html += `<div class="image-list ${horizontal}">`;
+                    item.image_list.forEach(img => {
+                        html += `<img src="${img}" alt="分析图">`;
+                    });
+                    html += `</div>`;
+                }
+
+                html += `</div>`;
+            }
+
+            return html;
+        }
+
+        // 获取URL参数
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 加载JSON并渲染
+        async function loadAndRender(jsonPath, reportId = null) {
+            try {
+                // 判断是从API还是JSON文件加载
+                let response;
+                let result;
+                
+                // 构造数据源URL
+                let dataUrl = jsonPath;
+                if (jsonPath.includes('/api/') && reportId && !jsonPath.includes(reportId)) {
+                    // API且有ID，构造单个报告的API URL
+                    dataUrl = `${API_BASE_URL}/api/report/${reportId}`;
+                }
+                
+                response = await fetch(dataUrl);
+                result = await response.json();
+                
+                // API可能返回error字段
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+                
+                // 判断结果格式并提取报告数据
+                let reportData;
+                
+                if (Array.isArray(result)) {
+                    // 数组格式（JSON文件或API列表）
+                    if (reportId !== null) {
+                        const id = parseInt(reportId, 10);
+                        reportData = result.find(item => item.id === id);
+                        if (!reportData) {
+                            throw new Error(`未找到ID为 ${reportId} 的报告`);
+                        }
+                    } else {
+                        reportData = result[0];
+                    }
+                } else if (result.data) {
+                    // 旧格式：{data: {...}}
+                    reportData = result.data;
+                } else if (result.id) {
+                    // API单个报告：直接是报告对象
+                    reportData = result;
+                } else {
+                    // 其他格式
+                    reportData = result;
+                }
+                
+                // 解析report_content（可能是字符串或对象）
+                if (reportData.report_content) {
+                    let sections;
+                    if (typeof reportData.report_content === 'string') {
+                        sections = JSON.parse(reportData.report_content);
+                    } else {
+                        sections = reportData.report_content;
+                    }
+                    reportData.sections = convertToSections(sections);
+                }
+                
+                renderReport(reportData);
+                
+            } catch (error) {
+                console.error('加载数据失败:', error);
+                document.getElementById('app').innerHTML = `
+                    <div class="section">
+                        <div class="item-description" style="color: red;">
+                            加载数据失败: ${error.message}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // 将新格式的sections转换为渲染格式
+        function convertToSections(content) {
+            const sections = [];
+            
+            // 按照固定顺序组织sections
+            const order = [
+                'facial_basics',
+                'personal_advantages', 
+                'conclusions',
+                'three_court_five_eye',
+                'four_high_three_low',
+                'facial_lines',
+                'features_analysis',
+                'treatment_plans'
+            ];
+            
+            order.forEach(key => {
+                if (content[key]) {
+                    sections.push({
+                        key: key,
+                        data: content[key]
+                    });
+                }
+            });
+            
+            return sections;
+        }
+
+        // 图片预览功能
+        let allImages = [];
+        let currentImageIndex = 0;
+
+        function initImagePreview() {
+            // 收集所有图片
+            allImages = Array.from(document.querySelectorAll('.photo-item img, .image-list img'));
+            
+            // 为所有图片添加点击事件
+            allImages.forEach((img, index) => {
+                img.addEventListener('click', () => {
+                    openImageModal(index);
+                });
+            });
+
+            // 模态框关闭按钮
+            document.getElementById('closeModal').addEventListener('click', closeImageModal);
+            document.getElementById('imageModal').addEventListener('click', (e) => {
+                if (e.target.id === 'imageModal') {
+                    closeImageModal();
+                }
+            });
+
+            // 左右导航
+            document.getElementById('prevImage').addEventListener('click', (e) => {
+                e.stopPropagation();
+                showPrevImage();
+            });
+            document.getElementById('nextImage').addEventListener('click', (e) => {
+                e.stopPropagation();
+                showNextImage();
+            });
+
+            // 键盘导航
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('imageModal').classList.contains('show')) {
+                    if (e.key === 'Escape') closeImageModal();
+                    if (e.key === 'ArrowLeft') showPrevImage();
+                    if (e.key === 'ArrowRight') showNextImage();
+                }
+            });
+        }
+
+        function openImageModal(index) {
+            currentImageIndex = index;
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = allImages[index].src;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + allImages.length) % allImages.length;
+            document.getElementById('modalImage').src = allImages[currentImageIndex].src;
+        }
+
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % allImages.length;
+            document.getElementById('modalImage').src = allImages[currentImageIndex].src;
+        }
+
+        // 固定侧边栏功能（左右分开）
+        function initFixedSidebar(frontUrl, sideUrl) {
+            const floatingFront = document.getElementById('floatingFront');
+            const floatingSide = document.getElementById('floatingSide');
+            const photoSection = document.querySelector('.photo-section');
+            const sidebarFront = document.getElementById('sidebarFront');
+            const sidebarSide = document.getElementById('sidebarSide');
+
+            // 设置侧边栏图片
+            sidebarFront.src = frontUrl;
+            sidebarSide.src = sideUrl;
+
+            // 侧边栏图片点击事件
+            sidebarFront.addEventListener('click', () => {
+                const frontImg = document.querySelector('.photo-section .photo-item img[alt="正面照"]');
+                const index = allImages.indexOf(frontImg);
+                if (index !== -1) openImageModal(index);
+            });
+
+            sidebarSide.addEventListener('click', () => {
+                const sideImg = document.querySelector('.photo-section .photo-item img[alt="侧面照"]');
+                const index = allImages.indexOf(sideImg);
+                if (index !== -1) openImageModal(index);
+            });
+
+            // 滚动监听：当顶部照片区域滚出视图时显示左右浮层
+            window.addEventListener('scroll', () => {
+                if (!photoSection) return;
+                const rect = photoSection.getBoundingClientRect();
+                const shouldShow = rect.bottom < 0 || rect.top > window.innerHeight;
+                if (shouldShow) {
+                    floatingFront.classList.add('show');
+                    floatingSide.classList.add('show');
+                } else {
+                    floatingFront.classList.remove('show');
+                    floatingSide.classList.remove('show');
+                }
+            });
+        }
+
+        // API服务器配置
+        const API_BASE_URL = 'http://localhost:5002';
+        
+        // 页面加载完成后执行
+        window.addEventListener('DOMContentLoaded', async () => {
+            // 从URL获取参数
+            const reportId = getQueryParam('id');
+            const source = getQueryParam('source'); // 'api' 或 'json'
+            
+            // 确定数据源
+            let dataSource;
+            if (source === 'api') {
+                // 使用API
+                dataSource = reportId ? `${API_BASE_URL}/api/report/${reportId}` : `${API_BASE_URL}/api/reports`;
+            } else {
+                // 默认使用JSON文件
+                dataSource = 'user_data.json';
+            }
+            
+            // 加载数据
+            await loadAndRender(dataSource, reportId);
+
+            // 延迟初始化，确保DOM已渲染
+            setTimeout(() => {
+                initImagePreview();
+                
+                // 获取照片URL并初始化侧边栏
+                const frontPhoto = document.querySelector('.photo-section .photo-item img[alt="正面照"]');
+                const sidePhoto = document.querySelector('.photo-section .photo-item img[alt="侧面照"]');
+                
+                if (frontPhoto && sidePhoto) {
+                    initFixedSidebar(frontPhoto.src, sidePhoto.src);
+                }
+            }, 100);
+        });
+
+        // 暴露接口供外部调用
+        window.reportRenderer = {
+            render: renderReport,
+            loadAndRender: loadAndRender
+        };
+    </script>
+</body>
+</html>
+

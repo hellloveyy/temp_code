@@ -38,7 +38,7 @@ class PostgresDB:
 
     def __init__(
         self,
-        env_prefix: str = "CONTENT",
+        env_prefix: str = "CORE",
         host: Optional[str] = None,
         database: Optional[str] = None,
         user: Optional[str] = None,

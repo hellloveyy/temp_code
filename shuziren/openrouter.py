@@ -1,6 +1,8 @@
 from openai import OpenAI
 from pathlib import Path
 import base64
+import time
+
 client = OpenAI(
   base_url="https://openrouter.ai/api/v1",
   api_key="",
@@ -19,6 +21,7 @@ def encode_image(filename: str) -> str:
     return f"data:image/jpeg;base64,{data}"
 
 # First API call with reasoning
+start_time = time.time()
 response = client.chat.completions.create(
     model="openai/gpt-5.1",
     messages=[
@@ -36,20 +39,36 @@ response = client.chat.completions.create(
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("张菡1.jpg")
+                            "url": encode_image("用户12.jpg")
                         }
                     },
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("张菡1-2.jpg")
+                            "url": encode_image("用户12-2.jpg")
                         }
-                    }
+                    },
+                    # {
+                    #     "type": "image_url",
+                    #     "image_url": {
+                    #         "url": encode_image("用户5-术后正面.jpg")
+                    #     }
+                    # },
+                    # {
+                    #     "type": "image_url",
+                    #     "image_url": {
+                    #         "url": encode_image("用户5-术后侧面.jpg")
+                    #     }
+                    # }
                 ]
             }
         ],
     extra_body={"reasoning": {"enabled": True}}
 )
+elapsed = time.time() - start_time
 
 # Extract and print the assistant message with reasoning details
 print(response.choices[0].message.content)
+# 打印出花费
+print(response.usage)
+print(f"本次调用耗时 {elapsed:.2f} 秒")  # 方便排查耗时/超时

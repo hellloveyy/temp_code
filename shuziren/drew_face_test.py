@@ -1,5 +1,6 @@
 import os
 import re
+import argparse
 
 import cv2
 import mediapipe as mp
@@ -15,14 +16,20 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/用户1.jpg"
+IMAGE_PATH = "shuziren/美女_annotated.jpg"
 ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
 ANNOTATED_ANIM_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.webp"
 ANGLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_angle.jpg"
 SEVEN_LINE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_7line.jpg"
 CIRCLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_circle.jpg"
+SEVEN_CIRCLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_7line_circle.jpg"
 NOSE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_nose.jpg"
 CURVE_43_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_curve_43.jpg"
+POINTS_VARIANT_IMAGE_PATHS = {
+    1: os.path.splitext(IMAGE_PATH)[0] + "_points_1.jpg",
+    2: os.path.splitext(IMAGE_PATH)[0] + "_points_2.jpg",
+    3: os.path.splitext(IMAGE_PATH)[0] + "_points_3.jpg",
+}
 
 # 四高三低图关键点
 CURVE_43_INDICES = [10,151,9,8,168,6,197,195,5,4,1,19,94,2,164,0,11,12,13,14,15,16,17,18,200,199,175,152]
@@ -381,6 +388,19 @@ REGIONS_TO_DRAW = [
     "OUTER_CONTOUR",
     "OUTER_SHADOW",
 ]
+
+POINTS_VARIANT_REGIONS = {
+    1: [
+        "T_ZONE",
+        "DOUBLE_CHEEK_LEFT",
+        "DOUBLE_CHEEK_RIGHT",
+        "UPPER_LIP",
+        "LOWER_LIP",
+        "CHIN",
+    ],
+    2: ["INNER_CONTOUR", "OUTER_CONTOUR"],
+    3: ["OUTER_CONTOUR", "OUTER_SHADOW"],
+}
 
 CUSTOM_POINT_PATTERN = re.compile(r"^(\d+)\s*-\s*(\d+)\s*-\s*([0-9]*\.?[0-9]+)\s*$")
 
@@ -1321,9 +1341,16 @@ def save_animated_webp(frames_rgb, save_path, duration_ms=600):
       optimize=True)
   print(f"动图已保存到: {save_path}")
 
-def draw_seven_line_image(rgb_image, detection_result, rules=SEVEN_LINE_CURVED_DOUBLE_ARROWS, anchor_points=SEVEN_LINE_ANCHOR_POINTS):
+def draw_seven_line_image(rgb_image,
+                          detection_result,
+                          rules=SEVEN_LINE_CURVED_DOUBLE_ARROWS,
+                          anchor_points=SEVEN_LINE_ANCHOR_POINTS,
+                          base_bgr_image=None):
   """绘制七线图。"""
-  bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+  if base_bgr_image is not None:
+    bgr_image = base_bgr_image.copy()
+  else:
+    bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
   if not detection_result or not detection_result.face_landmarks:
     return bgr_image
 
@@ -1637,6 +1664,25 @@ def draw_circle_line_extra_sides(rgb_image,
 
   return bgr_image
 
+def draw_combined_seven_circle_image(rgb_image, detection_result):
+  """叠加七线与环形线条到同一张图。"""
+  base_image = draw_seven_line_image(
+      rgb_image,
+      detection_result,
+      rules=SEVEN_LINE_CURVED_DOUBLE_ARROWS,
+      anchor_points=SEVEN_LINE_ANCHOR_POINTS)
+  base_image = draw_seven_line_image(
+      rgb_image,
+      detection_result,
+      rules=CIRCLE_LINE_CURVED_DOUBLE_ARROWS,
+      anchor_points=CIRCLE_LINE_ANCHOR_POINTS,
+      base_bgr_image=base_image)
+  base_image = draw_circle_line_extra_sides(
+      rgb_image,
+      detection_result,
+      base_bgr_image=base_image)
+  return base_image
+
 def draw_curve_43_image(rgb_image, detection_result):
   """绘制“四高三低”虚线曲线，仅线条，不做区域填充。"""
   bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
@@ -1709,8 +1755,72 @@ def draw_curve_43_image(rgb_image, detection_result):
 
   return bgr_image
 
+
+def build_points_variant_image(rgb_image,
+                               detection_result,
+                               variant,
+                               face_landmarks=None,
+                               virtual_landmarks=None):
+  """基于 points 图拆分生成单张分图。"""
+  regions = POINTS_VARIANT_REGIONS.get(variant)
+  if not regions:
+    raise ValueError(f"未知的分图编号: {variant}")
+
+  bgr_image = draw_landmarks_on_image(
+      rgb_image,
+      detection_result,
+      regions=regions)
+
+  if variant == 1 and face_landmarks is not None:
+    draw_gradient_double_arrow(
+        bgr_image,
+        face_landmarks,
+        start_spec=500,
+        end_spec=152,
+        anchor_spec=197,
+        virtual_landmarks=virtual_landmarks)
+  return bgr_image
+
+
+def save_points_variant_images(rgb_image,
+                               detection_result,
+                               face_landmarks,
+                               virtual_landmarks,
+                               variants):
+  """保存指定序号的 points 拆分图。"""
+  saved = []
+  for vid in variants:
+    if vid not in POINTS_VARIANT_IMAGE_PATHS:
+      continue
+    variant_image = build_points_variant_image(
+        rgb_image,
+        detection_result,
+        vid,
+        face_landmarks=face_landmarks,
+        virtual_landmarks=virtual_landmarks)
+    save_path = POINTS_VARIANT_IMAGE_PATHS[vid]
+    if not cv2.imwrite(save_path, variant_image):
+      raise RuntimeError(f"分图 {vid} 写入失败: {save_path}")
+    print(f"分图 {vid} 已保存到: {save_path}")
+    saved.append(save_path)
+  return saved
+
+
+def parse_args():
+  parser = argparse.ArgumentParser(description="人脸点位绘制与拆分图导出脚本")
+  parser.add_argument(
+      "variant",
+      nargs="?",
+      type=int,
+      choices=sorted(POINTS_VARIANT_REGIONS.keys()),
+      help="选择要导出的拆分 points 图 (1/2/3)。留空则生成全部默认输出。")
+  return parser.parse_args()
+
 def main():
   """示例入口：检测人脸并输出角度比图与关键点连线图。 do_drop 是否剪裁人脸"""
+  args = parse_args()
+  variant = args.variant
+
   rgb_image, mp_image = load_image_rgb_upright(
       IMAGE_PATH,
       do_crop=False)
@@ -1724,6 +1834,16 @@ def main():
   # 打印出face_landmarks的点位
   # print(face_landmarks)
   # exit()
+
+  variant_ids = [variant] if variant else sorted(POINTS_VARIANT_REGIONS.keys())
+  save_points_variant_images(
+      rgb_image,
+      detection_result,
+      face_landmarks,
+      virtual_landmarks,
+      variant_ids)
+  if variant:
+    return
 
   angle_image = draw_angle_compare_image(
       rgb_image,
@@ -1768,6 +1888,20 @@ def main():
     raise RuntimeError(f"环形图写入失败: {CIRCLE_IMAGE_PATH}")
   print(f"环形图已保存到: {CIRCLE_IMAGE_PATH}")
 
+  seven_circle_line_image = draw_combined_seven_circle_image(
+      rgb_image,
+      detection_result)
+  if face_landmarks is not None:
+    draw_gradient_double_arrow(
+        seven_circle_line_image,
+        face_landmarks,
+        start_spec=500,
+        end_spec=152,
+        anchor_spec=197,
+        virtual_landmarks=virtual_landmarks)
+  if not cv2.imwrite(SEVEN_CIRCLE_IMAGE_PATH, seven_circle_line_image):
+    raise RuntimeError(f"七线+环形线条图写入失败: {SEVEN_CIRCLE_IMAGE_PATH}")
+  print(f"七线+环形线条图已保存到: {SEVEN_CIRCLE_IMAGE_PATH}")
 
 
   annotated_image = draw_landmarks_on_image(rgb_image, detection_result)
@@ -1789,7 +1923,7 @@ def main():
   # if not cv2.imwrite(CURVE_43_IMAGE_PATH, curve_43_image):
   #   raise RuntimeError(f"四高三低曲线图写入失败: {CURVE_43_IMAGE_PATH}")
   # print(f"四高三低曲线图已保存到: {CURVE_43_IMAGE_PATH}")
-  exit()
+  return
   # 动图阶段：1) 外轮廓+最外阴影环 2) 内外轮廓环 3) 全部区域
   annotated_rgb = cv2.cvtColor(annotated_image, cv2.COLOR_BGR2RGB)
   outer_stage_rgb = cv2.cvtColor(

@@ -17,7 +17,7 @@ except ImportError:
   Image = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/张菡1.jpg"
+IMAGE_PATH = "shuziren/美女.jpeg"
 OUTPUT_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_annotated.jpg" # 全面部关键点图
 EYE_CROP_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_eyes.jpg" # 眼部截图
 CROSS_LINES_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_cross_lines.jpg" # 对称十字线
@@ -303,44 +303,6 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
   # 轮廓
   # contour_spec = solutions.drawing_utils.DrawingSpec(color=(255, 0, 255), thickness=line_scale, circle_radius=line_scale)
 
-  thick_line = 10
-  thin_line = 10
-  
-  custom_features = [
-        # {
-        #     "name": "四高三低",
-        #     "indices": [],
-        #     "thickness": thick_line, 
-        #     "is_closed": False,
-        #     "smooth": True,      # 开启平滑
-        #     "smooth_iter": 2     # 平滑迭代次数，可选
-        # },
-        # {
-        #     "name": "右侧法令纹",
-        #     "indices": [331, 358, 423, 426, 436],
-        #     "thickness": thick_line,
-        #     "is_closed": False,
-        #     "smooth": True
-        # },
-        # {
-        #     "name": "左侧眼袋",
-        #     "indices": [31, 228, 229, 119, 120, 121, 128, 245, 244, 243, 112, 26, 22, 23, 24, 110, 25, 130, 226, 35, 31],
-        #     "thickness": thin_line,
-        #     "is_closed": True,
-        #     "smooth": True
-        # },
-        # {
-        #     "name": "右侧眼袋",
-        #     "indices": [464, 465, 357, 350, 349, 348, 449, 448, 261, 265, 446, 255, 339, 254, 253, 252, 256, 341, 463, 464],
-        #     "thickness": thin_line,
-        #     "is_closed": True,
-        #     "smooth": True
-        # }
-  ]
-
-  dash_length = max(6, line_scale * 25)
-  gap_length = max(4, line_scale * 12)
-
   # 遍历每一张检测到的人脸并进行可视化。
   for idx in range(len(face_landmarks_list)):
     face_landmarks = face_landmarks_list[idx]
@@ -350,45 +312,6 @@ def draw_landmarks_on_image(rgb_image, detection_result, has_number=False):
     # print("font_scale: ", font_scale)
     label_thickness = max(1, int(long_side / 10000.0))
     # print("label_thickness: ", label_thickness)
-    xs = [int(lm.x * w) for lm in face_landmarks]
-    ys = [int(lm.y * h) for lm in face_landmarks]
-    min_face_x = max(0, min(xs))
-    max_face_x = min(w - 1, max(xs))
-    min_face_y = max(0, min(ys))
-    max_face_y = min(h - 1, max(ys))
-
-    # 绘制自定义特征
-    for feature in custom_features:
-        points = []
-        for index in feature["indices"]:
-          pt = resolve_pixel_point(face_landmarks, index, w, h)
-          if pt is None:
-            continue
-          points.append([pt[0], pt[1]])
-
-        if len(points) >= 2:
-          # 去掉重复点，避免平滑时产生零长度片段。
-          compact_points = [points[0]]
-          for p in points[1:]:
-            if p != compact_points[-1]:
-              compact_points.append(p)
-
-          points_np = np.array(compact_points, dtype=np.int32)
-          if feature.get("smooth", False):
-            points_np = smooth_polyline(
-              points_np,
-              iterations=feature.get("smooth_iter", 2),
-              closed=feature.get("is_closed", False)
-            )
-
-          # 使用红色 (0, 0, 255) 绘制自定义线条
-          cv2.polylines(
-            annotated_image,
-            [points_np],
-            feature.get("is_closed", False),
-            (0, 0, 255),
-            feature["thickness"]
-          )
 
     # 绘制当前人脸的关键点。
     face_landmarks_proto = landmark_pb2.NormalizedLandmarkList()

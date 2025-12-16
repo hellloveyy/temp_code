@@ -22,8 +22,8 @@ payload = {
     # "prompt": "Analyze this image. Use red pen and simple line delineation to denote symptom in face.Do not generate Chinese characters.Lines only appear on the face.Do not change the original image. The following are the symptoms that users have: 泪沟凹陷｜黑眼圈｜上眼皮松弛｜法令纹｜面部轻微松垂|面颊凹陷",
     # "prompt": "Analyze this image.Use slim red pen,simple line delineation to denote in face.Special symptoms targeting relaxation and sagging,use slim red pen and arrows pointing in the direction of relaxation.Do not generate Chinese characters.Lines only appear on the face.Do not change the original image. The following are the symptoms that users have: 泪沟凹陷｜黑眼圈｜上眼皮松弛｜法令纹｜面部轻微松垂|面颊凹陷",
     # "prompt": "Analyze this image.Draw an aesthetic E-line in red, a slender straight line from the nose tip to the chin;The straight line must form a tangent with the nose tip and chin.Do not change the original image",
-    "prompt":"在原图上用白色线条画出从额头沿鼻梁直达下巴的侧面剪影线条 (facial profile silhouette)，像描边一样", # 四高三低曲线
-    # "prompt":"在原图上用红色细直线画出E-line直线，连接鼻尖 point (Tip of nose) 和 颏前点 (Pogonion/Tip of chin) 的直线。", # E-line曲线
+    # "prompt":"在原图上用白色线条画出从额头沿鼻梁、嘴唇，最后到下巴的侧面剪影线条 (facial profile silhouette)，紧贴着皮肤，像描边一样，不要画到发际线", # 四高三低曲线
+    "prompt":"在原图上用红色直线画出E-line直线，连接鼻尖 point (Tip of nose) 和 颏前点 (Pogonion/Tip of chin) 的直线。", # E-line曲线
     # "prompt": "拍摄角度改为侧面45°；写实风格，人物轮廓与原图一致，光线柔和无畸变，背景为纯色白墙室内光。",
     "size": "auto",
     # "size": "2:3",
@@ -35,7 +35,7 @@ payload = {
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B76-2.jpg"] # 用户 6 侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B77-2.jpg"] # 用户 7 侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B74-2.jpg"] # 用户 4 侧
-    "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E5%BC%A0%E8%8F%A11-2.jpg"] # 8侧
+    "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/%E7%94%A8%E6%88%B712-2.jpg"] # 8侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/20251113-193839.jpg"] # 卡西侧
     # "image_urls": ["https://picaso-static.oss-cn-beijing.aliyuncs.com/digital_human/images/20251113-193829.jpg"] # 卡西正
 }

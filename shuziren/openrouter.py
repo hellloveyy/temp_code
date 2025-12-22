@@ -36,30 +36,30 @@ response = client.chat.completions.create(
                         "type": "text",
                         "text": "请根据正面与侧面90°照片做美学分析。"
                     },
-                    {
-                        "type": "image_url",
-                        "image_url": {
-                            "url": encode_image("用户12.jpg")
-                        }
-                    },
-                    {
-                        "type": "image_url",
-                        "image_url": {
-                            "url": encode_image("用户12-2.jpg")
-                        }
-                    },
                     # {
                     #     "type": "image_url",
                     #     "image_url": {
-                    #         "url": encode_image("用户5-术后正面.jpg")
+                    #         "url": "https://picaso-public.oss-cn-beijing.aliyuncs.com/prod/avatar/2819/17953a743afc4e50a25e0e6be3b6cd3a.jpg"
                     #     }
                     # },
                     # {
                     #     "type": "image_url",
                     #     "image_url": {
-                    #         "url": encode_image("用户5-术后侧面.jpg")
+                    #         "url": encode_image("用户1-2.jpg")
                     #     }
-                    # }
+                    # },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": encode_image("用户5.jpg")
+                        }
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": encode_image("用户5-2.jpg")
+                        }
+                    }
                 ]
             }
         ],

@@ -8,11 +8,6 @@ client = OpenAI(
   api_key="",
 )
 
-base_dir = Path(__file__).resolve().parent
-md_path = base_dir / "三庭五眼看脸.md"
-with md_path.open("r", encoding="utf-8") as file:
-   prompt_text = file.read()
-
 
 def encode_image(filename: str) -> str:
     image_path = base_dir / filename
@@ -22,9 +17,16 @@ def encode_image(filename: str) -> str:
 
 # First API call with reasoning
 start_time = time.time()
-response = client.chat.completions.create(
-    model="openai/gpt-5.1",
-    messages=[
+
+base_dir = Path(__file__).resolve().parent
+md_path = base_dir / "三庭五眼看脸1.md"
+with md_path.open("r", encoding="utf-8") as file:
+   prompt_text = file.read()
+
+if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸1.md":
+    response = client.chat.completions.create(
+        model="openai/gpt-5.1",
+        messages=[
             {
                 "role": "system",
                 "content": prompt_text
@@ -36,18 +38,6 @@ response = client.chat.completions.create(
                         "type": "text",
                         "text": "请根据正面与侧面90°照片做美学分析。"
                     },
-                    # {
-                    #     "type": "image_url",
-                    #     "image_url": {
-                    #         "url": "https://picaso-public.oss-cn-beijing.aliyuncs.com/prod/avatar/2819/17953a743afc4e50a25e0e6be3b6cd3a.jpg"
-                    #     }
-                    # },
-                    # {
-                    #     "type": "image_url",
-                    #     "image_url": {
-                    #         "url": encode_image("用户1-2.jpg")
-                    #     }
-                    # },
                     {
                         "type": "image_url",
                         "image_url": {
@@ -63,8 +53,35 @@ response = client.chat.completions.create(
                 ]
             }
         ],
-    extra_body={"reasoning": {"enabled": True}}
-)
+        extra_body={"reasoning": {"enabled": True}}
+    )
+else: 
+    response = client.chat.completions.create(
+        model="google/gemini-3-flash-preview",
+        messages=[
+            {
+                "role": "system",
+                "content": prompt_text
+            },
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "请根据正面与侧面90°照片做美学分析。"
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": "https://picaso-public.oss-cn-beijing.aliyuncs.com/prod/avatar/2819/17953a743afc4e50a25e0e6be3b6cd3a.jpg"
+                        }
+                    },
+                ]
+            }
+        ],
+        extra_body={"reasoning": {"enabled": True}}
+    )
+
 elapsed = time.time() - start_time
 
 # Extract and print the assistant message with reasoning details

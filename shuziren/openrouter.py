@@ -3,10 +3,7 @@ from pathlib import Path
 import base64
 import time
 
-client = OpenAI(
-  base_url="https://openrouter.ai/api/v1",
-  api_key="",
-)
+
 
 
 def encode_image(filename: str) -> str:
@@ -19,13 +16,21 @@ def encode_image(filename: str) -> str:
 start_time = time.time()
 
 base_dir = Path(__file__).resolve().parent
-md_path = base_dir / "三庭五眼看脸1.md"
+md_path = base_dir / "三庭五眼看脸.md"
+# md_path = base_dir / "三庭五眼看脸_明星.md"
 with md_path.open("r", encoding="utf-8") as file:
    prompt_text = file.read()
 
-if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸1.md":
+if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸.md":
+    client = OpenAI(
+        base_url="https://zenmux.ai/api/v1",
+        api_key="",
+        # base_url="https://openrouter.ai/api/v1",
+        # api_key="",
+    )
     response = client.chat.completions.create(
-        model="openai/gpt-5.1",
+        model="openai/gpt-5.1:openai",
+        # model="openai/gpt-5.1",
         messages=[
             {
                 "role": "system",
@@ -36,7 +41,7 @@ if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸1.
                 "content": [
                     {
                         "type": "text",
-                        "text": "请根据正面与侧面90°照片做美学分析。"
+                        "text": "请根据正面与侧面照片做美学分析。"
                     },
                     {
                         "type": "image_url",
@@ -56,6 +61,10 @@ if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸1.
         extra_body={"reasoning": {"enabled": True}}
     )
 else: 
+    client = OpenAI(
+        base_url="https://openrouter.ai/api/v1",
+        api_key="",
+    )
     response = client.chat.completions.create(
         model="google/gemini-3-flash-preview",
         messages=[
@@ -67,15 +76,11 @@ else:
                 "role": "user",
                 "content": [
                     {
-                        "type": "text",
-                        "text": "请根据正面与侧面90°照片做美学分析。"
-                    },
-                    {
                         "type": "image_url",
                         "image_url": {
-                            "url": "https://picaso-public.oss-cn-beijing.aliyuncs.com/prod/avatar/2819/17953a743afc4e50a25e0e6be3b6cd3a.jpg"
+                            "url": encode_image("用户5.jpg")
                         }
-                    },
+                    }
                 ]
             }
         ],

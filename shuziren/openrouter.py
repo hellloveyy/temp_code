@@ -16,12 +16,13 @@ def encode_image(filename: str) -> str:
 start_time = time.time()
 
 base_dir = Path(__file__).resolve().parent
-md_path = base_dir / "三庭五眼看脸.md"
-# md_path = base_dir / "三庭五眼看脸_明星.md"
+# md_path = base_dir / "三庭五眼看脸_妆容着装建议.md"
+# md_path = base_dir / "三庭五眼看脸_明星参考.md"
+md_path = base_dir / "三庭五眼看脸_光影美学.md"
 with md_path.open("r", encoding="utf-8") as file:
    prompt_text = file.read()
 
-if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸.md":
+if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸_光影美学.md":
     client = OpenAI(
         base_url="https://zenmux.ai/api/v1",
         api_key="",

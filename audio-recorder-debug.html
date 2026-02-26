@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>录音设备调试页</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #0d9488;
+      --danger: #dc2626;
+      --line: #dbe4ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 10%, #dff6f1, transparent 40%),
+        radial-gradient(circle at 80% 90%, #dbeafe, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      padding: 24px;
+    }
+
+    .panel {
+      width: min(680px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .hint {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    #startBtn {
+      background: var(--primary);
+    }
+
+    #stopBtn {
+      background: var(--danger);
+    }
+
+    .status {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .player {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .player audio {
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .player a {
+      color: #0369a1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .player a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>录音设备调试</h1>
+    <p class="hint">
+      点击“开始录音”后允许麦克风权限；点击“结束录音”将生成文件并可直接播放。
+    </p>
+
+    <section class="controls">
+      <button id="startBtn" type="button">开始录音</button>
+      <button id="stopBtn" type="button" disabled>结束录音</button>
+    </section>
+
+    <p id="status" class="status">状态：未开始</p>
+
+    <section id="playerSection" class="player" aria-live="polite">
+      <audio id="playback" controls></audio>
+      <a id="downloadLink" download>下载录音文件</a>
+    </section>
+  </main>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const statusEl = document.getElementById("status");
+    const playerSection = document.getElementById("playerSection");
+    const playback = document.getElementById("playback");
+    const downloadLink = document.getElementById("downloadLink");
+
+    let mediaRecorder = null;
+    let mediaStream = null;
+    let chunks = [];
+    let objectUrl = "";
+
+    function setStatus(text) {
+      statusEl.textContent = "状态：" + text;
+    }
+
+    function pickMimeType() {
+      if (!window.MediaRecorder) return "";
+      const candidates = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/ogg;codecs=opus",
+        "audio/mp4"
+      ];
+      return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
+    }
+
+    function cleanupLastBlobUrl() {
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+        objectUrl = "";
+      }
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        setStatus("当前浏览器不支持录音（建议使用最新版 Chrome/Safari/Edge）");
+        return;
+      }
+
+      cleanupLastBlobUrl();
+      playerSection.style.display = "none";
+      chunks = [];
+
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = pickMimeType();
+        mediaRecorder = mimeType
+          ? new MediaRecorder(mediaStream, { mimeType: mimeType })
+          : new MediaRecorder(mediaStream);
+
+        mediaRecorder.addEventListener("dataavailable", (event) => {
+          if (event.data && event.data.size > 0) {
+            chunks.push(event.data);
+          }
+        });
+
+        mediaRecorder.addEventListener("stop", () => {
+          const blobType = mediaRecorder && mediaRecorder.mimeType ? mediaRecorder.mimeType : "audio/webm";
+          const audioBlob = new Blob(chunks, { type: blobType });
+          objectUrl = URL.createObjectURL(audioBlob);
+
+          playback.src = objectUrl;
+          const ext = audioBlob.type.includes("ogg")
+            ? "ogg"
+            : audioBlob.type.includes("mp4")
+            ? "m4a"
+            : "webm";
+          downloadLink.href = objectUrl;
+          downloadLink.download = "recording-" + Date.now() + "." + ext;
+          playerSection.style.display = "block";
+          setStatus("录音结束，文件已生成（可播放/下载）");
+        });
+
+        mediaRecorder.start();
+        setStatus("录音中...");
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+      } catch (error) {
+        setStatus("无法开始录音：" + (error && error.message ? error.message : "请检查麦克风权限"));
+      }
+    }
+
+    function stopRecording() {
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        return;
+      }
+
+      mediaRecorder.stop();
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+      }
+
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+    }
+
+    startBtn.addEventListener("click", startRecording);
+    stopBtn.addEventListener("click", stopRecording);
+  </script>
+</body>
+</html>

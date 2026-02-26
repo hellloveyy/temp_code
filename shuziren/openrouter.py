@@ -18,7 +18,8 @@ start_time = time.time()
 base_dir = Path(__file__).resolve().parent
 # md_path = base_dir / "三庭五眼看脸_妆容着装建议.md"
 # md_path = base_dir / "三庭五眼看脸_明星参考.md"
-md_path = base_dir / "三庭五眼看脸_光影美学.md"
+# md_path = base_dir / "三庭五眼看脸_光影美学.md"
+md_path = base_dir / "三庭五眼看脸_症状列表.md"
 with md_path.open("r", encoding="utf-8") as file:
    prompt_text = file.read()
 
@@ -47,13 +48,13 @@ if md_path == "/Users/lizhihua/Downloads/temp_code/shuziren/三庭五眼看脸_�
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("用户5.jpg")
+                            "url": encode_image("用户6.jpg")
                         }
                     },
                     {
                         "type": "image_url",
                         "image_url": {
-                            "url": encode_image("用户5-2.jpg")
+                            "url": encode_image("用户6-2.jpg")
                         }
                     }
                 ]
@@ -73,17 +74,17 @@ else:
                 "role": "system",
                 "content": prompt_text
             },
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "image_url",
-                        "image_url": {
-                            "url": encode_image("用户5.jpg")
-                        }
-                    }
-                ]
-            }
+            # {
+            #     "role": "user",
+            #     "content": [
+            #         {
+            #             "type": "image_url",
+            #             "image_url": {
+            #                 "url": encode_image("用户5.jpg")
+            #             }
+            #         }
+            #     ]
+            # }
         ],
         extra_body={"reasoning": {"enabled": True}}
     )

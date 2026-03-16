@@ -27,7 +27,7 @@ def count_chinese_characters(text: str) -> int:
 # config_model = Config_model["qiniu"]["claude-4.0-sonnet"]
 # config_model = Config_model["openrouter"]["文本"]
 # config_model = Config_model["gemini"]["gemini-2.5-pro"]
-config_model = Config_model["kimi"]["k2-turbo-public"]
+config_model = Config_model["kimi"]["k2.5-public"]
 # config_model = Config_model["volcengine"]["thinking"]
 
 client = OpenAI(
@@ -37,7 +37,7 @@ client = OpenAI(
 
 # 读取同目录下的 Markdown 文件作为提示词
 script_dir = os.path.dirname(os.path.abspath(__file__))
-md_path = os.path.join(script_dir, "单品.md")
+md_path = os.path.join(script_dir, "H5ToCanvas/H5单品页面.md")
 with open(md_path, "r", encoding="utf-8") as f:
   prompt_text = f.read()
 
@@ -45,7 +45,7 @@ with open(md_path, "r", encoding="utf-8") as f:
 request_start_time = datetime.datetime.now()
 completion = client.chat.completions.create(
   timeout=None,
-  extra_body={"temperature": 0.8},
+  extra_body={"temperature": 1},
   model=config_model["model_name"],
   messages=[
     {

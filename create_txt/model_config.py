@@ -104,6 +104,12 @@ Config_model = {
             "url": "https://api.moonshot.cn/v1",
             "api_key": "",
         },
+        "k2.5-public":{
+            "model_name" : "kimi-k2.5",
+            "url": "https://api.moonshot.cn/v1",
+            "api_key": "",
+        },
+            
     },
     "seeda":{
         "seeda-3-12b":{

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户症状识别报告</title>
+    <style>
+        :root {
+            --bg: #edf3f6;
+            --paper: #fbfdfe;
+            --paper-strong: #ffffff;
+            --ink: #17313f;
+            --muted: #628090;
+            --line: rgba(23, 49, 63, 0.12);
+            --line-strong: rgba(32, 96, 128, 0.24);
+            --accent: #1e6b8f;
+            --accent-soft: rgba(30, 107, 143, 0.1);
+            --accent-deep: #0f4f6f;
+            --success: #4f7d64;
+            --shadow: 0 18px 60px rgba(26, 62, 82, 0.14);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            background:
+                radial-gradient(circle at top left, rgba(30, 107, 143, 0.08), transparent 28%),
+                linear-gradient(180deg, #f2f7f9 0%, var(--bg) 100%);
+            color: var(--ink);
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        }
+
+        body {
+            padding: 28px 18px 40px;
+        }
+
+        .report-shell {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .report-shell::before {
+            content: "MEDICAL AESTHETIC REPORT";
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-family: "Times New Roman", "Songti SC", serif;
+            font-size: clamp(2.8rem, 8vw, 6.8rem);
+            letter-spacing: 0.35em;
+            color: rgba(30, 107, 143, 0.045);
+            pointer-events: none;
+            transform: rotate(-19deg);
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            background:
+                linear-gradient(160deg, rgba(30, 107, 143, 0.04), transparent 24%),
+                linear-gradient(180deg, var(--paper) 0%, var(--paper-strong) 100%);
+            border: 1px solid rgba(30, 107, 143, 0.08);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+        }
+
+        .report-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 28px 0;
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+        }
+
+        .report-topbar__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+        }
+
+        .report-topbar__tag::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--success);
+            box-shadow: 0 0 0 5px rgba(79, 125, 100, 0.12);
+        }
+
+        .hero {
+            position: relative;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1.5fr 0.9fr;
+            gap: 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -90px;
+            top: -90px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at center, rgba(30, 107, 143, 0.2) 0%, rgba(30, 107, 143, 0.04) 40%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero__title {
+            margin: 0 0 12px;
+            font-family: "Times New Roman", "Songti SC", "STSong", serif;
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .hero__subtitle {
+            max-width: 56ch;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        .hero__stamp-row {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stamp {
+            padding: 10px 14px;
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-deep);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .brief-panel {
+            position: relative;
+            padding: 22px;
+            border-radius: 24px;
+            background:
+                linear-gradient(180deg, rgba(20, 68, 91, 0.96), rgba(16, 58, 79, 0.92));
+            color: #f4fbff;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .brief-panel::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        .brief-panel__eyebrow {
+            margin-bottom: 18px;
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            color: rgba(233, 246, 251, 0.76);
+        }
+
+        .brief-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .brief-item {
+            padding-bottom: 14px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+        }
+
+        .brief-item:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .brief-item__label {
+            font-size: 12px;
+            color: rgba(229, 244, 250, 0.68);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .brief-item__value {
+            margin-top: 7px;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .content {
+            padding: 28px;
+            display: grid;
+            gap: 26px;
+        }
+
+        .section-card {
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247, 251, 253, 0.96));
+            overflow: hidden;
+        }
+
+        .section-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(30, 107, 143, 0.08), rgba(30, 107, 143, 0.03));
+        }
+
+        .section-card__title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .section-card__title::before {
+            content: "";
+            width: 10px;
+            height: 26px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--accent), #78b0cb);
+        }
+
+        .section-card__meta {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .symptom-list {
+            padding: 18px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .symptom-card {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 180px;
+            border: 1px solid rgba(30, 107, 143, 0.12);
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .symptom-card__aside {
+            padding: 20px 18px;
+            background:
+                linear-gradient(180deg, rgba(15, 79, 111, 0.95), rgba(24, 97, 132, 0.88));
+            color: #f4fbff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .symptom-card__aside-label {
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            color: rgba(229, 244, 250, 0.72);
+        }
+
+        .symptom-card__name {
+            font-family: "Times New Roman", "Songti SC", serif;
+            font-size: 28px;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .symptom-card__index {
+            align-self: flex-start;
+            padding: 7px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.18);
+            font-size: 12px;
+            color: rgba(241, 249, 252, 0.82);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .symptom-card__body {
+            padding: 18px;
+        }
+
+        .table-shell {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            padding: 12px 14px;
+            background: rgba(30, 107, 143, 0.07);
+            color: var(--accent-deep);
+            text-align: left;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+        }
+
+        tbody td {
+            padding: 14px;
+            vertical-align: top;
+            border-top: 1px solid rgba(23, 49, 63, 0.08);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: rgba(245, 250, 252, 0.72);
+        }
+
+        .product-name {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--accent-deep);
+        }
+
+        .product-name::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .reason {
+            color: #335364;
+        }
+
+        .footer-note {
+            padding: 0 28px 28px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .symptom-card {
+                grid-template-columns: 1fr;
+            }
+
+            .symptom-card__aside {
+                min-height: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+
+            .page {
+                border-radius: 20px;
+            }
+
+            .report-topbar,
+            .hero,
+            .content,
+            .footer-note {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .section-card__header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            thead {
+                display: none;
+            }
+
+            table,
+            tbody,
+            tr,
+            td {
+                display: block;
+                width: 100%;
+            }
+
+            tbody td {
+                border-top: 0;
+            }
+
+            tbody tr {
+                border-top: 1px solid rgba(23, 49, 63, 0.08);
+            }
+
+            tbody tr:first-child {
+                border-top: 0;
+            }
+
+            tbody td::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 4px;
+                color: var(--muted);
+                font-size: 12px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            .report-shell::before {
+                position: absolute;
+            }
+
+            .page {
+                box-shadow: none;
+                border: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-shell">
+        <main class="page">
+            <div class="report-topbar">
+                <div class="report-topbar__tag">报告状态 已生成</div>
+                <div>医美面诊辅助文档 / HTML 预览版</div>
+            </div>
+
+            <section class="hero">
+                <div>
+                    <h1 class="hero__title" id="report-title">客户症状识别报告</h1>
+                    <p class="hero__subtitle">
+                        本页用于展示“症状分类、症状名称、对应产品、产品推荐理由”的结构化输出效果。
+                        视觉方向参考医疗文书与门诊报告，强调专业、克制、清晰，便于后续直接转 PDF。
+                    </p>
+                    <div class="hero__stamp-row">
+                        <span class="stamp">结构化字段输出</span>
+                        <span class="stamp">支持打印</span>
+                        <span class="stamp">可直接转 PDF</span>
+                    </div>
+                </div>
+
+                <aside class="brief-panel" aria-label="简要信息">
+                    <div class="brief-panel__eyebrow">BRIEF INFORMATION</div>
+                    <div class="brief-grid">
+                        <div class="brief-item">
+                            <div class="brief-item__label">标题</div>
+                            <div class="brief-item__value">客户症状识别报告</div>
+                        </div>
+                        <div class="brief-item">
+                            <div class="brief-item__label">生成时间</div>
+                            <div class="brief-item__value" id="generated-at">--</div>
+                        </div>
+                        <div class="brief-item">
+                            <div class="brief-item__label">客户姓名</div>
+                            <div class="brief-item__value" id="customer-name">李志华</div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="content" id="report-content"></section>
+
+            <footer class="footer-note">
+                本报告为样式预览页。当前内容基于示例结构渲染，后续接入真实 JSON 后可直接替换数据源生成正式 PDF。
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const reportData = {
+            title: "客户症状识别报告",
+            customerName: "李志华",
+            generatedAt: "",
+            symptomCategories: {
+                "面部轮廓": {
+                    "下颌线模糊": {
+                        "热玛吉5代": "热玛吉五代单极射频深度可达 SMAS 层，对下颌缘与口周支持带进行定向加热，能够改善软组织松散感，帮助轮廓线条重新收紧，适合因松垂导致的轮廓边界不清。",
+                        "超声炮": "超声炮聚焦能量更适合处理中下面部支撑力下降问题，可在不增加面部体积的前提下提升下颌缘转折感，让侧面轮廓更利落。 "
+                    },
+                    "太阳穴凹陷": {
+                        "濡白天使": "兼顾支撑与轮廓衔接，适合需要柔和过渡而不想出现浮肿感的人群，有助于改善额颞交界的凹陷断层。",
+                        "乔雅登丰颜": "更偏向深层支撑与骨相修饰，适合太阳穴结构性内收较明显时做轮廓补足，使上庭线条更完整。 "
+                    }
+                },
+                "衰老": {
+                    "静态法令纹": {
+                        "热玛吉5代": "如果法令纹的核心问题来自中下面部轻度松垂，热玛吉更适合作为先行项目，通过整体收紧减轻法令纹阴影，而不是单点填充。",
+                        "乔雅登极致": "当法令纹已经形成稳定凹沟时，极致类产品可在保留自然表情的前提下做柔性支撑，减少沟壑感。 "
+                    },
+                    "苹果肌下垂": {
+                        "超声炮": "通过分层提升中面部支撑点，改善苹果肌重心下移，让面部从疲惫感回到更上提的年轻状态。",
+                        "埋线提升": "适合有明确组织位移、希望短期内看到提拉轮廓变化的人群，可作为结构复位型选择。 "
+                    }
+                },
+                "鼻部症状": {
+                    "鼻基底凹陷": {
+                        "乔雅登丰颜": "适合需要改善鼻翼两侧凹陷、提升面中支撑感的情况，能够减轻口周凹陷带来的疲惫感。",
+                        "再生材料填充": "如果既有凹陷又伴随轻度组织松弛，再生材料更适合做深层支撑与胶原重建，整体效果更偏自然。 "
+                    }
+                },
+                "唇部与口周症状": {
+                    "嘴角下垂": {
+                        "口角提升": "针对静态嘴角下垂的人群，可通过精细调整口角走向改善苦相感，让整体神态更舒展。",
+                        "肉毒素放松": "若下垂与口角下拉肌力量偏强有关，肉毒放松能降低下拉趋势，适合轻中度口角压低表现。 "
+                    }
+                }
+            }
+        };
+
+        function formatDateTimeToSecond(date = new Date()) {
+            const pad = (value) => String(value).padStart(2, "0");
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+        }
+
+        function renderReport(data) {
+            const generatedAt = data.generatedAt || formatDateTimeToSecond();
+            document.getElementById("report-title").textContent = data.title;
+            document.getElementById("customer-name").textContent = data.customerName;
+            document.getElementById("generated-at").textContent = generatedAt;
+
+            const content = document.getElementById("report-content");
+            const categories = Object.entries(data.symptomCategories || {});
+
+            content.innerHTML = categories.map(([category, symptoms]) => {
+                const symptomEntries = Object.entries(symptoms || {});
+                return `
+                    <section class="section-card">
+                        <header class="section-card__header">
+                            <h2 class="section-card__title">${category}</h2>
+                            <div class="section-card__meta">症状数 ${symptomEntries.length}</div>
+                        </header>
+                        <div class="symptom-list">
+                            ${symptomEntries.map(([symptomName, products], symptomIndex) => {
+                                const productEntries = Object.entries(products || {});
+                                return `
+                                    <article class="symptom-card">
+                                        <aside class="symptom-card__aside">
+                                            <div>
+                                                <div class="symptom-card__aside-label">症状名称</div>
+                                                <div class="symptom-card__name">${symptomName}</div>
+                                            </div>
+                                            <div class="symptom-card__index">#${String(symptomIndex + 1).padStart(2, "0")}</div>
+                                        </aside>
+                                        <div class="symptom-card__body">
+                                            <div class="table-shell">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width: 28%;">对应产品</th>
+                                                            <th>产品推荐理由</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        ${productEntries.map(([productName, reason]) => `
+                                                            <tr>
+                                                                <td data-label="对应产品">
+                                                                    <span class="product-name">${productName}</span>
+                                                                </td>
+                                                                <td data-label="产品推荐理由">
+                                                                    <div class="reason">${reason}</div>
+                                                                </td>
+                                                            </tr>
+                                                        `).join("")}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </article>
+                                `;
+                            }).join("")}
+                        </div>
+                    </section>
+                `;
+            }).join("");
+        }
+
+        renderReport(reportData);
+    </script>
+</body>
+</html>

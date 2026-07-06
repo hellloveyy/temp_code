@@ -7,8 +7,14 @@
     "search": "node google_search_medical_beauty.js"
   },
   "dependencies": {
-    "puppeteer": "^21.0.0"
+    "puppeteer": "^21.0.0",
+    "vercel": "^54.20.1"
   },
-  "keywords": ["puppeteer", "google", "search", "medical-beauty"],
+  "keywords": [
+    "puppeteer",
+    "google",
+    "search",
+    "medical-beauty"
+  ],
   "author": ""
 }

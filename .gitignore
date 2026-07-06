@@ -5,6 +5,7 @@ venv
 .env
 node_modules
 shuziren/output/
+shuziren/evolink_config.json
 3DDFA-V3/
 .venv_mp/
 PIPNet/

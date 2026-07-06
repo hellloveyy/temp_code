@@ -1,5 +1,8 @@
 {
     "claudeCodeChat.permissions.yoloMode": true,
     "chatgpt.openOnStartup": true,
-    "git.ignoreLimitWarning": true
+    "git.ignoreLimitWarning": true,
+    "cSpell.words": [
+        "kimi"
+    ]
 }

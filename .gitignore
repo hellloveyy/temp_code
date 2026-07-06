@@ -5,6 +5,7 @@ venv
 .env
 node_modules
 shuziren/output/
+shuziren/__pycache__/
 shuziren/evolink_config.json
 3DDFA-V3/
 .venv_mp/
@@ -12,3 +13,4 @@ PIPNet/
 .venv310/
 create_txt/business_case/face_env/
 create_txt/business_case/huanzhe/_front_only/
+__pycache__/

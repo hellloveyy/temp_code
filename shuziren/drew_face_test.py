@@ -11,20 +11,29 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 try:
-  from PIL import Image, ImageOps
+  from PIL import Image, ImageDraw, ImageFont, ImageOps
 except ImportError:
   Image = None
+  ImageDraw = None
+  ImageFont = None
   ImageOps = None
 
-IMAGE_PATH = "shuziren/美女_annotated.jpg"
+# IMAGE_PATH = "shuziren/美女.jpeg"
+# IMAGE_PATH = "shuziren/用户3.jpg"
+# IMAGE_PATH = "shuziren/用户10.jpg"
+IMAGE_PATH = "shuziren/用户11.jpg"
+# IMAGE_PATH = "shuziren/用户6.jpg"
+# IMAGE_PATH = "shuziren/千鹤5.jpeg"
 ANNOTATED_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.jpg"
 ANNOTATED_ANIM_PATH = os.path.splitext(IMAGE_PATH)[0] + "_points.webp"
 ANGLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_angle.jpg"
 SEVEN_LINE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_7line.jpg"
+SEVEN_REGIONS_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_seven_regions.jpg"
 CIRCLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_circle.jpg"
 SEVEN_CIRCLE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_7line_circle.jpg"
 NOSE_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_nose.jpg"
 CURVE_43_IMAGE_PATH = os.path.splitext(IMAGE_PATH)[0] + "_curve_43.jpg"
+GENERATE_ONLY_SEVEN_REGIONS = True  # 暂时关闭其他图片输出；改为 False 可恢复原流程
 POINTS_VARIANT_IMAGE_PATHS = {
     1: os.path.splitext(IMAGE_PATH)[0] + "_points_1.jpg",
     2: os.path.splitext(IMAGE_PATH)[0] + "_points_2.jpg",
@@ -86,6 +95,137 @@ SEVEN_LINE_CURVED_DOUBLE_ARROWS = [
 ]
 # 七线图基点：仅作为起始点，不绘制箭头
 SEVEN_LINE_ANCHOR_POINTS = {"117", "116", "227", "346", "345", "447"}
+
+# 七弧面部区域：颜色均为 OpenCV BGR，标签置于区域靠面部外侧。
+SEVEN_REGION_CONFIGS = [
+    {
+        "name": "额颞弧｜王冠弧",
+        "indices": [509,162, "162-139-0.5","502-500-0.3",509],
+        "curves": [
+            [[509,162],0.5,1],
+            [[162, "162-139-0.5"], 0.5, 1],
+            [["162-139-0.5","502-500-0.3"], 0.4, -1],
+            [["502-500-0.3",509], 0.4, 1],
+        ],
+        "color": (255, 116, 24),
+        "fill_alpha": 0.25,
+        "label_side": "left",
+        "label_offset": (0, -24),
+    },
+    {
+        "name": "眉眼弧｜眼神弧",
+        "indices": [107,"105-104-0.45","162-139-0.5",229,"26-231-0.5","35-113-0.4","224-223-0.5",124,107],
+        "curves": [
+            [[107,"105-104-0.45"],0.2,1],
+            [["105-104-0.45","162-139-0.5"],0.35,1],
+            [["162-139-0.5",229],0.45,1],
+            [[229,"26-231-0.5"],0.2,1],
+            [["26-231-0.5","35-113-0.4"],0.3,-1],
+            [["35-113-0.4","224-223-0.5"],0.3,-1],
+            [["224-223-0.5",124],0.25,1],
+            [[124,107],0.4,-1],
+        ],
+        "color": (207, 193, 16),
+        "fill_alpha": 0.25,
+        "label_side": "left",
+        "label_offset": (0, 4),
+    },
+    {
+        "name": "额鼻弧｜中轴弧",
+        "indices": ["10-337-0.2",3,"44-1-0.4","274-4-0.4",248],
+        "curves": [
+            [["10-337-0.2",3],0.1,1],
+            [[3,"44-1-0.4"],0.1,1],
+            [["44-1-0.4","274-4-0.4"],0.5,1],
+            [["274-4-0.4",248],0.1,1],
+            [[248,"10-337-0.2"],0.08,-1],
+        ],
+        "color": (83, 190, 78),
+        "fill_alpha": 0.25,
+        "label_side": "right",
+        "label_offset": (0, -205),
+    },
+    {
+        "name": "颞颧弧｜天光弧",
+        "indices": [389,"301-251-0.3","301-298-0.15",265,"280-352-0.7",352,389],
+        "curves": [
+            [[389,"301-251-0.3"], 0.1, 1],
+            [["301-251-0.3","301-298-0.15"], 0.4, 1],
+            [["301-298-0.15",265], 0.2, -1],
+            [[265,"280-352-0.7"], 0.2, -1],
+            [["280-352-0.7",352], 0.8, 1],
+            [[352,389], 0.2, 1],
+        ],
+        "color": (221, 102, 159),
+        "fill_alpha": 0.25,
+        "label_side": "right",
+        "label_offset": (0, -8),
+    },
+    {
+        "name": "额颞弧｜高光弧",
+        "indices": [116,187,165,"129-142-0.5",142,101,116],
+        "curves": [
+            [[116,187], 0.2, 1],
+            [[187,165], 0.2, 1],
+            [[165,"129-142-0.5"], 0.2, -1],
+            [["129-142-0.5",142], 0.2, 1],
+            [[142,101], 0.1, 1],
+            [[101,116], 0.2, -1],
+        ],
+        "color": (35, 151, 255),
+        "fill_alpha": 0.25,
+        "label_side": "left",
+        "label_offset": (0, 20),
+    },
+    {
+        "name": "鼻唇弧｜柔光弧",
+        "indices": ["429-371-0.5","391-326-0.3","421-313-0.5",421,431,"322-436-0.5"],
+        "curves": [
+            [["429-371-0.5","391-326-0.3"], 0.7, -1],
+            [["391-326-0.3","421-313-0.5"], 0.8, -1],
+            [["421-313-0.5",421], 0.8, 1],
+            [[421,431], 0.15, 1],
+            [[431,"322-436-0.5"], 0.55, 1],
+            [["322-436-0.5","429-371-0.5"], 0.5, 1],
+        ],
+        "color": (166, 86, 247),
+        "fill_alpha": 0.25,
+        "label_side": "right",
+        "label_offset": (0, 30),
+    },
+    {
+        "name": "颏颌弧｜轮廓弧",
+        "indices": ["227-93-0.5",172,148,"152-377-0.7","175-377-0.7","170-211-0.4","138-192-0.3","227-93-0.5"],
+        "curves": [
+            [["227-93-0.5",172],0.1,1],
+            [[172,148],0.1,1],
+            [[148,"152-377-0.7"],0.2,1],
+            [["152-377-0.7","175-377-0.7"],0.5,1],
+            [["175-377-0.7","170-211-0.4"],0.1,-1],
+            [["170-211-0.4","138-192-0.3"],0.05,-1],
+            [["138-192-0.3","227-93-0.5"],0.1,-1],
+        ],
+        "color": (255, 181, 100),
+        "fill_alpha": 0.25,
+        "label_side": "left",
+        "label_offset": (0, 48),
+    },
+]
+
+SEVEN_REGION_FONT_CANDIDATES = [
+    "/System/Library/Fonts/STHeiti Medium.ttc",
+    "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+    "/System/Library/Fonts/Supplemental/Songti.ttc",
+]
+
+
+def _calculate_seven_region_dash_pattern(image_width, image_height):
+  """根据画布最长边计算七区域轮廓的长虚线节奏。"""
+  max_dim = max(1, int(image_width), int(image_height))
+  dash_length = max(2, int(round(max_dim * 0.002)))
+  gap_length = max(1, int(round(max_dim * 0.002)))
+  return dash_length, gap_length
+
 
 # 环形图用的曲线双箭头，每项: [[起点, 终点], 弧度系数, 方向]
 CIRCLE_LINE_CURVED_DOUBLE_ARROWS = [
@@ -414,6 +554,9 @@ EXTRA_LANDMARK_RULES = {
     504: {"anchor": 297, "ref": 299},
     505: {"anchor": 103, "ref": 104},
     506: {"anchor": 332, "ref": 333},
+    507: {"anchor": 10, "ref": 9},
+    508: {"anchor": 109, "ref": 107},
+    509: {"anchor": 338, "ref": 336},
 }
 
 
@@ -689,7 +832,13 @@ def resolve_pixel_point(face_landmarks, point_spec, w, h, virtual_landmarks=None
   return (int(lm.x * w), int(lm.y * h))
 
 
-def draw_dashed_path(image, points, color, thickness, dash_length, gap_length):
+def draw_dashed_path(image,
+                     points,
+                     color,
+                     thickness,
+                     dash_length,
+                     gap_length,
+                     line_type=cv2.LINE_AA):
   """沿给定点集绘制虚线路径，跨线段保持统一的虚线节奏。"""
   if image is None or points is None or len(points) < 2:
     return
@@ -723,7 +872,14 @@ def draw_dashed_path(image, points, color, thickness, dash_length, gap_length):
           int(round(y1 + dy * (traveled + run))),
       )
       if dash_on:
-        cv2.line(image, (int(round(x1 + dx * traveled)), int(round(y1 + dy * traveled))), next_pt, color, thickness, lineType=cv2.LINE_AA)
+        cv2.line(
+            image,
+            (int(round(x1 + dx * traveled)),
+             int(round(y1 + dy * traveled))),
+            next_pt,
+            color,
+            thickness,
+            lineType=line_type)
 
       traveled += run
       remaining -= run
@@ -1032,6 +1188,239 @@ def draw_region_polygon(annotated_image,
     cv2.fillPoly(overlay, [pts_arr], fill_color)
     cv2.addWeighted(overlay, fill_alpha, annotated_image, 1 - fill_alpha, 0, annotated_image)
   return fill_path
+
+
+def calculate_region_label_position(polygon,
+                                    text_size,
+                                    image_size,
+                                    side="right",
+                                    gap=16,
+                                    margin=12):
+  """计算区域外侧标签左上角，并将完整文字限制在原画布内。"""
+  if not polygon:
+    return (int(margin), int(margin))
+
+  image_w, image_h = map(int, image_size)
+  text_w, text_h = map(int, text_size)
+  xs = [int(point[0]) for point in polygon]
+  ys = [int(point[1]) for point in polygon]
+  min_x, max_x = min(xs), max(xs)
+  min_y, max_y = min(ys), max(ys)
+  center_x = (min_x + max_x) // 2
+  center_y = (min_y + max_y) // 2
+
+  side_key = str(side).strip().lower()
+  if side_key == "left":
+    x = min_x - int(gap) - text_w
+    y = center_y - text_h // 2
+  elif side_key == "top":
+    x = center_x - text_w // 2
+    y = min_y - int(gap) - text_h
+  elif side_key == "bottom":
+    x = center_x - text_w // 2
+    y = max_y + int(gap)
+  else:
+    x = max_x + int(gap)
+    y = center_y - text_h // 2
+
+  max_x_pos = max(int(margin), image_w - text_w - int(margin))
+  max_y_pos = max(int(margin), image_h - text_h - int(margin))
+  x = min(max(int(margin), int(x)), max_x_pos)
+  y = min(max(int(margin), int(y)), max_y_pos)
+  return (x, y)
+
+
+def _load_seven_region_font(font_size):
+  """加载项目运行环境中的中文字体。"""
+  if ImageFont is None:
+    raise RuntimeError("绘制七区域中文标签需要 Pillow，请先安装 Pillow。")
+
+  for font_path in SEVEN_REGION_FONT_CANDIDATES:
+    if os.path.exists(font_path):
+      return ImageFont.truetype(font_path, size=max(12, int(font_size)))
+  raise RuntimeError(
+      "未找到可用中文字体，请在 SEVEN_REGION_FONT_CANDIDATES 中配置字体路径。")
+
+
+def _resolve_region_polygon(face_landmarks,
+                            point_specs,
+                            image_width,
+                            image_height,
+                            virtual_landmarks):
+  """将一个区域的点位配置解析成闭合像素多边形。"""
+  points = []
+  for point_spec in point_specs:
+    point = resolve_pixel_point(
+        face_landmarks,
+        point_spec,
+        image_width,
+        image_height,
+        virtual_landmarks)
+    if point is not None:
+      points.append(point)
+
+  if len(points) >= 2 and points[0] == points[-1]:
+    points.pop()
+  return points
+
+
+def _build_curved_region_path(face_landmarks,
+                              point_specs,
+                              curve_rules,
+                              image_width,
+                              image_height,
+                              virtual_landmarks):
+  """按逐段曲率配置构建闭合区域路径，未配置的边保持直线。"""
+  points = []
+  specs = []
+  for point_spec in point_specs:
+    point = resolve_pixel_point(
+        face_landmarks,
+        point_spec,
+        image_width,
+        image_height,
+        virtual_landmarks)
+    if point is not None:
+      points.append(point)
+      specs.append(_normalize_point_spec(point_spec))
+
+  if len(points) >= 2 and points[0] == points[-1]:
+    points.pop()
+    specs.pop()
+  if len(points) < 2:
+    return points
+
+  special_lookup = _build_special_lookup(curve_rules or [])
+  path = []
+  for index, start in enumerate(points):
+    end_index = (index + 1) % len(points)
+    end = points[end_index]
+    key = (specs[index], specs[end_index])
+    special = special_lookup.get(key)
+    invert_direction = False
+    if special is None:
+      special = special_lookup.get((key[1], key[0]))
+      invert_direction = special is not None
+
+    if special is None:
+      segment = [start, end]
+    else:
+      direction = special["direction"]
+      if invert_direction:
+        direction = -direction
+      segment = sample_curved_segment(
+          start,
+          end,
+          curvature=special["curvature"],
+          direction=direction)
+    path.extend(segment[:-1])
+
+  if path:
+    path.append(path[0])
+  return path
+
+
+def draw_seven_regions_image(rgb_image,
+                             detection_result,
+                             region_configs=SEVEN_REGION_CONFIGS):
+  """绘制七个彩色闭合区域及其中文外侧标签，返回 BGR 图像。"""
+  bgr_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+  if not detection_result or not detection_result.face_landmarks:
+    return bgr_image
+
+  image_h, image_w = bgr_image.shape[:2]
+  face_landmarks = detection_result.face_landmarks[0]
+  virtual_landmarks = build_virtual_landmarks(face_landmarks)
+  dash_length, gap_length = _calculate_seven_region_dash_pattern(
+      image_w, image_h)
+  resolved_regions = []
+
+  for config in region_configs:
+    polygon = _build_curved_region_path(
+        face_landmarks,
+        config.get("indices", []),
+        config.get("curves", []),
+        image_w,
+        image_h,
+        virtual_landmarks)
+    if len(polygon) < 3:
+      continue
+
+    color = tuple(int(channel) for channel in config.get("color", (255, 255, 255)))
+    fill_alpha = max(0.0, min(1.0, float(config.get("fill_alpha", 0.25))))
+    polygon_array = np.array(polygon, dtype=np.int32).reshape(-1, 1, 2)
+    overlay = bgr_image.copy()
+    cv2.fillPoly(overlay, [polygon_array], color, lineType=cv2.LINE_AA)
+    cv2.addWeighted(
+        overlay,
+        fill_alpha,
+        bgr_image,
+        1.0 - fill_alpha,
+        0,
+        bgr_image)
+    draw_dashed_path(
+        bgr_image,
+        polygon,
+        color,
+        thickness=2,
+        dash_length=dash_length,
+        gap_length=gap_length,
+        line_type=cv2.LINE_8)
+    resolved_regions.append((config, polygon, color))
+
+  if not resolved_regions:
+    return bgr_image
+
+  font_size = max(20, int(max(image_h, image_w) / 52))
+  font = _load_seven_region_font(font_size)
+  label_image = Image.fromarray(cv2.cvtColor(bgr_image, cv2.COLOR_BGR2RGB))
+  draw = ImageDraw.Draw(label_image)
+  label_gap = max(12, int(max(image_h, image_w) / 85))
+  label_margin = max(10, int(max(image_h, image_w) / 150))
+  stroke_width = max(1, font_size // 14)
+
+  for config, polygon, color in resolved_regions:
+    label = str(config.get("name", "")).strip()
+    if not label:
+      continue
+    bbox = draw.textbbox((0, 0), label, font=font, stroke_width=stroke_width)
+    text_size = (bbox[2] - bbox[0], bbox[3] - bbox[1])
+    label_pos = calculate_region_label_position(
+        polygon,
+        text_size,
+        (image_w, image_h),
+        side=config.get("label_side", "right"),
+        gap=label_gap,
+        margin=label_margin)
+    offset_x, offset_y = config.get("label_offset", (0, 0))
+    max_label_x = max(label_margin, image_w - text_size[0] - label_margin)
+    max_label_y = max(label_margin, image_h - text_size[1] - label_margin)
+    label_x = min(max(label_margin, label_pos[0] + int(offset_x)), max_label_x)
+    label_y = min(max(label_margin, label_pos[1] + int(offset_y)), max_label_y)
+    rgb_color = (color[2], color[1], color[0])
+    draw.text(
+        (label_x, label_y),
+        label,
+        font=font,
+        fill=rgb_color,
+        stroke_width=stroke_width,
+        stroke_fill=(248, 248, 248))
+
+  return cv2.cvtColor(np.asarray(label_image), cv2.COLOR_RGB2BGR)
+
+
+def save_seven_regions_image(rgb_image,
+                             detection_result,
+                             save_path=SEVEN_REGIONS_IMAGE_PATH,
+                             region_configs=SEVEN_REGION_CONFIGS):
+  """绘制并保存独立七区域效果图。"""
+  seven_regions_image = draw_seven_regions_image(
+      rgb_image,
+      detection_result,
+      region_configs=region_configs)
+  if not cv2.imwrite(save_path, seven_regions_image):
+    raise RuntimeError(f"七区域效果图写入失败: {save_path}")
+  return save_path
 
 
 def fill_between_paths(annotated_image, path_a, path_b, fill_color, fill_alpha):
@@ -1827,6 +2216,15 @@ def main():
 
   detector = create_face_landmarker()
   detection_result = detector.detect(mp_image)
+
+  if GENERATE_ONLY_SEVEN_REGIONS:
+    save_seven_regions_image(
+        rgb_image,
+        detection_result,
+        save_path=SEVEN_REGIONS_IMAGE_PATH)
+    print(f"七区域效果图已保存到: {SEVEN_REGIONS_IMAGE_PATH}")
+    return
+
   face_landmarks = (detection_result.face_landmarks[0]
                     if detection_result and detection_result.face_landmarks else None)
   # 自制 500-506 点位
@@ -1852,6 +2250,12 @@ def main():
   if not cv2.imwrite(ANGLE_IMAGE_PATH, angle_image):
     raise RuntimeError(f"角度比图写入失败: {ANGLE_IMAGE_PATH}")
   print(f"角度比图已保存到: {ANGLE_IMAGE_PATH}")
+
+  save_seven_regions_image(
+      rgb_image,
+      detection_result,
+      save_path=SEVEN_REGIONS_IMAGE_PATH)
+  print(f"七区域效果图已保存到: {SEVEN_REGIONS_IMAGE_PATH}")
 
 
   seven_line_image = draw_seven_line_image(rgb_image, detection_result, rules=SEVEN_LINE_CURVED_DOUBLE_ARROWS, anchor_points=SEVEN_LINE_ANCHOR_POINTS)

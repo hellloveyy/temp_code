@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
-from typing import Any, Callable, Mapping, Protocol
+from typing import Any, Callable, Iterable, Iterator, Mapping, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
@@ -54,9 +54,20 @@ DEFAULT_HTTP_HEADERS = {
     "Accept": "application/json, image/*, */*",
 }
 
-FACE_STYLES = [ "幼态脸", "高级脸", "混血脸"]
-REPORT_FACE_STYLES = ["高级脸", "幼态脸", "混血脸"]
-INLINE_REPORT_FACE_STYLES = {"高级脸", "幼态脸", "混血脸"}
+DEFAULT_GENDER = "female"
+GENDER_LABELS = {"female": "女性", "male": "男性"}
+FACE_STYLES_BY_GENDER = {
+    "female": ["幼态脸", "高级脸", "混血脸", "自然妈生脸", "成熟脸", "韩系水光脸"],
+    "male": ["狼狗脸", "奶狗脸", "盐系脸", "自然妈生脸"],
+}
+FACE_STYLES = FACE_STYLES_BY_GENDER[DEFAULT_GENDER]
+REPORT_FACE_STYLES = ["高级脸", "幼态脸", "成熟脸", "混血脸", "韩系水光脸"]
+INLINE_REPORT_FACE_STYLES = {
+    style
+    for styles in FACE_STYLES_BY_GENDER.values()
+    for style in styles
+    if style != "自然妈生脸"
+}
 PROMPT_TEMPLATE = (
     "你是一个医美的美学设计师，这个客户希望往{face_style}的方向去整形，"
     "请你根据{face_style}的理解，给用户生成一张模拟整形效果后的照片。"
@@ -708,30 +719,70 @@ def normalize_face_style_heading(line: str) -> str:
     return heading.strip().strip("*").strip()
 
 
-def parse_face_style_contents(
-    markdown: str,
+def select_face_styles(gender: str, face_styles: list[str] | None = None) -> list[str]:
+    if gender not in FACE_STYLES_BY_GENDER:
+        raise ValueError(f"未知性别配置: {gender}")
+    available = FACE_STYLES_BY_GENDER[gender]
+    styles = available if face_styles is None else face_styles
+    if not styles:
+        raise ValueError("至少选择一个脸型")
+    invalid = [style for style in styles if style not in available]
+    if invalid:
+        raise ValueError(f"{GENDER_LABELS[gender]}不支持脸型: {', '.join(invalid)}")
+    return list(dict.fromkeys(styles))
+
+
+def iter_face_style_sections(
+    lines: Iterable[str],
     face_styles: list[str],
-) -> dict[str, str]:
+    *,
+    gender: str = DEFAULT_GENDER,
+) -> Iterator[tuple[str, str]]:
     requested_styles = set(face_styles)
-    sections: dict[str, str] = {}
+    gender_label = GENDER_LABELS[gender]
+    current_gender: str | None = None
     current_style: str | None = None
+    style_level = 0
     current_lines: list[str] = []
 
-    for line in markdown.splitlines():
-        if re.match(r"^#\s+", line):
-            if current_style is not None:
-                sections[current_style] = "\n".join(current_lines).strip()
+    for raw_line in lines:
+        line = raw_line.rstrip("\r\n")
+        match = re.match(r"^(#{1,6})\s+", line)
+        if match:
+            level = len(match.group(1))
             heading = normalize_face_style_heading(line)
-            current_style = heading if heading in requested_styles else None
-            current_lines = [line] if current_style is not None else []
-            continue
+            if current_style is not None and level <= style_level:
+                yield current_style, "\n".join(current_lines).strip()
+                current_style = None
+                current_lines = []
+
+            if level == 1:
+                current_gender = None
+            elif level == 2:
+                current_gender = heading if heading in GENDER_LABELS.values() else None
+
+            # Grouped documents use ## gender / ### style; legacy files use # style.
+            is_style_heading = level == 1 or (level == 3 and current_gender == gender_label)
+            if is_style_heading and heading in requested_styles:
+                current_style = heading
+                style_level = level
+                current_lines = [line]
+                continue
 
         if current_style is not None:
             current_lines.append(line)
 
     if current_style is not None:
-        sections[current_style] = "\n".join(current_lines).strip()
+        yield current_style, "\n".join(current_lines).strip()
 
+
+def parse_face_style_contents(
+    markdown: str,
+    face_styles: list[str],
+    *,
+    gender: str = DEFAULT_GENDER,
+) -> dict[str, str]:
+    sections = dict(iter_face_style_sections(markdown.splitlines(), face_styles, gender=gender))
     missing_styles = [face_style for face_style in face_styles if face_style not in sections]
     if missing_styles:
         raise ValueError(f"风格内容文件缺少脸型: {', '.join(missing_styles)}")
@@ -742,40 +793,32 @@ def parse_face_style_contents(
 def load_face_style_contents(
     content_path: Path,
     face_styles: list[str] | None = None,
+    *,
+    gender: str = DEFAULT_GENDER,
 ) -> dict[str, str]:
     if not content_path.exists():
         raise FileNotFoundError(f"脸型风格内容文件不存在: {content_path}")
     return parse_face_style_contents(
         content_path.read_text(encoding="utf-8"),
-        face_styles or FACE_STYLES,
+        face_styles if face_styles is not None else select_face_styles(gender),
+        gender=gender,
     )
 
 
-def load_face_style_content(content_path: Path, face_style: str) -> str:
+def load_face_style_content(
+    content_path: Path,
+    face_style: str,
+    *,
+    gender: str = DEFAULT_GENDER,
+) -> str:
     if not content_path.exists():
         raise FileNotFoundError(f"脸型风格内容文件不存在: {content_path}")
 
-    current_lines: list[str] = []
-    collecting = False
-
     with content_path.open(encoding="utf-8") as stream:
-        for raw_line in stream:
-            line = raw_line.rstrip("\n")
-            if re.match(r"^#\s+", line):
-                if collecting:
-                    break
-                heading = normalize_face_style_heading(line)
-                if heading == face_style:
-                    collecting = True
-                    current_lines = [line]
-                continue
+        for _, content in iter_face_style_sections(stream, [face_style], gender=gender):
+            return content
 
-            if collecting:
-                current_lines.append(line)
-
-    if not collecting:
-        raise ValueError(f"风格内容文件缺少脸型: {face_style}")
-    return "\n".join(current_lines).strip()
+    raise ValueError(f"风格内容文件缺少脸型（{GENDER_LABELS[gender]}）: {face_style}")
 
 
 def build_aesthetic_prompt(
@@ -784,6 +827,7 @@ def build_aesthetic_prompt(
     face_style_contents: Mapping[str, str] | None = None,
     *,
     face_style_content: str | None = None,
+    gender: str = DEFAULT_GENDER,
 ) -> str:
     if face_style_content is None and face_style_contents is not None:
         face_style_content = face_style_contents.get(face_style, "")
@@ -792,7 +836,8 @@ def build_aesthetic_prompt(
     if face_style_content is None:
         face_style_content = ""
     return (
-        prompt_template.replace("{face_style}", face_style)
+        prompt_template.replace("{gender}", GENDER_LABELS[gender])
+        .replace("{face_style}", face_style)
         .replace("{face_style_content}", face_style_content)
     )
 
@@ -831,9 +876,10 @@ def build_jobs(
     overwrite: bool = True,
     report_name: str = DEFAULT_REPORT_NAME,
     face_styles: list[str] | None = None,
+    gender: str = DEFAULT_GENDER,
     source_url_resolver: SourceUrlResolver | None = None,
 ) -> list[GenerationJob]:
-    styles = face_styles or FACE_STYLES
+    styles = select_face_styles(gender, face_styles)
     jobs: list[GenerationJob] = []
 
     for source_path in discover_source_images(input_dir):
@@ -874,9 +920,11 @@ def build_aesthetic_plan_jobs(
     overwrite: bool = True,
     report_name: str = DEFAULT_REPORT_NAME,
     face_styles: list[str] | None = None,
+    gender: str = DEFAULT_GENDER,
+    single: bool = False,
     source_url_resolver: SourceUrlResolver | None = None,
 ) -> list[AestheticPlanJob]:
-    styles = face_styles or FACE_STYLES
+    styles = select_face_styles(gender, face_styles)
     jobs: list[AestheticPlanJob] = []
     resolver = source_url_resolver or LocalImageDataUrlResolver()
     face_style_content_cache: dict[str, str] = {}
@@ -898,6 +946,7 @@ def build_aesthetic_plan_jobs(
                     face_style_content_cache[face_style] = load_face_style_content(
                         face_style_content_path,
                         face_style,
+                        gender=gender,
                     )
                 face_style_content = face_style_content_cache[face_style]
             jobs.append(
@@ -910,10 +959,13 @@ def build_aesthetic_plan_jobs(
                         face_style,
                         face_style_contents,
                         face_style_content=face_style_content,
+                        gender=gender,
                     ),
                     source_image_url=source_image_url,
                 )
             )
+            if single:
+                return jobs
 
     return jobs
 
@@ -1016,7 +1068,9 @@ def render_report(
     source_images: list[Path],
     output_dir: Path,
     report_path: Path,
+    face_styles: list[str] | None = None,
 ) -> Path:
+    styles = REPORT_FACE_STYLES if face_styles is None else face_styles
     output_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for source_path in source_images:
@@ -1026,7 +1080,7 @@ def render_report(
                 source_path.name,
             )
         ]
-        for face_style in REPORT_FACE_STYLES:
+        for face_style in styles:
             result_path = resolve_result_image_path(
                 source_path=source_path,
                 output_dir=output_dir,
@@ -1059,7 +1113,7 @@ def render_report(
 
     headers = "".join(
         f"<th>{html.escape(title)}</th>"
-        for title in ["原始照片", *REPORT_FACE_STYLES]
+        for title in ["原始照片", *styles]
     )
     body = "\n".join(rows)
     document = f"""<!doctype html>
@@ -1468,9 +1522,17 @@ def run_batch(
     aesthetic_face_style_content_path: Path | None = None,
     aesthetic_face_style_contents: Mapping[str, str] | None = None,
     single: bool = False,
+    gender: str = DEFAULT_GENDER,
+    face_styles: list[str] | None = None,
 ) -> list[GenerationResult | AestheticPlanResult]:
     if generate_mode not in GENERATE_MODES:
         raise ValueError(f"未知生成模式: {generate_mode}")
+    styles = select_face_styles(gender, face_styles)
+    report_styles = (
+        REPORT_FACE_STYLES
+        if gender == DEFAULT_GENDER
+        else styles
+    )
 
     source_images = discover_source_images(input_dir)
     if not source_images:
@@ -1489,6 +1551,8 @@ def run_batch(
             overwrite=overwrite,
             report_name=report_name,
             source_url_resolver=source_url_resolver,
+            face_styles=styles,
+            gender=gender,
         )
         if single:
             jobs = jobs[:1]
@@ -1507,6 +1571,9 @@ def run_batch(
             overwrite=overwrite,
             report_name=report_name,
             source_url_resolver=LocalImageDataUrlResolver(),
+            face_styles=styles,
+            gender=gender,
+            single=single,
         )
         if single:
             plan_jobs = plan_jobs[:1]
@@ -1522,6 +1589,7 @@ def run_batch(
             source_images=source_images,
             output_dir=output_dir,
             report_path=report_path,
+            face_styles=report_styles,
         )
         print(f"全部结果已存在，已更新文档: {report_path}")
         return []
@@ -1538,6 +1606,7 @@ def run_batch(
                 source_images=source_images,
                 output_dir=output_dir,
                 report_path=report_path,
+                face_styles=report_styles,
             )
 
     refresh_report()
@@ -1599,6 +1668,14 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--aesthetic-prompt", type=Path, default=DEFAULT_AESTHETIC_PROMPT_PATH)
     parser.add_argument("--face-style-content", type=Path, default=DEFAULT_FACE_STYLE_CONTENT_PATH)
+    parser.add_argument(
+        "--gender", choices=GENDER_LABELS, default=DEFAULT_GENDER,
+        help="风格配置性别：female=女性（默认），male=男性；一批原图使用同一配置",
+    )
+    parser.add_argument(
+        "--face-styles", nargs="+",
+        help="只生成所选性别下的指定脸型；省略时生成该性别全部脸型",
+    )
     parser.add_argument("--report-name", default=DEFAULT_REPORT_NAME)
     parser.add_argument(
         "--generate-mode",
@@ -1670,7 +1747,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="调试模式：只生成第一张原图第一个脸型的美学方案，不生成图片",
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    try:
+        select_face_styles(args.gender, args.face_styles)
+    except ValueError as exc:
+        parser.error(str(exc))
+    return args
 
 
 def build_source_url_resolver(args: argparse.Namespace) -> SourceUrlResolver | None:
@@ -1756,6 +1838,8 @@ def main(argv: list[str] | None = None) -> int:
         source_url_resolver=source_url_resolver,
         generate_mode=generate_mode,
         single=args.single,
+        gender=args.gender,
+        face_styles=args.face_styles,
     )
     return 0
 

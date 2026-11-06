@@ -27,7 +27,7 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
         self.assertIn("第一行<br>\n第二行", html)
         self.assertNotIn("1. 目的：紧致下颌缘 2. 目的：强化眉骨", html)
 
-    def test_build_jobs_creates_five_face_styles_per_source_image_and_report_name(self) -> None:
+    def test_build_jobs_creates_female_styles_per_source_image_and_report_name(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             input_dir = root / "模拟照片原图"
@@ -47,14 +47,15 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
         self.assertEqual(
             [job.output_path.name for job in jobs],
             [
-                f"customer_{report_stem}_高级脸.png",
                 f"customer_{report_stem}_幼态脸.png",
+                f"customer_{report_stem}_高级脸.png",
+                f"customer_{report_stem}_混血脸.png",
                 f"customer_{report_stem}_自然妈生脸.png",
                 f"customer_{report_stem}_成熟脸.png",
-                f"customer_{report_stem}_混血脸.png",
+                f"customer_{report_stem}_韩系水光脸.png",
             ],
         )
-        self.assertIn("高级脸", jobs[0].prompt)
+        self.assertIn("幼态脸", jobs[0].prompt)
         self.assertIn("图上不要有任何的文字以及术前图", jobs[0].prompt)
         self.assertEqual(
             jobs[0].source_image_url,
@@ -317,6 +318,153 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
         self.assertIn("高级核心", jobs[0].prompt)
         self.assertNotIn("幼态核心", jobs[0].prompt)
 
+    def test_grouped_style_content_distinguishes_same_style_by_gender(self) -> None:
+        markdown = (
+            "# 面部脸型风格美学\n\n## 女性\n\n### 自然妈生脸\n\n女性自然内容\n"
+            "#### 骨相\n\n女性骨相\n\n### 韩系水光脸\n\n女性水光内容\n"
+            "## 男性\n\n### 自然妈生脸\n\n男性自然内容\n"
+            "#### 骨相\n\n男性骨相\n\n### 盐系脸\n\n男性盐系内容\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "styles.md"
+            path.write_text(markdown, encoding="utf-8")
+            for gender, expected, excluded in [
+                ("female", "女性自然内容", "男性自然内容"),
+                ("male", "男性自然内容", "女性自然内容"),
+            ]:
+                with self.subTest(gender=gender):
+                    content = mod.load_face_style_content(path, "自然妈生脸", gender=gender)
+                    parsed = mod.parse_face_style_contents(
+                        markdown, ["自然妈生脸"], gender=gender,
+                    )
+                    self.assertEqual(parsed["自然妈生脸"], content)
+                    self.assertIn(expected, content)
+                    self.assertIn("#### 骨相", content)
+                    self.assertNotIn(excluded, content)
+                    self.assertNotIn("水光内容", content)
+                    self.assertNotIn("盐系内容", content)
+
+            with self.assertRaisesRegex(ValueError, "韩系水光脸"):
+                mod.load_face_style_content(path, "韩系水光脸", gender="male")
+
+    def test_default_style_configuration_supplies_six_dimensions_for_each_gender(self) -> None:
+        expected_styles = {
+            "female": ["高级脸", "幼态脸", "自然妈生脸", "成熟脸", "混血脸", "韩系水光脸"],
+            "male": ["狼狗脸", "奶狗脸", "盐系脸", "自然妈生脸"],
+        }
+        for gender, styles in expected_styles.items():
+            contents = mod.load_face_style_contents(
+                mod.DEFAULT_FACE_STYLE_CONTENT_PATH, styles, gender=gender,
+            )
+            for style, content in contents.items():
+                with self.subTest(gender=gender, style=style):
+                    for field in ["核心关键词", "骨相", "五官", "皮肤", "气质", "对应明星"]:
+                        self.assertIn(f"- **{field}**：", content)
+                    keywords = content.split("- **核心关键词**：", 1)[1].splitlines()[0]
+                    self.assertIn(len(keywords.split("、")), (4, 5))
+
+    def test_gender_and_selected_style_fill_real_aesthetic_prompt(self) -> None:
+        content = "### 自然妈生脸\n\n男性原生轮廓"
+        prompt = mod.build_aesthetic_prompt(
+            mod.load_aesthetic_prompt_template(mod.DEFAULT_AESTHETIC_PROMPT_PATH),
+            "自然妈生脸",
+            face_style_content=content,
+            gender="male",
+        )
+        self.assertIn("性别：男性", prompt)
+        self.assertIn("喜欢风格：自然妈生脸", prompt)
+        self.assertIn(content, prompt)
+        self.assertNotIn("{gender}", prompt)
+        self.assertNotIn("{face_style_content}", prompt)
+
+    def test_male_plan_jobs_use_only_matching_gender_and_style_content(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_dir = root / "input"
+            input_dir.mkdir()
+            (input_dir / "customer.jpeg").write_bytes(b"source")
+            jobs = mod.build_aesthetic_plan_jobs(
+                input_dir,
+                root / "output",
+                prompt_template="性别：{gender}\n风格：{face_style}\n{face_style_content}",
+                face_style_content_path=mod.DEFAULT_FACE_STYLE_CONTENT_PATH,
+                gender="male",
+            )
+
+        self.assertEqual([job.face_style for job in jobs], ["狼狗脸", "奶狗脸", "盐系脸", "自然妈生脸"])
+        for job in jobs:
+            self.assertIn("性别：男性", job.prompt)
+            self.assertIn(f"### {job.face_style}", job.prompt)
+            self.assertNotIn("### 韩系水光脸", job.prompt)
+            self.assertEqual(job.prompt.count("- **核心关键词**："), 1)
+
+    def test_single_plan_job_does_not_load_remaining_style_sections(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_dir = root / "input"
+            input_dir.mkdir()
+            (input_dir / "a.jpeg").write_bytes(b"first")
+            (input_dir / "b.jpeg").write_bytes(b"second")
+            content_path = root / "styles.md"
+            content_path.write_text("# 风格\n\n## 男性\n\n### 狼狗脸\n\n首个风格内容", encoding="utf-8")
+            jobs = mod.build_aesthetic_plan_jobs(
+                input_dir,
+                root / "output",
+                prompt_template="{face_style_content}",
+                face_style_content_path=content_path,
+                gender="male",
+                single=True,
+            )
+
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0].source_path.name, "a.jpeg")
+        self.assertEqual(jobs[0].face_style, "狼狗脸")
+        self.assertIn("首个风格内容", jobs[0].prompt)
+
+    def test_cli_rejects_styles_outside_selected_gender(self) -> None:
+        with mock.patch("sys.stderr", io.StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                mod.parse_args(["--gender", "male", "--face-styles", "韩系水光脸"])
+        self.assertEqual(error.exception.code, 2)
+
+    def test_main_selected_male_style_writes_markdown_and_inline_report(self) -> None:
+        class AestheticClient:
+            def __init__(self, **kwargs) -> None:
+                pass
+
+            def generate_plan(self, *, source_image_url: str, prompt: str) -> str:
+                return f"## 男性方案\n\n{prompt}"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_dir = root / "input"
+            output_dir = root / "output"
+            input_dir.mkdir()
+            (input_dir / "customer.jpeg").write_bytes(b"source")
+            stdout = io.StringIO()
+            with mock.patch.dict(mod.os.environ, {"MOONSHOT_API_KEY": "test-key"}):
+                with mock.patch.object(mod, "KimiAestheticClient", AestheticClient):
+                    with mock.patch("sys.stdout", stdout):
+                        exit_code = mod.main([
+                            "--single", "--gender", "male", "--face-styles", "狼狗脸",
+                            "--input-dir", str(input_dir), "--output-dir", str(output_dir),
+                        ])
+            plans = list(output_dir.glob("*.md"))
+            self.assertEqual(len(plans), 1)
+            content = plans[0].read_text(encoding="utf-8")
+            report = (output_dir / "index.html").read_text(encoding="utf-8")
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn("性别：男性", content)
+        self.assertIn("喜欢风格：狼狗脸", content)
+        self.assertIn("- **核心关键词**：", content)
+        self.assertNotIn("{face_style_content}", content)
+        self.assertNotIn("韩系水光脸", content)
+        self.assertIn("<th>狼狗脸</th>", report)
+        self.assertIn("<h2>男性方案</h2>", report)
+        self.assertNotIn("<th>幼态脸</th>", report)
+        self.assertIn("性别：男性", stdout.getvalue())
+
     def test_aesthetic_plan_path_uses_report_name_and_markdown_suffix(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "customer.jpeg"
@@ -484,8 +632,8 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
             overwritten = mod.build_jobs(input_dir, output_dir)
             skipped = mod.build_jobs(input_dir, output_dir, overwrite=False)
 
-        self.assertEqual(len(overwritten), 5)
-        self.assertEqual(len(skipped), 4)
+        self.assertEqual(len(overwritten), 6)
+        self.assertEqual(len(skipped), 5)
 
     def test_generate_one_job_retries_until_image_is_saved(self) -> None:
         class FlakyClient:
@@ -596,7 +744,7 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
         self.assertTrue(all(result.success for result in results))
         self.assertFalse(any(image_exists))
         self.assertTrue(all(plan_exists))
-        self.assertIn("风格：高级脸", plan_texts[0])
+        self.assertIn("风格：幼态脸", plan_texts[0])
         self.assertTrue(report_exists)
 
     def test_run_batch_single_aesthetic_mode_only_writes_first_plan(self) -> None:
@@ -638,17 +786,17 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
             first_plan = mod.build_aesthetic_plan_path(
                 first_source,
                 output_dir,
-                "高级脸",
+                "幼态脸",
             )
             second_first_style_plan = mod.build_aesthetic_plan_path(
                 second_source,
                 output_dir,
-                "高级脸",
+                "幼态脸",
             )
             first_second_style_plan = mod.build_aesthetic_plan_path(
                 first_source,
                 output_dir,
-                "幼态脸",
+                "高级脸",
             )
             first_plan_exists = first_plan.exists()
             second_first_style_plan_exists = second_first_style_plan.exists()
@@ -656,7 +804,7 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
 
         self.assertEqual(len(results), 1)
         self.assertTrue(results[0].success)
-        self.assertEqual(aesthetic_client.calls, ["风格：高级脸"])
+        self.assertEqual(aesthetic_client.calls, ["风格：幼态脸"])
         self.assertTrue(first_plan_exists)
         self.assertFalse(second_first_style_plan_exists)
         self.assertFalse(first_second_style_plan_exists)
@@ -693,7 +841,7 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
 
         output = stdout.getvalue()
         self.assertIn("single 模式美学方案请求提示词：", output)
-        self.assertIn("请求脸型：高级脸", output)
+        self.assertIn("请求脸型：幼态脸", output)
 
     def test_run_batch_writes_report_before_long_running_aesthetic_jobs(self) -> None:
         class BlockingAestheticClient:
@@ -1059,11 +1207,12 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
         self.assertIn("<h2>高级脸</h2>", html)
         self.assertIn("<li>美学方案</li>", html)
         report_stem = Path(mod.DEFAULT_REPORT_NAME).stem
-        for face_style in ["高级脸", "幼态脸", "自然妈生脸", "混血脸"]:
+        for face_style in ["高级脸", "幼态脸", "成熟脸", "混血脸", "韩系水光脸"]:
             self.assertIn(f"<th>{face_style}</th>", html)
             self.assertIn(f"customer_{report_stem}_{face_style}.png", html)
-        self.assertNotIn("<th>成熟脸</th>", html)
-        self.assertNotIn(f"customer_{report_stem}_成熟脸.png", html)
+        self.assertIn("<h2>成熟脸</h2>", html)
+        self.assertNotIn("<th>自然妈生脸</th>", html)
+        self.assertNotIn(f"customer_{report_stem}_自然妈生脸.png", html)
 
     def test_render_report_places_inline_reports_under_matching_face_style_images(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -1092,6 +1241,12 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
                 report_name=report_path.name,
             )
             plan_path.write_text("## 高级脸报告", encoding="utf-8")
+            mod.build_aesthetic_plan_path(source, output_dir, "成熟脸").write_text(
+                "## 成熟脸报告", encoding="utf-8",
+            )
+            mod.build_aesthetic_plan_path(source, output_dir, "自然妈生脸").write_text(
+                "## 自然妈生脸报告", encoding="utf-8",
+            )
 
             report_path = mod.render_report(
                 source_images=[source],
@@ -1101,12 +1256,56 @@ class BatchEvolinkMedicalAestheticTests(unittest.TestCase):
             html = report_path.read_text(encoding="utf-8")
 
         source_cell = html.split("<td>", 1)[1].split("</td>", 1)[0]
-        natural_cell = html.split('alt="customer_index_自然妈生脸.png">', 1)[1].split("</td>", 1)[0]
+        mature_cell = html.split('alt="customer_index_成熟脸.png">', 1)[1].split("</td>", 1)[0]
         self.assertNotIn("inline-report", source_cell)
-        self.assertNotIn("inline-report", natural_cell)
+        self.assertIn("inline-report", mature_cell)
+        self.assertIn("<h2>成熟脸报告</h2>", mature_cell)
+        self.assertNotIn("自然妈生脸", html)
         self.assertIn("<h2>高级脸报告</h2>", html)
-        self.assertEqual(html.count('class="inline-report"'), 1)
+        self.assertEqual(html.count('class="inline-report"'), 2)
         self.assertNotIn("查看美学报告", html)
+
+    def test_rerunning_mature_style_keeps_other_female_report_columns(self) -> None:
+        class ImageClient:
+            def generate_image(self, source_image_path, prompt, source_image_url=None) -> bytes:
+                return b"new mature image"
+
+        class AestheticClient:
+            def generate_plan(self, **kwargs) -> str:
+                return "## 成熟脸方案\n\n1. 新方案"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_dir = root / "input"
+            output_dir = root / "output"
+            input_dir.mkdir()
+            (input_dir / "customer.jpg").write_bytes(b"source")
+            results = mod.run_batch(
+                input_dir=input_dir,
+                output_dir=output_dir,
+                client=ImageClient(),
+                aesthetic_client=AestheticClient(),
+                aesthetic_prompt_template="{face_style}",
+                max_workers=1,
+                max_attempts=1,
+                retry_delay_seconds=0,
+                overwrite=True,
+                report_name="index.html",
+                source_url_resolver=None,
+                generate_mode="all",
+                gender="female",
+                face_styles=["成熟脸"],
+            )
+            report = (output_dir / "index.html").read_text(encoding="utf-8")
+            self.assertEqual([p.name for p in output_dir.glob("*.png")], ["customer_index_成熟脸.png"])
+            self.assertEqual([p.name for p in output_dir.glob("*.md")], ["customer_index_成熟脸_美学方案.md"])
+
+        self.assertEqual(len(results), 2)
+        self.assertTrue(all(result.success for result in results))
+        for style in ["高级脸", "幼态脸", "成熟脸", "混血脸", "韩系水光脸"]:
+            self.assertIn(f"<th>{style}</th>", report)
+        self.assertNotIn("自然妈生脸", report)
+        self.assertIn("<h2>成熟脸方案</h2>", report)
 
     def test_render_report_escapes_inline_aesthetic_plan_html(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

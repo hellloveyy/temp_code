@@ -14,3 +14,8 @@ PIPNet/
 create_txt/business_case/face_env/
 create_txt/business_case/huanzhe/_front_only/
 __pycache__/
+*.py[cod]
+*.log
+.env.*
+!.env.example
+tenant_token_cache.json

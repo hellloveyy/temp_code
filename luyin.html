@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>录音</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 360px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #1a1a1e;
+      color: #e4e4e7;
+      min-height: 100vh;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 1.5rem; text-align: center; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    button {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #recordBtn {
+      background: #dc2626;
+      color: #fff;
+    }
+    #recordBtn.recording { background: #b91c1c; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.8; } }
+    #playBtn { background: #2563eb; color: #fff; }
+    #saveBtn { background: #16a34a; color: #fff; }
+    .status { font-size: 0.875rem; color: #a1a1aa; margin-top: 0.5rem; min-height: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>录音</h1>
+  <div class="controls">
+    <button id="recordBtn">开始录音</button>
+    <button id="playBtn" disabled>播放</button>
+    <button id="saveBtn" disabled>保存</button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <script>
+    const recordBtn = document.getElementById('recordBtn');
+    const playBtn = document.getElementById('playBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const statusEl = document.getElementById('status');
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let audioBlob = null;
+
+    recordBtn.addEventListener('click', async () => {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        recordBtn.textContent = '开始录音';
+        recordBtn.classList.remove('recording');
+        statusEl.textContent = '录音已停止';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          audioBlob = new Blob(recordedChunks, { type: 'audio/webm' });
+          playBtn.disabled = false;
+          saveBtn.disabled = false;
+        };
+        mediaRecorder.start();
+        recordBtn.textContent = '停止录音';
+        recordBtn.classList.add('recording');
+        statusEl.textContent = '正在录音...';
+      } catch (e) {
+        statusEl.textContent = '无法访问麦克风: ' + e.message;
+      }
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (!audioBlob) return;
+      const url = URL.createObjectURL(audioBlob);
+      const audio = new Audio(url);
+      audio.onended = () => URL.revokeObjectURL(url);
+      audio.play();
+      statusEl.textContent = '播放中...';
+      audio.onended = () => { statusEl.textContent = '播放结束'; URL.revokeObjectURL(url); };
+    });
+
+    saveBtn.addEventListener('click', () => {
+      if (!audioBlob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(audioBlob);
+      a.download = 'recording-' + new Date().toISOString().slice(0, 19).replace(/:/g, '-') + '.webm';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      statusEl.textContent = '已保存';
+    });
+  </script>
+</body>
+</html>
